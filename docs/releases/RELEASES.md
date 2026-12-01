@@ -16,23 +16,21 @@ pnpm test
 
 Pushing to `main` triggers `.github/workflows/deploy-pages.yml`, which builds `website/dist` and deploys to GitHub Pages (`https://icons.saqrtech.github.io`).
 
-## Cloudflare Pages Deployment
+## Cloudflare Workers Deployment
 
-The site is a static Vite build and can also be deployed to Cloudflare Pages. The root `wrangler.jsonc` sets `website/dist` as the Pages build output.
+The catalogue is served by a Cloudflare Worker using the built files in `website/dist`. The root `wrangler.jsonc` points the Worker asset binding at that output, and `worker/index.js` forwards requests to it.
 
-For Git integration, configure the repository root as the project root, `pnpm build:website` as the build command, and `website/dist` as the output directory. Use Node.js 22 and pnpm 11.25.0.
+For Cloudflare Workers Builds, use the repository root as the project root, `pnpm run build` as the build command, and `pnpm run deploy:worker` as the deploy command. Use Node.js 22.12 or later and pnpm 11.25.0.
 
-For a Cloudflare Workers Builds project, use `pnpm run deploy:pages` as the deploy command. Do not use `npx wrangler deploy`: that targets a Worker deployment, while this repository publishes a static Pages site.
-
-To preview or deploy manually with Wrangler:
+To build and deploy manually with Wrangler:
 
 ```bash
-pnpm build:website
-pnpm dlx wrangler@4.169.1 pages dev website/dist
-pnpm run deploy:pages
+pnpm run build
+pnpm dlx wrangler@4.169.1 dev --config wrangler.jsonc
+pnpm run deploy:worker
 ```
 
-Wrangler 4 requires Node.js `>=22.12`. Authenticate Wrangler with the intended Cloudflare account. The Pages project name must match the deploy command or be provided as an adjusted `--project-name`.
+Authenticate Wrangler with the intended Cloudflare account before deploying.
 
 ## npm Publishing (Requires Explicit Owner Authorization)
 Do not publish packages to npm without explicit owner approval, configured `@saqr-tech` npm organization ownership, and `NPM_TOKEN` configured in repository secrets.

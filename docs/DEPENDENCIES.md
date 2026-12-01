@@ -19,4 +19,4 @@ Every production and development dependency in the **Saqr Icons** workspace is d
 | `@fontsource-variable/inter` | `^5.1.1` | `website` runtime | SIL OFL-1.1 | Self-hosts Inter for Latin body text using the Saqr Tech type system |
 | `@fontsource-variable/space-grotesk` | `^5.3.0` | `website` runtime | SIL OFL-1.1 | Self-hosts Space Grotesk for headings to match the Saqr Tech type system |
 | `@fontsource/cairo` | `^5.3.0` | `website` runtime | SIL OFL-1.1 | Self-hosts Cairo for native Arabic typography |
-| `wrangler` | `4.169.1` | Cloudflare Pages deploy-time CLI (`pnpm dlx`) | MIT / Apache-2.0 | Local preview and deployment of the static `website/dist` output |
+| `wrangler` | `4.169.1` | Cloudflare Workers deploy-time CLI (`pnpm dlx`) | MIT / Apache-2.0 | Local preview and deployment of catalogue assets from `website/dist` |
