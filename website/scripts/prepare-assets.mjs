@@ -60,6 +60,12 @@ for (const ext of ["woff2", "woff", "ttf"]) {
   }
 }
 
+const srcFontCss = path.join(FONTS_DIR, "css", "saqr-icons.css");
+if (fs.existsSync(srcFontCss)) {
+  const fontCss = fs.readFileSync(srcFontCss, "utf8").replaceAll("../generated/", "./fonts/");
+  fs.writeFileSync(path.join(OUT_DIR, "saqr-icons.css"), fontCss, "utf8");
+}
+
 // Copy archives if built
 const srcAllZip = path.join(ARCHIVES_DIR, "saqr-icons-all.zip");
 if (fs.existsSync(srcAllZip)) {

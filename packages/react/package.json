@@ -5,11 +5,15 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
-  "homepage": "https://icons.saqrtech.github.io",
+  "homepage": "https://icons.sqr.workers.dev/",
   "repository": {
     "type": "git",
     "url": "https://github.com/SaqrCorp/icons.saqrtech.github.io.git",
     "directory": "packages/react"
+  },
+  "keywords": ["icons", "svg", "react", "saqr-icons"],
+  "publishConfig": {
+    "access": "public"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -23,12 +27,9 @@
       "import": "./dist/generated/icons/*.js"
     }
   },
-  "files": ["dist", "LICENSE-MIT", "NOTICE"],
+  "files": ["dist", "README.md", "LICENSE-MIT", "LICENSE-CC-BY-4.0", "NOTICE"],
   "peerDependencies": {
     "react": ">=18.0.0"
-  },
-  "dependencies": {
-    "@saqr-tech/icons": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
@@ -37,6 +38,7 @@
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "typecheck": "tsc --noEmit",
-    "build": "node scripts/generate.mjs && tsc"
+    "build": "node scripts/generate.mjs && tsc",
+    "prepack": "pnpm run build"
   }
 }

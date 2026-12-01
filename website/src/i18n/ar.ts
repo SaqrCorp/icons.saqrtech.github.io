@@ -8,6 +8,11 @@ export const ar: TranslationKeys = {
   heroDesc:
     "٢٬٠٥٥ أيقونة SVG قياسية بمقاس ٢٤×٢٤ مُولَّدة من مصدر واحد موثوق للويب، وReact، وSvelte، وخطوط الأيقونات WOFF2، والتنزيل المباشر.",
   downloadAll: "تنزيل جميع الأيقونات (ZIP)",
+  cssQuickStartTitle: "استخدم أيقونات CSS دون تثبيت",
+  cssQuickStartDescription: "أضف ورقة الأنماط مرة واحدة. افتح أيقونة وانسخ فئتها من تبويب CDN.",
+  archiveQuickStartTitle: "تنزيل التطبيقات والمشاريع",
+  archiveQuickStartDescription:
+    "نزّل مجموعة SVG وفك ضغطها لتضمين الأيقونات في تطبيقك أو مشروع الويب.",
   toggleTheme: "المظهر",
   toggleLang: "English",
   searchPlaceholder: "ابحث بالاسم أو المعرّف أو الوسم...",
@@ -36,7 +41,7 @@ export const ar: TranslationKeys = {
   npmReactUsage: "React (@saqr-tech/icons-react)",
   npmSvelteUsage: "Svelte (@saqr-tech/icons-svelte)",
   cssFontUsage: "خط الأيقونات CSS (WOFF2)",
-  cdnUsage: "شبكة التوزيع CDN (jsDelivr)",
+  cdnUsage: "ورقة الأنماط وفئة الأيقونة عبر CDN",
   licenseNotice:
     "الأعمال الفنية مرخصة بموجب CC BY 4.0 من صقر تك. الشيفرة البرمجية مرخصة بموجب MIT.",
   footerText: "أيقونات صقر من صقر تك · الأعمال الفنية: CC BY 4.0 · البرمجيات: MIT",

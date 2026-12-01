@@ -1,0 +1,35 @@
+# @saqr-tech/icons-svelte
+
+Tree-shakeable Svelte components for the Saqr Icons collection.
+
+> This package is prepared for public npm distribution but has not been published yet.
+
+## Install
+
+```bash
+npm install @saqr-tech/icons-svelte
+```
+
+Svelte 4 or newer is required.
+
+## Use
+
+Import only the icons you need. Icon names use PascalCase:
+
+```svelte
+<script>
+  import { Search } from "@saqr-tech/icons-svelte";
+</script>
+
+<button type="button" aria-label="Search">
+  <Search size={20} aria-hidden="true" />
+</button>
+```
+
+Components accept `size`, `color`, `strokeWidth`, `title`, `class`, and standard SVG attributes. The default size is 24, the default color is `currentColor`, and decorative icons are hidden from assistive technology unless given a title or accessible label.
+
+For example, `bluetooth-searching` is exported as `BluetoothSearching`.
+
+## Licensing
+
+Package code is MIT-licensed. The included icon artwork is licensed under CC BY 4.0; see the included [LICENSE-MIT](LICENSE-MIT), [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0), and [NOTICE](NOTICE).

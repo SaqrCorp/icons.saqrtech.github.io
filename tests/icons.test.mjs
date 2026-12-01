@@ -61,7 +61,16 @@ test("website build outputs exist", () => {
   const indexHtml = path.join(ROOT, "website/dist/index.html");
   const catalogueJson = path.join(ROOT, "website/dist/generated/catalogue.json");
   const spriteSvg = path.join(ROOT, "website/dist/generated/saqr-sprite.svg");
+  const fontCssPath = path.join(ROOT, "website/dist/generated/saqr-icons.css");
+  const fontPath = path.join(ROOT, "website/dist/generated/fonts/saqr-icons.woff2");
+  const headersPath = path.join(ROOT, "website/dist/_headers");
   assert.ok(fs.existsSync(indexHtml), "Missing website/dist/index.html");
   assert.ok(fs.existsSync(catalogueJson), "Missing website/dist/generated/catalogue.json");
   assert.ok(fs.existsSync(spriteSvg), "Missing website/dist/generated/saqr-sprite.svg");
+  assert.ok(fs.existsSync(fontCssPath), "Missing website/dist/generated/saqr-icons.css");
+  assert.ok(fs.existsSync(fontPath), "Missing website/dist/generated/fonts/saqr-icons.woff2");
+  const fontCss = fs.readFileSync(fontCssPath, "utf8");
+  assert.ok(fontCss.includes('url("./fonts/saqr-icons.woff2")'));
+  const headers = fs.readFileSync(headersPath, "utf8");
+  assert.ok(headers.includes("Access-Control-Allow-Origin: *"));
 });

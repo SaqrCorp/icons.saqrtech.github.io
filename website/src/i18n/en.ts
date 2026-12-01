@@ -4,6 +4,10 @@ export interface TranslationKeys {
   heroTitle: string;
   heroDesc: string;
   downloadAll: string;
+  cssQuickStartTitle: string;
+  cssQuickStartDescription: string;
+  archiveQuickStartTitle: string;
+  archiveQuickStartDescription: string;
   toggleTheme: string;
   toggleLang: string;
   searchPlaceholder: string;
@@ -48,6 +52,12 @@ export const en: TranslationKeys = {
   heroDesc:
     "2,055 canonical 24×24 outline SVG icons generated from a single source of truth for web, React, Svelte, CSS icon fonts, and direct SVG download.",
   downloadAll: "Download All SVGs (ZIP)",
+  cssQuickStartTitle: "Use CSS icons without installing",
+  cssQuickStartDescription:
+    "Add the stylesheet once. Open any icon and copy its matching class from the CDN tab.",
+  archiveQuickStartTitle: "Download for apps and projects",
+  archiveQuickStartDescription:
+    "Download and extract the SVG collection to include icons in your app or web project.",
   toggleTheme: "Theme",
   toggleLang: "العربية",
   searchPlaceholder: "Search icons by name, ID, or tag...",
@@ -76,7 +86,7 @@ export const en: TranslationKeys = {
   npmReactUsage: "React (@saqr-tech/icons-react)",
   npmSvelteUsage: "Svelte (@saqr-tech/icons-svelte)",
   cssFontUsage: "CSS Icon Font (WOFF2)",
-  cdnUsage: "Versioned CDN (jsDelivr)",
+  cdnUsage: "CDN stylesheet + icon class",
   licenseNotice: "Artwork licensed under CC BY 4.0 by Saqr Tech. Code licensed under MIT.",
   footerText: "Saqr Icons by Saqr Tech · Artwork: CC BY 4.0 · Software: MIT",
   footerLinksLabel: "Related links",

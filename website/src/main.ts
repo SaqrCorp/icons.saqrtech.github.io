@@ -5,6 +5,7 @@ import "@fontsource/cairo/700.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import { type CatalogueData, type CatalogueIcon, PAGE_SIZE, state } from "./app-state.js";
+import { ICONS_ORIGIN } from "./constants.js";
 import { ar } from "./i18n/ar.js";
 import { type TranslationKeys, en } from "./i18n/en.js";
 import { closeModal, renderModal } from "./icon-dialog.js";
@@ -206,6 +207,22 @@ function renderShell(root: HTMLElement): void {
           <a class="btn btn-primary hero-download" href="./generated/saqr-icons-all.zip" download>
             ${escapeHtml(dict.downloadAll)}
           </a>
+          <div class="hero-snippets">
+            <section class="hero-snippet" aria-labelledby="css-quick-start-title">
+              <h2 id="css-quick-start-title">${escapeHtml(dict.cssQuickStartTitle)}</h2>
+              <p>${escapeHtml(dict.cssQuickStartDescription)}</p>
+              <pre class="code-box"><code>${escapeHtml(
+                `<link rel="stylesheet" href="${ICONS_ORIGIN}/generated/saqr-icons.css">\n<i class="saqr-icon saqr-icon-search" aria-hidden="true"></i>`,
+              )}</code></pre>
+            </section>
+            <section class="hero-snippet" aria-labelledby="archive-quick-start-title">
+              <h2 id="archive-quick-start-title">${escapeHtml(dict.archiveQuickStartTitle)}</h2>
+              <p>${escapeHtml(dict.archiveQuickStartDescription)}</p>
+              <pre class="code-box"><code>${escapeHtml(
+                `curl -L "${ICONS_ORIGIN}/generated/saqr-icons-all.zip" -o saqr-icons-all.zip`,
+              )}</code></pre>
+            </section>
+          </div>
         </div>
       </section>
 

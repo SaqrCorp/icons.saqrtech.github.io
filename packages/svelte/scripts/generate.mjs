@@ -9,7 +9,7 @@ const OUT_GEN_DIR = path.join(PKG_DIR, "src/generated");
 const OUT_ICONS_DIR = path.join(OUT_GEN_DIR, "icons");
 
 fs.mkdirSync(OUT_ICONS_DIR, { recursive: true });
-for (const file of ["LICENSE-MIT", "NOTICE"]) {
+for (const file of ["LICENSE-MIT", "LICENSE-CC-BY-4.0", "NOTICE"]) {
   fs.copyFileSync(path.join(ROOT_DIR, file), path.join(PKG_DIR, file));
 }
 
@@ -86,7 +86,7 @@ for (const rec of iconsMeta) {
   const body = ${JSON.stringify(body)};
 </script>
 
-<SaqrIcon {body} {...$$props} />
+<SaqrIcon {...$$props} {body} />
 `;
 
   fs.writeFileSync(path.join(OUT_ICONS_DIR, `${rec.id}.svelte`), svelteFile, "utf8");

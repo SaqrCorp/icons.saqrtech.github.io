@@ -1,4 +1,5 @@
 import { type CatalogueIcon, type PreviewBg, type SnippetKind, state } from "./app-state.js";
+import { ICONS_ORIGIN } from "./constants.js";
 import type { TranslationKeys } from "./i18n/en.js";
 import { buildSvgMarkup, escapeHtml, syncUrl } from "./utils.js";
 
@@ -44,11 +45,12 @@ function downloadIconSvg(icon: CatalogueIcon): void {
 
 function getUsageSnippets(icon: CatalogueIcon): Record<SnippetKind, string> {
   const componentName = toPascalCase(icon.id);
+  const cssIcon = `<i class="saqr-icon saqr-icon-${icon.id}" aria-hidden="true"></i>`;
   return {
     react: `import { ${componentName} } from "@saqr-tech/icons-react";\n\n<${componentName} size={${state.previewSize}} strokeWidth={${state.previewStroke}} />`,
     svelte: `<script>\n  import { ${componentName} } from "@saqr-tech/icons-svelte";\n</script>\n\n<${componentName} size={${state.previewSize}} strokeWidth={${state.previewStroke}} />`,
-    css: `<i class="saqr-icon saqr-icon-${icon.id}" aria-hidden="true"></i>`,
-    cdn: `<img src="https://cdn.jsdelivr.net/npm/@saqr-tech/icons@${state.catalogue?.version ?? "1.0.0"}/svg/outline/${icon.id}.svg" alt="${icon.name}" width="${state.previewSize}" height="${state.previewSize}" />`,
+    css: cssIcon,
+    cdn: `<link rel="stylesheet" href="${ICONS_ORIGIN}/generated/saqr-icons.css">\n${cssIcon}`,
   };
 }
 
