@@ -1,7 +1,7 @@
 import { type CatalogueIcon, type PreviewBg, type SnippetKind, state } from "./app-state.js";
 import { ICONS_ORIGIN } from "./constants.js";
 import type { TranslationKeys } from "./i18n/en.js";
-import { buildSvgMarkup, escapeHtml, syncUrl } from "./utils.js";
+import { buildSvgMarkup, escapeHtml, icon as spriteIcon, syncUrl } from "./utils.js";
 
 type TranslationGetter = () => TranslationKeys;
 
@@ -114,7 +114,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
             <code>${escapeHtml(icon.id)}</code> · ${escapeHtml(icon.category)} · ${escapeHtml(icon.style)}${cpHex ? ` · <code>${escapeHtml(cpHex)}</code>` : ""}
           </div>
         </div>
-        <button type="button" class="modal-close" id="modal-close-btn" aria-label="${escapeHtml(dict.closeModal)}">✕</button>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="${escapeHtml(dict.closeModal)}">${spriteIcon("x", 18)}</button>
       </div>
 
       <div class="tag-list">
@@ -141,23 +141,23 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
           <div class="control-row">
             <span>${escapeHtml(dict.bgLabel)}</span>
             <div class="bg-options">
-              <button type="button" class="btn bg-opt" data-bg="light" aria-pressed="${state.previewBg === "light"}">${escapeHtml(dict.bgLight)}</button>
-              <button type="button" class="btn bg-opt" data-bg="dark" aria-pressed="${state.previewBg === "dark"}">${escapeHtml(dict.bgDark)}</button>
-              <button type="button" class="btn bg-opt" data-bg="gold" aria-pressed="${state.previewBg === "gold"}">${escapeHtml(dict.bgGold)}</button>
+              <button type="button" class="chip bg-opt" data-bg="light" aria-pressed="${state.previewBg === "light"}">${escapeHtml(dict.bgLight)}</button>
+              <button type="button" class="chip bg-opt" data-bg="dark" aria-pressed="${state.previewBg === "dark"}">${escapeHtml(dict.bgDark)}</button>
+              <button type="button" class="chip bg-opt" data-bg="gold" aria-pressed="${state.previewBg === "gold"}">${escapeHtml(dict.bgGold)}</button>
             </div>
           </div>
         </div>
       </div>
 
       <div class="action-row">
-        <button type="button" class="btn btn-primary" id="btn-copy-svg" aria-live="polite">${escapeHtml(dict.copySvg)}</button>
-        <button type="button" class="btn" id="btn-download-svg">${escapeHtml(dict.downloadSvg)}</button>
+        <button type="button" class="btn-primary" id="btn-copy-svg" aria-live="polite">${escapeHtml(dict.copySvg)}</button>
+        <button type="button" class="btn-secondary" id="btn-download-svg">${escapeHtml(dict.downloadSvg)}</button>
       </div>
 
       <div class="snippet-block">
         <div class="snippet-header">
           <h3 id="snippet-title">${escapeHtml(snippetTitles[activeSnippet])}</h3>
-          <button type="button" class="btn snippet-copy" id="btn-copy-snippet" aria-live="polite">${escapeHtml(dict.copyBtn)}</button>
+          <button type="button" class="chip snippet-copy" id="btn-copy-snippet" aria-live="polite">${escapeHtml(dict.copyBtn)}</button>
         </div>
         <div class="snippet-tabs" role="tablist" aria-labelledby="snippet-title">
           <button type="button" id="tab-cdn" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "cdn"}" aria-controls="usage-panel" tabindex="${activeSnippet === "cdn" ? "0" : "-1"}" data-snippet="cdn">CDN</button>
@@ -175,7 +175,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
         <div class="source-content">
           <div class="snippet-header">
             <span class="source-meta">${escapeHtml(icon.id)}.svg</span>
-            <button type="button" class="btn snippet-copy" id="btn-copy-svg-source" aria-live="polite">${escapeHtml(dict.copyBtn)}</button>
+            <button type="button" class="chip snippet-copy" id="btn-copy-svg-source" aria-live="polite">${escapeHtml(dict.copyBtn)}</button>
           </div>
           <pre class="code-box"><code id="svg-source-code">${escapeHtml(svgCode)}</code></pre>
         </div>

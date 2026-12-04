@@ -10,6 +10,12 @@ export function buildSvgMarkup(
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="${stroke}" stroke-linecap="square" stroke-linejoin="miter">${icon.body}</svg>`;
 }
 
+/** Inline reference to a symbol in the page sprite, decorative by default. */
+export function icon(id: string, size = 20, className = ""): string {
+  const classes = className ? `icon ${className}` : "icon";
+  return `<svg class="${classes}" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><use href="#saqr-${escapeHtml(id)}" /></svg>`;
+}
+
 export function escapeHtml(str: string): string {
   return str
     .replace(/&/g, "&amp;")

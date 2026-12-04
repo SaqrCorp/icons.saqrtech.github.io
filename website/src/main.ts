@@ -9,10 +9,18 @@ import { ICONS_ORIGIN } from "./constants.js";
 import { ar } from "./i18n/ar.js";
 import { type TranslationKeys, en } from "./i18n/en.js";
 import { closeModal, renderModal } from "./icon-dialog.js";
-import { escapeHtml, syncUrl } from "./utils.js";
+import { escapeHtml, icon, syncUrl } from "./utils.js";
+
+const REPO_URL = "https://github.com/SaqrCorp/icons.saqrtech.github.io";
+const SITE_URL = "https://saqrtech.sqr.workers.dev";
+const ZIP_PATH = "./generated/saqr-icons-all.zip";
 
 function t(): TranslationKeys {
   return state.lang === "ar" ? ar : en;
+}
+
+function formatNumber(value: number): string {
+  return value.toLocaleString(state.lang === "ar" ? "ar-EG" : "en-US");
 }
 
 function getFilteredIcons(): CatalogueIcon[] {
@@ -40,8 +48,8 @@ function renderGrid(root: HTMLElement): void {
   const countEl = root.querySelector<HTMLElement>("#results-count");
   if (countEl) {
     countEl.textContent = dict.showingCount
-      .replace("{shown}", String(visible.length))
-      .replace("{total}", String(filtered.length));
+      .replace("{shown}", formatNumber(visible.length))
+      .replace("{total}", formatNumber(filtered.length));
   }
 
   const gridEl = root.querySelector<HTMLElement>("#icon-grid");
@@ -68,9 +76,7 @@ function renderGrid(root: HTMLElement): void {
         aria-label="${escapeHtml(ic.name)}"
         aria-haspopup="dialog"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <use href="#saqr-${escapeHtml(ic.id)}" />
-        </svg>
+        ${icon(ic.id, 28)}
         <span class="icon-label">${escapeHtml(ic.id)}</span>
       </button>
     `,
@@ -93,38 +99,44 @@ function renderGrid(root: HTMLElement): void {
   }
 }
 
-function updateCategoryDropdown(root: HTMLElement): void {
-  const dict = t();
-  const categories = state.catalogue?.categories ?? [];
-  const selected = categories.find((category) => category.id === state.category);
-  const name = selected?.name ?? dict.allCategories;
-  const count = selected?.count ?? state.catalogue?.total ?? 0;
-  const label = `${name} (${count})`;
-  const trigger = root.querySelector<HTMLButtonElement>("#category-trigger");
-
-  if (trigger) {
-    const labelElement = trigger.querySelector<HTMLElement>(".category-trigger-label");
-    if (labelElement) labelElement.textContent = label;
+function updateCategoryUi(root: HTMLElement): void {
+  for (const button of root.querySelectorAll<HTMLButtonElement>(".category-btn")) {
+    button.setAttribute("aria-pressed", String(button.dataset.category === state.category));
   }
-
-  for (const option of root.querySelectorAll<HTMLButtonElement>(".category-option")) {
-    const selectedOption = option.dataset.category === state.category;
-    option.setAttribute("aria-selected", String(selectedOption));
-    option.classList.toggle("is-selected", selectedOption);
-  }
+  const select = root.querySelector<HTMLSelectElement>("#category-select");
+  if (select) select.value = state.category;
 }
 
-function setCategoryDropdownOpen(root: HTMLElement, open: boolean, focusSelected = false): void {
-  const trigger = root.querySelector<HTMLButtonElement>("#category-trigger");
-  const menu = root.querySelector<HTMLElement>("#category-menu");
-  if (!trigger || !menu) return;
+function updateSearchUi(root: HTMLElement): void {
+  const hasQuery = state.query.length > 0;
+  const clear = root.querySelector<HTMLButtonElement>("#search-clear");
+  if (clear) clear.hidden = !hasQuery;
+  const kbd = root.querySelector<HTMLElement>(".search-kbd");
+  if (kbd) kbd.hidden = hasQuery;
+}
 
-  trigger.setAttribute("aria-expanded", String(open));
-  menu.hidden = !open;
-  if (focusSelected && open) {
-    const selected = menu.querySelector<HTMLButtonElement>('[role="option"][aria-selected="true"]');
-    (selected ?? menu.querySelector<HTMLButtonElement>('[role="option"]'))?.focus();
-  }
+function setCategory(root: HTMLElement, category: string): void {
+  state.category = category;
+  state.limit = PAGE_SIZE;
+  syncUrl();
+  updateCategoryUi(root);
+  renderGrid(root);
+}
+
+function setQuery(root: HTMLElement, query: string): void {
+  state.query = query;
+  state.limit = PAGE_SIZE;
+  syncUrl();
+  updateSearchUi(root);
+  renderGrid(root);
+}
+
+function setMenuOpen(root: HTMLElement, open: boolean): void {
+  const header = root.querySelector<HTMLElement>(".site-header");
+  const button = root.querySelector<HTMLButtonElement>("#menu-btn");
+  if (!header || !button) return;
+  header.classList.toggle("menu-open", open);
+  button.setAttribute("aria-expanded", String(open));
 }
 
 function updateDocumentMetadata(dict: TranslationKeys): void {
@@ -145,219 +157,351 @@ function updateDocumentMetadata(dict: TranslationKeys): void {
     ?.setAttribute("content", state.lang === "ar" ? "ar_EG" : "en_US");
 }
 
-function renderShell(root: HTMLElement): void {
-  const dict = t();
-  const categories = state.catalogue?.categories ?? [];
-  const categoryOptions = [
-    { id: "all", name: dict.allCategories, count: state.catalogue?.total ?? 0 },
-    ...categories,
-  ];
-  const selectedCategory = categoryOptions.find((category) => category.id === state.category);
+function lockup(width: number, height: number): string {
+  return `
+    <img src="./brand/lockup.svg" alt="" width="${width}" height="${height}" class="lockup lockup-light" />
+    <img src="./brand/lockup-reversed.svg" alt="" width="${width}" height="${height}" class="lockup lockup-dark" />
+  `;
+}
 
-  updateDocumentMetadata(dict);
+function footerColumn(id: string, title: string, links: [string, string, boolean?][]): string {
+  return `
+    <nav class="footer-col" aria-labelledby="${id}">
+      <h2 id="${id}" class="footer-col-title">${escapeHtml(title)}</h2>
+      <ul>
+        ${links
+          .map(
+            ([href, label, download]) =>
+              `<li><a href="${escapeHtml(href)}"${download ? " download" : ""}>${escapeHtml(label)}</a></li>`,
+          )
+          .join("")}
+      </ul>
+    </nav>
+  `;
+}
 
-  root.innerHTML = `
+function renderHeader(dict: TranslationKeys): string {
+  const otherLang = state.lang === "ar" ? "en" : "ar";
+  return `
     <header class="site-header">
-      <div class="site-header-inner">
-        <a href="./" class="site-logo" aria-label="Saqr Tech">
-          <img
-            src="./brand/lockup.svg"
-            alt=""
-            width="100"
-            height="39"
-            class="site-logo-img site-logo-img-light"
-          />
-          <img
-            src="./brand/lockup-reversed.svg"
-            alt=""
-            width="100"
-            height="39"
-            class="site-logo-img site-logo-img-dark"
-          />
-        </a>
-        <div class="site-header-actions">
-          <button type="button" class="header-control header-lang" id="btn-lang">
-            ${escapeHtml(dict.toggleLang)}
+      <div class="container header-inner">
+        <a href="./" class="site-logo" aria-label="${escapeHtml(dict.heroTitle)}">${lockup(92, 36)}</a>
+        <nav id="site-nav" class="site-nav" aria-label="${escapeHtml(dict.navLabel)}">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#catalogue">${escapeHtml(dict.navCatalogue)}</a></li>
+            <li><a class="nav-link" href="#get-started">${escapeHtml(dict.navGetStarted)}</a></li>
+            <li><a class="nav-link" href="${REPO_URL}">${escapeHtml(dict.navGithub)}</a></li>
+            <li><a class="nav-link" href="${SITE_URL}/${state.lang}/">${escapeHtml(dict.navSaqrTech)}</a></li>
+          </ul>
+        </nav>
+        <div class="header-utility">
+          <button type="button" class="utility-btn" data-lang-switch="header" lang="${otherLang}">
+            ${icon("languages", 18)}
+            <span>${escapeHtml(dict.toggleLang)}</span>
           </button>
-          <span class="header-divider" aria-hidden="true"></span>
           <button
             type="button"
-            class="header-control theme-control"
+            class="utility-btn theme-btn"
             id="btn-theme"
             aria-label="${escapeHtml(dict.toggleTheme)}"
             aria-pressed="${document.documentElement.classList.contains("dark")}"
             title="${escapeHtml(dict.toggleTheme)}"
           >
-              <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#saqr-sun" />
-              </svg>
-              <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#saqr-moon" />
-              </svg>
+            ${icon("moon", 18, "theme-icon icon-moon")}
+            ${icon("sun", 18, "theme-icon icon-sun")}
+          </button>
+          <button
+            type="button"
+            class="utility-btn menu-btn"
+            id="menu-btn"
+            aria-controls="site-nav"
+            aria-expanded="false"
+          >
+            ${icon("menu", 20, "menu-icon-open")}
+            ${icon("x", 20, "menu-icon-close")}
+            <span>${escapeHtml(dict.navMenu)}</span>
           </button>
         </div>
       </div>
     </header>
+  `;
+}
 
-    <main>
-      <section class="hero" id="top">
-        <div class="container">
-          <span class="hero-rule" aria-hidden="true"></span>
-          <h1>${escapeHtml(dict.heroTitle)}</h1>
-          <p>${escapeHtml(dict.heroDesc)}</p>
-          <a class="btn btn-primary hero-download" href="./generated/saqr-icons-all.zip" download>
-            ${escapeHtml(dict.downloadAll)}
-          </a>
-          <div class="hero-snippets">
-            <section class="hero-snippet" aria-labelledby="css-quick-start-title">
-              <h2 id="css-quick-start-title">${escapeHtml(dict.cssQuickStartTitle)}</h2>
-              <p>${escapeHtml(dict.cssQuickStartDescription)}</p>
-              <pre class="code-box"><code>${escapeHtml(
-                `<link rel="stylesheet" href="${ICONS_ORIGIN}/generated/saqr-icons.css">\n<i class="saqr-icon saqr-icon-search" aria-hidden="true"></i>`,
-              )}</code></pre>
-            </section>
-            <section class="hero-snippet" aria-labelledby="archive-quick-start-title">
-              <h2 id="archive-quick-start-title">${escapeHtml(dict.archiveQuickStartTitle)}</h2>
-              <p>${escapeHtml(dict.archiveQuickStartDescription)}</p>
-              <pre class="code-box"><code>${escapeHtml(
-                `curl -L "${ICONS_ORIGIN}/generated/saqr-icons-all.zip" -o saqr-icons-all.zip`,
-              )}</code></pre>
-            </section>
+function renderHero(dict: TranslationKeys): string {
+  const total = state.catalogue?.total ?? 0;
+  const categories = state.catalogue?.categories.length ?? 0;
+  const facts: [string, string][] = [
+    [dict.factIcons, formatNumber(total)],
+    [dict.factCategories, formatNumber(categories)],
+    [dict.factGrid, dict.factGridValue],
+    [dict.factStroke, dict.factStrokeValue],
+    [dict.factLicense, "CC BY 4.0"],
+  ];
+  return `
+    <section class="hero band-ink" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">${escapeHtml(dict.heroEyebrow)}</p>
+            <h1 id="hero-title" class="hero-headline">${escapeHtml(dict.heroTitle)}</h1>
+            <p class="hero-sub">${escapeHtml(dict.heroDesc)}</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="${ZIP_PATH}" download>
+                ${icon("download", 18)}
+                <span>${escapeHtml(dict.downloadAll)}</span>
+              </a>
+              <a class="btn-secondary" href="#catalogue">
+                <span>${escapeHtml(dict.browseCatalogue)}</span>
+                ${icon("arrow-right", 18, "arrow")}
+              </a>
+            </div>
+          </div>
+          <img class="hero-mark" src="./saqr-falcon.svg" alt="" width="288" height="262" />
+        </div>
+        <dl class="hero-facts" aria-label="${escapeHtml(dict.factsLabel)}">
+          ${facts
+            .map(
+              ([label, value]) =>
+                `<div class="hero-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
+            )
+            .join("")}
+        </dl>
+      </div>
+    </section>
+  `;
+}
+
+function renderGetStarted(dict: TranslationKeys): string {
+  const cdnSnippet = `<link rel="stylesheet" href="${ICONS_ORIGIN}/generated/saqr-icons.css">\n<i class="saqr-icon saqr-icon-search" aria-hidden="true"></i>`;
+  const zipSnippet = `curl -L "${ICONS_ORIGIN}/generated/saqr-icons-all.zip" -o saqr-icons-all.zip`;
+  const pkgSnippet = `import { Search } from "@saqr-tech/icons-react";\n\n<Search size={20} />`;
+  return `
+    <section class="section" id="get-started" aria-labelledby="start-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">${escapeHtml(dict.startEyebrow)}</p>
+            <h2 id="start-title" class="section-title">${escapeHtml(dict.startTitle)}</h2>
+            <p class="section-lead">${escapeHtml(dict.startLead)}</p>
           </div>
         </div>
-      </section>
+        <div class="tile-grid">
+          <article class="tile">
+            <span class="tile-icon">${icon("code", 24)}</span>
+            <h3 class="tile-title">${escapeHtml(dict.cdnTitle)}</h3>
+            <p class="tile-text">${escapeHtml(dict.cdnDesc)}</p>
+            <pre class="code-box"><code>${escapeHtml(cdnSnippet)}</code></pre>
+          </article>
+          <article class="tile">
+            <span class="tile-icon">${icon("file-archive", 24)}</span>
+            <h3 class="tile-title">${escapeHtml(dict.zipTitle)}</h3>
+            <p class="tile-text">${escapeHtml(dict.zipDesc)}</p>
+            <pre class="code-box"><code>${escapeHtml(zipSnippet)}</code></pre>
+            <a class="arrow-link" href="${ZIP_PATH}" download>
+              ${escapeHtml(dict.zipLink)} ${icon("arrow-right", 16, "arrow")}
+            </a>
+          </article>
+          <article class="tile">
+            <span class="tile-icon">${icon("package", 24)}</span>
+            <h3 class="tile-title">${escapeHtml(dict.pkgTitle)}</h3>
+            <p class="tile-text">${escapeHtml(dict.pkgDesc)}</p>
+            <pre class="code-box"><code>${escapeHtml(pkgSnippet)}</code></pre>
+            <div class="tile-links">
+              <a class="arrow-link" href="${REPO_URL}/blob/main/packages/react/README.md">
+                ${escapeHtml(dict.pkgReact)} ${icon("arrow-right", 16, "arrow")}
+              </a>
+              <a class="arrow-link" href="${REPO_URL}/blob/main/packages/svelte/README.md">
+                ${escapeHtml(dict.pkgSvelte)} ${icon("arrow-right", 16, "arrow")}
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  `;
+}
 
-      <section class="container catalogue" id="catalogue">
-        <div class="toolbar">
+function renderCatalogue(dict: TranslationKeys): string {
+  const categoryOptions = [
+    { id: "all", name: dict.allCategories, count: state.catalogue?.total ?? 0 },
+    ...(state.catalogue?.categories ?? []),
+  ];
+  return `
+    <section class="section catalogue" id="catalogue" aria-labelledby="catalogue-title">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <label for="search-input" class="sr-only">${escapeHtml(dict.searchLabel)}</label>
-            <input
-              id="search-input"
-              class="input"
-              type="search"
-              placeholder="${escapeHtml(dict.searchPlaceholder)}"
-              value="${escapeHtml(state.query)}"
-            />
+            <p class="eyebrow">${escapeHtml(dict.catalogueEyebrow)}</p>
+            <h2 id="catalogue-title" class="section-title">${escapeHtml(dict.catalogueTitle)}</h2>
+            <p class="section-lead">${escapeHtml(dict.catalogueLead)}</p>
           </div>
-          <div>
-            <label id="category-select-label" class="sr-only">${escapeHtml(dict.categoryLabel)}</label>
-            <div class="category-dropdown">
-              <button
-                type="button"
-                id="category-trigger"
-                class="category-trigger"
-                role="combobox"
-                aria-labelledby="category-select-label category-trigger-value"
-                aria-haspopup="listbox"
-                aria-controls="category-menu"
-                aria-expanded="false"
-              >
-                <span id="category-trigger-value" class="category-trigger-label">${escapeHtml(
-                  `${selectedCategory?.name ?? dict.allCategories} (${selectedCategory?.count ?? state.catalogue?.total ?? 0})`,
-                )}</span>
-                <svg class="category-chevron" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="m3.5 6 4.5 4 4.5-4" fill="none" stroke="currentColor" stroke-width="1.5" />
-                </svg>
-              </button>
-              <div
-                class="category-menu"
-                id="category-menu"
-                role="listbox"
-                aria-labelledby="category-select-label"
-                hidden
-              >
-                ${categoryOptions
-                  .map(
-                    (category) => `
+        </div>
+        <div class="catalogue-layout">
+          <nav class="category-nav" aria-labelledby="category-heading">
+            <h3 id="category-heading" class="category-heading">${escapeHtml(dict.categoryLabel)}</h3>
+            <ul class="category-list">
+              ${categoryOptions
+                .map(
+                  (category) => `
+                  <li>
                     <button
                       type="button"
-                      class="category-option${state.category === category.id ? " is-selected" : ""}"
-                      role="option"
+                      class="category-btn"
                       data-category="${escapeHtml(category.id)}"
-                      aria-selected="${state.category === category.id}"
-                      tabindex="-1"
+                      aria-pressed="${state.category === category.id}"
                     >
                       <span>${escapeHtml(category.name)}</span>
-                      <span class="category-count">${category.count}</span>
+                      <span class="category-count">${formatNumber(category.count)}</span>
                     </button>
-                  `,
-                  )
-                  .join("")}
+                  </li>`,
+                )
+                .join("")}
+            </ul>
+          </nav>
+          <div class="catalogue-main">
+            <div class="toolbar">
+              <div class="search-field">
+                ${icon("search", 18, "search-icon")}
+                <label for="search-input" class="sr-only">${escapeHtml(dict.searchLabel)}</label>
+                <input
+                  id="search-input"
+                  class="search-input"
+                  type="search"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="${escapeHtml(dict.searchPlaceholder)}"
+                  value="${escapeHtml(state.query)}"
+                />
+                <kbd class="search-kbd" aria-hidden="true">/</kbd>
+                <button type="button" class="search-clear" id="search-clear" aria-label="${escapeHtml(dict.searchClear)}" hidden>
+                  ${icon("x", 16)}
+                </button>
               </div>
+              <label class="category-select-wrap">
+                <span class="sr-only">${escapeHtml(dict.categoryLabel)}</span>
+                <select id="category-select" class="category-select">
+                  ${categoryOptions
+                    .map(
+                      (category) =>
+                        `<option value="${escapeHtml(category.id)}"${state.category === category.id ? " selected" : ""}>${escapeHtml(category.name)} (${formatNumber(category.count)})</option>`,
+                    )
+                    .join("")}
+                </select>
+              </label>
+            </div>
+            <p class="results-count" id="results-count" aria-live="polite"></p>
+            <div class="icon-grid" id="icon-grid"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <h3>${escapeHtml(dict.emptyTitle)}</h3>
+              <p>${escapeHtml(dict.emptyDesc)}</p>
+              <button type="button" class="btn-secondary" id="clear-filters-btn">${escapeHtml(dict.clearFilters)}</button>
+            </div>
+            <div class="load-more-wrap">
+              <button type="button" class="btn-secondary" id="load-more-btn" hidden>${escapeHtml(dict.loadMore)}</button>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  `;
+}
 
-        <div class="results-bar">
-          <span id="results-count" aria-live="polite"></span>
-        </div>
-
-        <div class="icon-grid" id="icon-grid"></div>
-
-        <div class="empty-state" id="empty-state" hidden>
-          <h2>${escapeHtml(dict.emptyTitle)}</h2>
-          <p>${escapeHtml(dict.emptyDesc)}</p>
-          <button type="button" class="btn" id="clear-filters-btn">${escapeHtml(dict.clearFilters)}</button>
-        </div>
-
-        <div class="load-more-wrap">
-          <button type="button" class="btn" id="load-more-btn" hidden>${escapeHtml(dict.loadMore)}</button>
-        </div>
-      </section>
-    </main>
-
+function renderFooter(dict: TranslationKeys): string {
+  const otherLang = state.lang === "ar" ? "en" : "ar";
+  const site = `${SITE_URL}/${state.lang}`;
+  return `
     <footer class="site-footer">
       <div class="container">
-        <p class="footer-copy">${escapeHtml(dict.footerText)}</p>
-        <nav class="footer-links" aria-label="${escapeHtml(dict.footerLinksLabel)}">
-          <a href="https://saqrtech.sqr.workers.dev/">${escapeHtml(dict.saqrTechLink)}</a>
-          <a href="https://github.com/SaqrCorp/icons.saqrtech.github.io">${escapeHtml(dict.githubLink)}</a>
-        </nav>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="./" class="footer-logo" aria-label="${escapeHtml(dict.heroTitle)}">${lockup(120, 47)}</a>
+            <p>${escapeHtml(dict.footerDesc)}</p>
+          </div>
+          ${footerColumn("footer-icons", dict.footerIcons, [
+            ["#catalogue", dict.navCatalogue],
+            [ZIP_PATH, dict.linkZip, true],
+            ["./generated/saqr-icons.css", dict.linkStylesheet],
+            ["./generated/saqr-sprite.svg", dict.linkSprite],
+          ])}
+          ${footerColumn("footer-developers", dict.footerDevelopers, [
+            [REPO_URL, dict.linkRepo],
+            [`${REPO_URL}/blob/main/packages/react/README.md`, dict.linkReact],
+            [`${REPO_URL}/blob/main/packages/svelte/README.md`, dict.linkSvelte],
+            [`${REPO_URL}/issues`, dict.linkIssues],
+          ])}
+          ${footerColumn("footer-license", dict.footerLicense, [
+            [`${REPO_URL}/blob/main/LICENSE-CC-BY-4.0`, dict.linkCcBy],
+            [`${REPO_URL}/blob/main/LICENSE-LUCIDE`, dict.linkLucide],
+            [`${REPO_URL}/blob/main/LICENSE-MIT`, dict.linkMit],
+            [`${REPO_URL}/blob/main/NOTICE`, dict.linkNotice],
+          ])}
+          ${footerColumn("footer-company", dict.footerCompany, [
+            [`${site}/`, dict.linkSite],
+            [`${site}/research/`, dict.linkResearch],
+            [`${site}/products/`, dict.linkProducts],
+            [`${site}/company/contact/`, dict.linkContact],
+          ])}
+        </div>
+        <div class="footer-bottom">
+          <p>${escapeHtml(dict.copyright.replace("{year}", String(new Date().getFullYear())))}</p>
+          <button type="button" class="footer-lang" data-lang-switch="footer" lang="${otherLang}">
+            ${icon("globe", 16)}
+            <span>${escapeHtml(dict.toggleLang)}</span>
+          </button>
+        </div>
       </div>
     </footer>
+  `;
+}
 
+function switchLanguage(root: HTMLElement, origin: string): void {
+  const apply = () => {
+    state.lang = state.lang === "en" ? "ar" : "en";
+    try {
+      localStorage.setItem("lang", state.lang);
+    } catch {
+      // ignore storage errors
+    }
+    renderShell(root);
+    renderGrid(root);
+    renderModal(root, t);
+    if (!state.selectedIcon) {
+      root
+        .querySelector<HTMLButtonElement>(`[data-lang-switch="${origin}"]`)
+        ?.focus({ preventScroll: true });
+    }
+  };
+  const startViewTransition = Reflect.get(document, "startViewTransition");
+  if (
+    typeof startViewTransition === "function" &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    startViewTransition.call(document, apply);
+    return;
+  }
+  apply();
+}
+
+function renderShell(root: HTMLElement): void {
+  const dict = t();
+  updateDocumentMetadata(dict);
+
+  root.innerHTML = `
+    <a class="skip-link" href="#catalogue">${escapeHtml(dict.skipLink)}</a>
+    ${renderHeader(dict)}
+    <main id="main-content">
+      ${renderHero(dict)}
+      ${renderGetStarted(dict)}
+      ${renderCatalogue(dict)}
+    </main>
+    ${renderFooter(dict)}
     <div class="modal-backdrop" id="icon-modal-backdrop" hidden></div>
   `;
-  root
-    .querySelector<HTMLElement>(".site-header")
-    ?.classList.toggle("scrolled", window.scrollY > 24);
+  updateSearchUi(root);
 
-  root.querySelector<HTMLButtonElement>("#btn-lang")?.addEventListener("click", () => {
-    const renderInNewLanguage = () => {
-      state.lang = state.lang === "en" ? "ar" : "en";
-      try {
-        localStorage.setItem("lang", state.lang);
-      } catch {
-        // ignore storage errors
-      }
-      renderShell(root);
-      renderGrid(root);
-      renderModal(root, t);
-      if (!state.selectedIcon) {
-        root.querySelector<HTMLButtonElement>("#btn-lang")?.focus({ preventScroll: true });
-      }
-    };
-    const startViewTransition = Reflect.get(document, "startViewTransition");
-    if (typeof startViewTransition === "function") {
-      startViewTransition.call(document, renderInNewLanguage);
-      return;
-    }
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      renderInNewLanguage();
-      return;
-    }
-
-    root.classList.add("language-switch-out");
-    window.setTimeout(() => {
-      renderInNewLanguage();
-      root.classList.remove("language-switch-out");
-      root.classList.add("language-switch-in");
-      root.addEventListener("animationend", () => root.classList.remove("language-switch-in"), {
-        once: true,
-      });
-    }, 100);
-  });
+  for (const button of root.querySelectorAll<HTMLButtonElement>("[data-lang-switch]")) {
+    button.addEventListener("click", () => switchLanguage(root, button.dataset.langSwitch ?? ""));
+  }
 
   root.querySelector<HTMLButtonElement>("#btn-theme")?.addEventListener("click", () => {
     const isDark = document.documentElement.classList.toggle("dark");
@@ -372,74 +516,35 @@ function renderShell(root: HTMLElement): void {
       ?.setAttribute("content", isDark ? "#14171d" : "#ffffff");
   });
 
-  root.querySelector<HTMLInputElement>("#search-input")?.addEventListener("input", (e) => {
-    state.query = (e.target as HTMLInputElement).value;
-    state.limit = PAGE_SIZE;
-    syncUrl();
-    renderGrid(root);
+  const menuButton = root.querySelector<HTMLButtonElement>("#menu-btn");
+  menuButton?.addEventListener("click", () => {
+    setMenuOpen(root, menuButton.getAttribute("aria-expanded") !== "true");
+  });
+  for (const link of root.querySelectorAll<HTMLAnchorElement>(".nav-link")) {
+    link.addEventListener("click", () => setMenuOpen(root, false));
+  }
+
+  const searchInput = root.querySelector<HTMLInputElement>("#search-input");
+  searchInput?.addEventListener("input", () => setQuery(root, searchInput.value));
+  root.querySelector<HTMLButtonElement>("#search-clear")?.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
+    setQuery(root, "");
+    searchInput?.focus();
   });
 
-  const categoryTrigger = root.querySelector<HTMLButtonElement>("#category-trigger");
-  const categoryMenu = root.querySelector<HTMLElement>("#category-menu");
-  categoryTrigger?.addEventListener("click", () => {
-    const isOpen = categoryTrigger.getAttribute("aria-expanded") === "true";
-    setCategoryDropdownOpen(root, !isOpen, !isOpen);
-  });
-  categoryTrigger?.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      setCategoryDropdownOpen(root, true, true);
-    } else if (event.key === "Escape") {
-      setCategoryDropdownOpen(root, false);
-    }
-  });
-  categoryMenu?.addEventListener("keydown", (event) => {
-    if (event.key === "Tab") {
-      window.setTimeout(() => setCategoryDropdownOpen(root, false), 0);
-      return;
-    }
-
-    const options = Array.from(categoryMenu.querySelectorAll<HTMLButtonElement>('[role="option"]'));
-    const currentIndex = options.findIndex((option) => option === document.activeElement);
-    let nextIndex = currentIndex;
-
-    if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % options.length;
-    else if (event.key === "ArrowUp")
-      nextIndex = (currentIndex - 1 + options.length) % options.length;
-    else if (event.key === "Home") nextIndex = 0;
-    else if (event.key === "End") nextIndex = options.length - 1;
-    else if (event.key === "Escape") {
-      event.preventDefault();
-      setCategoryDropdownOpen(root, false);
-      categoryTrigger?.focus();
-      return;
-    } else {
-      return;
-    }
-
-    event.preventDefault();
-    options[nextIndex]?.focus();
-  });
-  categoryMenu?.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return;
-    const option = event.target.closest<HTMLButtonElement>('[role="option"]');
-    if (!option) return;
-    state.category = option.dataset.category ?? "all";
-    state.limit = PAGE_SIZE;
-    syncUrl();
-    updateCategoryDropdown(root);
-    setCategoryDropdownOpen(root, false);
-    categoryTrigger?.focus();
-    renderGrid(root);
+  for (const button of root.querySelectorAll<HTMLButtonElement>(".category-btn")) {
+    button.addEventListener("click", () => setCategory(root, button.dataset.category ?? "all"));
+  }
+  root.querySelector<HTMLSelectElement>("#category-select")?.addEventListener("change", (event) => {
+    setCategory(root, (event.target as HTMLSelectElement).value);
   });
 
   root.querySelector<HTMLButtonElement>("#clear-filters-btn")?.addEventListener("click", () => {
+    if (searchInput) searchInput.value = "";
     state.query = "";
-    state.category = "all";
-    state.limit = PAGE_SIZE;
-    syncUrl();
-    renderShell(root);
-    renderGrid(root);
+    updateSearchUi(root);
+    setCategory(root, "all");
+    searchInput?.focus();
   });
 
   root.querySelector<HTMLButtonElement>("#load-more-btn")?.addEventListener("click", () => {
@@ -500,31 +605,33 @@ async function init(): Promise<void> {
   renderGrid(root);
   renderModal(root, t);
 
-  root.addEventListener("focusin", (event) => {
-    if (event.target instanceof Element && !event.target.closest(".category-dropdown")) {
-      setCategoryDropdownOpen(root, false);
-    }
+  window.matchMedia("(min-width: 60rem)").addEventListener("change", (event) => {
+    if (event.matches) setMenuOpen(root, false);
   });
 
-  document.addEventListener("pointerdown", (event) => {
-    const target = event.target;
-    if (target instanceof Element && !target.closest(".category-dropdown")) {
-      setCategoryDropdownOpen(root, false);
-    }
-  });
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      root
-        .querySelector<HTMLElement>(".site-header")
-        ?.classList.toggle("scrolled", window.scrollY > 24);
-    },
-    { passive: true },
-  );
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && state.selectedIcon) {
-      closeModal(root, t);
+    if (e.key === "Escape") {
+      if (state.selectedIcon) {
+        closeModal(root, t);
+        return;
+      }
+      const menuButton = root.querySelector<HTMLButtonElement>("#menu-btn");
+      if (menuButton?.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(root, false);
+        menuButton.focus();
+      }
+      return;
+    }
+
+    const target = e.target;
+    const typing =
+      target instanceof HTMLElement &&
+      (target.isContentEditable || ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName));
+    if (e.key === "/" && !typing && !state.selectedIcon && !e.metaKey && !e.ctrlKey) {
+      const search = root.querySelector<HTMLInputElement>("#search-input");
+      if (!search) return;
+      e.preventDefault();
+      search.focus();
     }
   });
 }

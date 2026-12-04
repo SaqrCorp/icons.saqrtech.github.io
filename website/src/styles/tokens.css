@@ -1,63 +1,48 @@
+/* Design tokens: Saqr Icons
+ *
+ * Mirrors src/styles/tokens.css in SaqrCorp/saqrcorp.github.io so the
+ * catalogue reads as part of the Saqr Tech site. Palette follows the SAQR
+ * identity standard: signal gold #DAA842 · deep ink #14171D · warm white
+ * #FFFFFF · slate #535B68. "Derived" values are tonal variants of those.
+ * Tokens below "Catalogue" exist only on this site.
+ */
+
 :root {
+  /* ── Brand colours ── */
   --gold: #daa842;
-  --gold-deep: #c0902f;
-  --gold-text: #8a6420;
+  --gold-deep: #c0902f; /* derived: hover tone for gold surfaces */
+  --gold-text: #8a6420; /* derived: gold as text on a light surface */
   --gold-dim: rgba(218, 168, 66, 0.16);
   --gold-wash: rgba(218, 168, 66, 0.07);
   --on-gold: #14171d;
 
+  /* ── Surfaces ── */
   --bg: #ffffff;
   --bg-elev: #f9f9f6;
   --bg-muted: #f4f5f7;
-  --bg-glass: var(--bg);
-  --bg-glass-solid: var(--bg);
-  --bg-subtle: var(--bg-muted);
-  --surface: var(--bg);
-  --surface-elevated: var(--bg-elev);
+  /* Ink band: the full-bleed brand surface behind the hero. It stays ink in
+     both themes; in dark mode it lifts one step to read as a band. */
+  --band-ink: #14171d;
+  --band-ink-text: #ffffff;
+  --band-ink-muted: #aab1bd;
+  --band-ink-border: rgba(255, 255, 255, 0.14);
 
+  /* ── Text ── */
   --text: #14171d;
   --text-muted: #535b68;
   --text-faint: rgba(83, 91, 104, 0.9);
+
+  /* ── Borders and fills ── */
   --border: rgba(20, 23, 29, 0.1);
   --border-solid: #e4e6eb;
-  --border-strong: var(--border-solid);
-  --grid-line: rgba(20, 23, 29, 0.032);
-  --grid-node: rgba(20, 23, 29, 0.1);
-  --grid-active-line: rgba(192, 144, 47, 0.38);
-  --grid-active-node: #c0902f;
   --fill-1: rgba(20, 23, 29, 0.05);
   --fill-2: rgba(20, 23, 29, 0.07);
   --fill-3: rgba(20, 23, 29, 0.1);
   --fill-4: rgba(20, 23, 29, 0.14);
-  --focus-ring: var(--gold-text);
-  --danger: #b42318;
-  --overlay: rgba(20, 23, 29, 0.65);
-  --preview-light-bg: #ffffff;
-  --preview-light-text: #14171d;
-  --preview-dark-bg: #14171d;
-  --preview-dark-text: #ffffff;
 
-  --font-en: "Inter Variable", system-ui, -apple-system, sans-serif;
-  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
-  --font-ar: "Cairo", system-ui, sans-serif;
-  --font-body: var(--font-en);
-  --font-sans: var(--font-body);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --shadow-float: 0 16px 40px -8px rgba(20, 23, 29, 0.16), 0 2px 6px rgba(20, 23, 29, 0.06);
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: clamp(1.6rem, 2.8vw, 2.2rem);
-  --text-4xl: clamp(2.2rem, 3.8vw, 3.4rem);
-  --text-hero: clamp(2.5rem, 4.6vw, 3.75rem);
-  --leading-tight: 1.12;
-  --leading-snug: 1.25;
-  --leading-base: 1.7;
-  --leading-loose: 1.85;
-
+  /* ── Spacing (4px base unit) ── */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -69,51 +54,74 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-20: 5rem;
-  --space-24: 6rem;
 
+  /* ── Typography ── */
+  --font-en: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --font-ar: "Cairo", system-ui, sans-serif;
+  --font-body: var(--font-en);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: clamp(1.75rem, 2.6vw, 2rem);
+  --text-4xl: clamp(2.25rem, 4vw, 3rem);
+  --text-5xl: clamp(2.5rem, 5.6vw, 4.25rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-base: 1.6;
+  --leading-loose: 1.85;
+
+  /* ── Layout ── one container for header, sections and footer. */
+  --max-width: 80rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-height: 4rem;
+  --section-space: clamp(4rem, 8vw, 6rem);
+
+  /* ── Radius (geometric, sharp) ── */
   --radius-sm: 0.125rem;
   --radius-md: 0.25rem;
-  --radius-lg: 0.375rem;
+
+  /* ── Transitions ── */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --transition-fast: 0.18s var(--ease-out-expo);
   --transition-base: 0.3s var(--ease-out-expo);
-  --shadow-soft: 0 12px 32px -4px rgba(20, 23, 29, 0.1), 0 2px 6px rgba(20, 23, 29, 0.04);
 
-  --max-width: 72rem;
-  --nav-max-width: 73.75rem;
-  --nav-scrolled-width: 65rem;
-  --header-height: 3.5rem;
-  --nav-top: 1.25rem;
-  --hero-min-height: 32rem;
-  --hero-grid-size: 46px;
+  /* ── Catalogue ── */
+  --overlay: rgba(20, 23, 29, 0.65);
+  --preview-light-bg: #ffffff;
+  --preview-light-text: #14171d;
+  --preview-dark-bg: #14171d;
+  --preview-dark-text: #ffffff;
+  --sidebar-width: 15rem;
+  --toolbar-height: 4.5rem;
 }
 
 html.dark {
   --bg: #14171d;
   --bg-elev: #1d212a;
   --bg-muted: #262a34;
-  --bg-glass: var(--bg);
-  --bg-glass-solid: var(--bg);
-  --surface: var(--bg);
-  --surface-elevated: var(--bg-elev);
+  --band-ink: #1d212a;
 
   --text: #ffffff;
   --text-muted: #aab1bd;
   --text-faint: rgba(255, 255, 255, 0.6);
+
   --border: rgba(255, 255, 255, 0.12);
   --border-solid: #2c313b;
-  --border-strong: var(--border-solid);
-  --grid-line: rgba(255, 255, 255, 0.035);
-  --grid-node: rgba(255, 255, 255, 0.1);
-  --grid-active-line: rgba(218, 168, 66, 0.38);
-  --grid-active-node: #daa842;
   --fill-1: rgba(255, 255, 255, 0.06);
   --fill-2: rgba(255, 255, 255, 0.08);
   --fill-3: rgba(255, 255, 255, 0.12);
   --fill-4: rgba(255, 255, 255, 0.18);
-  --focus-ring: var(--gold);
+
   --gold-text: var(--gold);
   --gold-wash: rgba(218, 168, 66, 0.05);
-  --shadow-soft: 0 16px 42px -4px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(255, 255, 255, 0.04);
+
+  --shadow-float: 0 20px 50px -8px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(255, 255, 255, 0.05);
 }

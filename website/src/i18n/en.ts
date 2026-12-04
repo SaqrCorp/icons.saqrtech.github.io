@@ -1,17 +1,46 @@
 export interface TranslationKeys {
   pageTitle: string;
   metaDescription: string;
+  skipLink: string;
+  navLabel: string;
+  navCatalogue: string;
+  navGetStarted: string;
+  navGithub: string;
+  navSaqrTech: string;
+  navMenu: string;
+  toggleTheme: string;
+  toggleLang: string;
+  heroEyebrow: string;
   heroTitle: string;
   heroDesc: string;
   downloadAll: string;
-  cssQuickStartTitle: string;
-  cssQuickStartDescription: string;
-  archiveQuickStartTitle: string;
-  archiveQuickStartDescription: string;
-  toggleTheme: string;
-  toggleLang: string;
+  browseCatalogue: string;
+  factsLabel: string;
+  factIcons: string;
+  factCategories: string;
+  factGrid: string;
+  factGridValue: string;
+  factStroke: string;
+  factStrokeValue: string;
+  factLicense: string;
+  startEyebrow: string;
+  startTitle: string;
+  startLead: string;
+  cdnTitle: string;
+  cdnDesc: string;
+  zipTitle: string;
+  zipDesc: string;
+  zipLink: string;
+  pkgTitle: string;
+  pkgDesc: string;
+  pkgReact: string;
+  pkgSvelte: string;
+  catalogueEyebrow: string;
+  catalogueTitle: string;
+  catalogueLead: string;
   searchPlaceholder: string;
   searchLabel: string;
+  searchClear: string;
   allCategories: string;
   categoryLabel: string;
   showingCount: string;
@@ -38,33 +67,81 @@ export interface TranslationKeys {
   cssFontUsage: string;
   cdnUsage: string;
   licenseNotice: string;
-  footerText: string;
-  footerLinksLabel: string;
+  footerDesc: string;
+  footerIcons: string;
+  footerDevelopers: string;
+  footerLicense: string;
+  footerCompany: string;
+  linkZip: string;
+  linkStylesheet: string;
+  linkSprite: string;
+  linkRepo: string;
+  linkReact: string;
+  linkSvelte: string;
+  linkIssues: string;
+  linkCcBy: string;
+  linkLucide: string;
+  linkMit: string;
+  linkNotice: string;
+  linkSite: string;
+  linkResearch: string;
+  linkProducts: string;
+  linkContact: string;
+  copyright: string;
   loadError: string;
-  saqrTechLink: string;
-  githubLink: string;
 }
 
 export const en: TranslationKeys = {
-  pageTitle: "Saqr Icons — Canonical Icon System by Saqr Tech",
+  pageTitle: "Saqr Icons | Saqr Tech",
   metaDescription:
     "Browse and download 2,055 canonical 24×24 outline SVG icons by Saqr Tech, with React, Svelte, CSS font, and direct SVG usage.",
+  skipLink: "Skip to content",
+  navLabel: "Primary",
+  navCatalogue: "Catalogue",
+  navGetStarted: "Get started",
+  navGithub: "GitHub",
+  navSaqrTech: "Saqr Tech",
+  navMenu: "Menu",
+  toggleTheme: "Toggle color theme",
+  toggleLang: "العربية",
+  heroEyebrow: "Saqr Tech · Open source",
   heroTitle: "Saqr Icons",
   heroDesc:
-    "2,055 canonical 24×24 outline SVG icons generated from a single source of truth for web, React, Svelte, CSS icon fonts, and direct SVG download.",
-  downloadAll: "Download All SVGs (ZIP)",
-  cssQuickStartTitle: "Use CSS icons without installing",
-  cssQuickStartDescription:
-    "Add the stylesheet once. Open any icon and copy its matching class from the CDN tab.",
-  archiveQuickStartTitle: "Download for apps and projects",
-  archiveQuickStartDescription:
-    "Download and extract the SVG collection to include icons in your app or web project.",
-  toggleTheme: "Theme",
-  toggleLang: "العربية",
-  searchPlaceholder: "Search icons by name, ID, or tag...",
+    "2,055 outline icons on a 24 × 24 grid, drawn with one stroke and generated from one source. Use them as SVG files, a CSS icon font, or React and Svelte components.",
+  downloadAll: "Download all SVGs",
+  browseCatalogue: "Browse the catalogue",
+  factsLabel: "The icon set",
+  factIcons: "Icons",
+  factCategories: "Categories",
+  factGrid: "Grid",
+  factGridValue: "24 × 24",
+  factStroke: "Stroke",
+  factStrokeValue: "1.75",
+  factLicense: "License",
+  startEyebrow: "Get started",
+  startTitle: "Three ways to use the set",
+  startLead:
+    "Every format is built from the same SVG sources, so an icon looks the same wherever you use it.",
+  cdnTitle: "CDN stylesheet",
+  cdnDesc:
+    "Add the stylesheet once, then place any icon with its class. Open an icon to copy its class name.",
+  zipTitle: "SVG files",
+  zipDesc: "Download every icon as a standalone SVG for design tools, apps and build pipelines.",
+  zipLink: "Download the ZIP",
+  pkgTitle: "React and Svelte",
+  pkgDesc:
+    "Tree-shakeable components with size, color, stroke width and title props. The packages are not on npm yet.",
+  pkgReact: "React package",
+  pkgSvelte: "Svelte package",
+  catalogueEyebrow: "Catalogue",
+  catalogueTitle: "Browse the icons",
+  catalogueLead:
+    "Open an icon to change its size, stroke and color, then copy the SVG or a usage snippet.",
+  searchPlaceholder: "Search by name, ID or tag",
   searchLabel: "Search icons",
-  allCategories: "All categories",
-  categoryLabel: "Filter by category",
+  searchClear: "Clear search",
+  allCategories: "All icons",
+  categoryLabel: "Categories",
   showingCount: "Showing {shown} of {total} icons",
   loadMore: "Load more icons",
   emptyTitle: "No icons match your filter",
@@ -90,10 +167,27 @@ export const en: TranslationKeys = {
   cdnUsage: "CDN stylesheet + icon class",
   licenseNotice:
     "Artwork based on Lucide (ISC); Saqr Tech modifications licensed under CC BY 4.0. Code licensed under MIT.",
-  footerText:
-    "Saqr Icons by Saqr Tech · Based on Lucide (ISC) · Artwork: CC BY 4.0 · Software: MIT",
-  footerLinksLabel: "Related links",
+  footerDesc:
+    "The interface icon set of Saqr Tech, based on Lucide. Artwork under CC BY 4.0, code under MIT.",
+  footerIcons: "Icons",
+  footerDevelopers: "Developers",
+  footerLicense: "License",
+  footerCompany: "Saqr Tech",
+  linkZip: "All SVGs (ZIP)",
+  linkStylesheet: "CSS stylesheet",
+  linkSprite: "SVG sprite",
+  linkRepo: "GitHub repository",
+  linkReact: "React package",
+  linkSvelte: "Svelte package",
+  linkIssues: "Report an issue",
+  linkCcBy: "Artwork: CC BY 4.0",
+  linkLucide: "Lucide: ISC",
+  linkMit: "Code: MIT",
+  linkNotice: "Notice",
+  linkSite: "Website",
+  linkResearch: "Research",
+  linkProducts: "Products",
+  linkContact: "Contact",
+  copyright: "© {year} Saqr Tech for Software and Technology Development, Cairo, Egypt",
   loadError: "The icon catalogue could not be loaded. Check your connection and reload the page.",
-  saqrTechLink: "Saqr Tech website",
-  githubLink: "Saqr Icons on GitHub",
 };
