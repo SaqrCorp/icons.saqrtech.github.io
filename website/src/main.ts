@@ -185,6 +185,7 @@ function renderShell(root: HTMLElement): void {
             class="header-control theme-control"
             id="btn-theme"
             aria-label="${escapeHtml(dict.toggleTheme)}"
+            aria-pressed="${document.documentElement.classList.contains("dark")}"
             title="${escapeHtml(dict.toggleTheme)}"
           >
               <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -324,6 +325,11 @@ function renderShell(root: HTMLElement): void {
   root.querySelector<HTMLButtonElement>("#btn-lang")?.addEventListener("click", () => {
     const renderInNewLanguage = () => {
       state.lang = state.lang === "en" ? "ar" : "en";
+      try {
+        localStorage.setItem("lang", state.lang);
+      } catch {
+        // ignore storage errors
+      }
       renderShell(root);
       renderGrid(root);
       renderModal(root, t);
@@ -355,6 +361,7 @@ function renderShell(root: HTMLElement): void {
 
   root.querySelector<HTMLButtonElement>("#btn-theme")?.addEventListener("click", () => {
     const isDark = document.documentElement.classList.toggle("dark");
+    root.querySelector("#btn-theme")?.setAttribute("aria-pressed", String(isDark));
     try {
       localStorage.setItem("theme", isDark ? "dark" : "light");
     } catch {
@@ -451,27 +458,38 @@ async function init(): Promise<void> {
   const root = document.querySelector<HTMLElement>("#app");
   if (!root) return;
 
+  // theme-init.js applies the saved language to <html> before first paint.
+  if (document.documentElement.lang === "ar") state.lang = "ar";
+
   const params = new URLSearchParams(window.location.search);
   state.query = params.get("q") ?? "";
-  state.category = params.get("cat") ?? "all";
 
-  const [catalogueRes, spriteRes] = await Promise.all([
-    fetch("./generated/catalogue.json"),
-    fetch("./generated/saqr-sprite.svg"),
-  ]);
-
-  if (!catalogueRes.ok || !spriteRes.ok) {
-    throw new Error("Failed to load Saqr Icons catalogue assets.");
+  try {
+    const catalogueRes = await fetch("./generated/catalogue.json");
+    if (!catalogueRes.ok) throw new Error(`HTTP ${catalogueRes.status}`);
+    state.catalogue = (await catalogueRes.json()) as CatalogueData;
+  } catch {
+    updateDocumentMetadata(t());
+    root.innerHTML = `<p class="load-error" role="alert">${escapeHtml(t().loadError)}</p>`;
+    return;
   }
 
-  state.catalogue = (await catalogueRes.json()) as CatalogueData;
-  const spriteText = await spriteRes.text();
-  const spriteContainer = document.createElement("div");
-  spriteContainer.innerHTML = spriteText;
-  const svgEl = spriteContainer.querySelector("svg");
-  if (svgEl) {
-    document.body.prepend(svgEl);
-  }
+  const requestedCategory = params.get("cat");
+  state.category =
+    state.catalogue.categories.find((category) => category.id === requestedCategory)?.id ?? "all";
+
+  // The catalogue already carries every icon body, so build the <use> sprite
+  // from it instead of downloading the same markup a second time.
+  const sprite = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  sprite.setAttribute("aria-hidden", "true");
+  sprite.style.display = "none";
+  sprite.innerHTML = state.catalogue.icons
+    .map(
+      (ic) =>
+        `<symbol id="saqr-${ic.id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">${ic.body}</symbol>`,
+    )
+    .join("");
+  document.body.prepend(sprite);
 
   const initialIconId = params.get("icon");
   if (initialIconId) {

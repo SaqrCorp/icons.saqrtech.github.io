@@ -38,14 +38,16 @@ export const ar: TranslationKeys = {
   downloadSvg: "تنزيل SVG",
   copyBtn: "نسخ",
   svgSource: "مصدر SVG",
-  npmReactUsage: "React (@saqr-tech/icons-react)",
-  npmSvelteUsage: "Svelte (@saqr-tech/icons-svelte)",
+  npmReactUsage: "React (@saqr-tech/icons-react، لم تُنشر على npm بعد)",
+  npmSvelteUsage: "Svelte (@saqr-tech/icons-svelte، لم تُنشر على npm بعد)",
   cssFontUsage: "خط الأيقونات CSS (WOFF2)",
   cdnUsage: "ورقة الأنماط وفئة الأيقونة عبر CDN",
   licenseNotice:
     "الأعمال الفنية مبنية على Lucide (ISC)، وتعديلات صقر تك مرخصة بموجب CC BY 4.0. الشيفرة البرمجية مرخصة بموجب MIT.",
-  footerText: "أيقونات صقر من صقر تك · مبنية على Lucide (ISC) · الأعمال الفنية: CC BY 4.0 · البرمجيات: MIT",
+  footerText:
+    "أيقونات صقر من صقر تك · مبنية على Lucide (ISC) · الأعمال الفنية: CC BY 4.0 · البرمجيات: MIT",
   footerLinksLabel: "روابط ذات صلة",
+  loadError: "تعذّر تحميل فهرس الأيقونات. تحقّق من اتصالك ثم أعد تحميل الصفحة.",
   saqrTechLink: "موقع صقر تك",
   githubLink: "أيقونات صقر على GitHub",
 };

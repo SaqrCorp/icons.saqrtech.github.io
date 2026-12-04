@@ -98,7 +98,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
     css: dict.cssFontUsage,
     cdn: dict.cdnUsage,
   };
-  const activeSnippet = snippets[state.activeSnippet] ? state.activeSnippet : "react";
+  const activeSnippet = snippets[state.activeSnippet] ? state.activeSnippet : "cdn";
   state.activeSnippet = activeSnippet;
   const svgCode = buildSvgMarkup(icon, state.previewSize, state.previewStroke, state.previewColor);
   const cpHex = icon.codepoint ? `\\${icon.codepoint.toString(16)}` : "";
@@ -160,10 +160,10 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
           <button type="button" class="btn snippet-copy" id="btn-copy-snippet" aria-live="polite">${escapeHtml(dict.copyBtn)}</button>
         </div>
         <div class="snippet-tabs" role="tablist" aria-labelledby="snippet-title">
+          <button type="button" id="tab-cdn" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "cdn"}" aria-controls="usage-panel" tabindex="${activeSnippet === "cdn" ? "0" : "-1"}" data-snippet="cdn">CDN</button>
+          <button type="button" id="tab-css" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "css"}" aria-controls="usage-panel" tabindex="${activeSnippet === "css" ? "0" : "-1"}" data-snippet="css">CSS</button>
           <button type="button" id="tab-react" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "react"}" aria-controls="usage-panel" tabindex="${activeSnippet === "react" ? "0" : "-1"}" data-snippet="react">React</button>
           <button type="button" id="tab-svelte" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "svelte"}" aria-controls="usage-panel" tabindex="${activeSnippet === "svelte" ? "0" : "-1"}" data-snippet="svelte">Svelte</button>
-          <button type="button" id="tab-css" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "css"}" aria-controls="usage-panel" tabindex="${activeSnippet === "css" ? "0" : "-1"}" data-snippet="css">CSS</button>
-          <button type="button" id="tab-cdn" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "cdn"}" aria-controls="usage-panel" tabindex="${activeSnippet === "cdn" ? "0" : "-1"}" data-snippet="cdn">CDN</button>
         </div>
         <div class="snippet-panel" id="usage-panel" role="tabpanel" aria-labelledby="tab-${activeSnippet}" tabindex="0">
           <pre class="code-box"><code id="usage-source">${escapeHtml(snippets[activeSnippet])}</code></pre>

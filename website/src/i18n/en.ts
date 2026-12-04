@@ -40,6 +40,7 @@ export interface TranslationKeys {
   licenseNotice: string;
   footerText: string;
   footerLinksLabel: string;
+  loadError: string;
   saqrTechLink: string;
   githubLink: string;
 }
@@ -83,14 +84,16 @@ export const en: TranslationKeys = {
   downloadSvg: "Download SVG",
   copyBtn: "Copy",
   svgSource: "SVG Source",
-  npmReactUsage: "React (@saqr-tech/icons-react)",
-  npmSvelteUsage: "Svelte (@saqr-tech/icons-svelte)",
+  npmReactUsage: "React (@saqr-tech/icons-react, not yet on npm)",
+  npmSvelteUsage: "Svelte (@saqr-tech/icons-svelte, not yet on npm)",
   cssFontUsage: "CSS Icon Font (WOFF2)",
   cdnUsage: "CDN stylesheet + icon class",
   licenseNotice:
     "Artwork based on Lucide (ISC); Saqr Tech modifications licensed under CC BY 4.0. Code licensed under MIT.",
-  footerText: "Saqr Icons by Saqr Tech · Based on Lucide (ISC) · Artwork: CC BY 4.0 · Software: MIT",
+  footerText:
+    "Saqr Icons by Saqr Tech · Based on Lucide (ISC) · Artwork: CC BY 4.0 · Software: MIT",
   footerLinksLabel: "Related links",
+  loadError: "The icon catalogue could not be loaded. Check your connection and reload the page.",
   saqrTechLink: "Saqr Tech website",
   githubLink: "Saqr Icons on GitHub",
 };

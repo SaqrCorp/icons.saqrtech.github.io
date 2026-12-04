@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+/* Component display rules (.btn is inline-flex) must not override the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   color-scheme: light;
@@ -513,10 +518,6 @@ html[lang="ar"] .hero h1 {
   transition: background-color var(--transition-base), border-color var(--transition-base);
 }
 
-.category-menu[hidden] {
-  display: none;
-}
-
 .category-menu:not([hidden]) {
   animation: dropdown-enter 140ms var(--ease-out-quart) both;
 }
@@ -622,6 +623,13 @@ html[lang="ar"] .hero h1 {
   text-overflow: ellipsis;
   white-space: nowrap;
   transition: color var(--transition-base);
+}
+
+.load-error {
+  max-inline-size: 40rem;
+  margin: 6rem auto;
+  padding-inline: 1.5rem;
+  text-align: center;
 }
 
 .empty-state {
@@ -735,10 +743,6 @@ html[lang="ar"] .empty-state h2 {
 
 .modal-backdrop.modal-leaving {
   animation: backdrop-leave 140ms ease-in both;
-}
-
-.modal-backdrop[hidden] {
-  display: none;
 }
 
 .modal-dialog {
