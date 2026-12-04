@@ -14,7 +14,7 @@ pnpm test
 
 ## Cloudflare Workers Deployment
 
-The catalogue is served at `https://icons.sqr.workers.dev/` by an assets-only Cloudflare Worker using the built files in `website/dist`. The root `wrangler.jsonc` points at that output. Unknown paths return `404.html` with a 404 status, so a mistyped font or stylesheet URL fails loudly instead of returning the catalogue page. Response headers (caching, CORS for fonts, security headers) live in `website/public/_headers`.
+The catalogue is served at `https://icons.sqr.workers.dev/` by an assets-only Cloudflare Worker using the built files in `website/dist`. The root `wrangler.jsonc` points at that output. Its `name` must stay `icons`, the Worker name in the Cloudflare dashboard: Workers Builds refuses to deploy when the two differ. Unknown paths return `404.html` with a 404 status, so a mistyped font or stylesheet URL fails loudly instead of returning the catalogue page. Response headers (caching, CORS for fonts, security headers) live in `website/public/_headers`.
 
 For Cloudflare Workers Builds, use the repository root as the project root, `pnpm run build` as the build command, and `pnpm run deploy:worker` as the deploy command. Use Node.js 22.13 or later and pnpm 11.25.0.
 
