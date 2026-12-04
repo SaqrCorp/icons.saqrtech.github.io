@@ -12,13 +12,9 @@ pnpm build
 pnpm test
 ```
 
-## GitHub Pages Deployment
-
-Pushing to `main` triggers `.github/workflows/deploy-pages.yml`, which builds `website/dist` and deploys to GitHub Pages (`https://icons.saqrtech.github.io`).
-
 ## Cloudflare Workers Deployment
 
-The catalogue is served by a Cloudflare Worker using the built files in `website/dist`. The root `wrangler.jsonc` points the Worker asset binding at that output, and `worker/index.js` forwards requests to it.
+The catalogue is served at `https://icons.sqr.workers.dev/` by an assets-only Cloudflare Worker using the built files in `website/dist`. The root `wrangler.jsonc` points at that output. Unknown paths return `404.html` with a 404 status, so a mistyped font or stylesheet URL fails loudly instead of returning the catalogue page. Response headers (caching, CORS for fonts, security headers) live in `website/public/_headers`.
 
 For Cloudflare Workers Builds, use the repository root as the project root, `pnpm run build` as the build command, and `pnpm run deploy:worker` as the deploy command. Use Node.js 22.12 or later and pnpm 11.25.0.
 

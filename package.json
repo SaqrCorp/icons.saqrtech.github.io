@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Saqr Icons — Canonical SVG icon collection, developer packages, icon fonts, and searchable catalogue by Saqr Tech.",
-  "homepage": "https://icons.saqrtech.github.io",
+  "homepage": "https://icons.sqr.workers.dev/",
   "repository": {
     "type": "git",
     "url": "https://github.com/SaqrCorp/icons.saqrtech.github.io.git"

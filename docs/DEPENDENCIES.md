@@ -16,7 +16,7 @@ Every production and development dependency in the **Saqr Icons** workspace is d
 | `typescript` | `^5.7.3` | Root dev | Apache-2.0 | Strict TypeScript compilation (`strict: true`) |
 | `@types/react` | `^19.0.0` | `packages/react` dev | MIT | React TypeScript definitions for building `@saqr-tech/icons-react` |
 | `react` | `^19.0.0` | `packages/react` dev/peer | MIT | Peer runtime for React icon components |
-| `vite` | `^6.2.0` | `website` dev | MIT | Static site bundler for `icons.saqrtech.github.io` |
+| `vite` | `^6.2.0` | `website` dev | MIT | Static site bundler for the catalogue at `icons.sqr.workers.dev` |
 | `@fontsource-variable/inter` | `^5.1.1` | `website` runtime | SIL OFL-1.1 | Self-hosts Inter for Latin body text using the Saqr Tech type system |
 | `@fontsource-variable/space-grotesk` | `^5.3.0` | `website` runtime | SIL OFL-1.1 | Self-hosts Space Grotesk for headings to match the Saqr Tech type system |
 | `@fontsource/cairo` | `^5.3.0` | `website` runtime | SIL OFL-1.1 | Self-hosts Cairo for native Arabic typography |
