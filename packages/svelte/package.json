@@ -26,7 +26,14 @@
     },
     "./icons/*": "./src/generated/icons/*"
   },
-  "files": ["src/generated", "README.md", "LICENSE-MIT", "LICENSE-CC-BY-4.0", "LICENSE-LUCIDE", "NOTICE"],
+  "files": [
+    "src/generated",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-CC-BY-4.0",
+    "LICENSE-LUCIDE",
+    "NOTICE"
+  ],
   "peerDependencies": {
     "svelte": ">=4.0.0"
   },

@@ -47,11 +47,13 @@ export function renderIconSvg(id: string, options: IconRenderOptions = {}): stri
   if (options.className) {
     attrs.push(`class="${escapeAttr(options.className)}"`);
   }
-  if (options.ariaLabel) {
+  if (options.ariaLabel || options.title) {
     attrs.push(`role="img"`);
-    attrs.push(`aria-label="${escapeAttr(options.ariaLabel)}"`);
-  } else if (!options.title) {
+  } else {
     attrs.push(`aria-hidden="true"`);
+  }
+  if (options.ariaLabel) {
+    attrs.push(`aria-label="${escapeAttr(options.ariaLabel)}"`);
   }
 
   const titleEl = options.title ? `<title>${escapeAttr(options.title)}</title>` : "";

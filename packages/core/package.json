@@ -11,6 +11,10 @@
     "url": "https://github.com/SaqrCorp/icons.saqrtech.github.io.git",
     "directory": "packages/core"
   },
+  "keywords": ["icons", "svg", "saqr-icons"],
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -28,10 +32,19 @@
     },
     "./svg/outline/*": "./svg/outline/*"
   },
-  "files": ["dist", "svg", "metadata", "LICENSE-MIT", "LICENSE-CC-BY-4.0", "LICENSE-LUCIDE", "NOTICE"],
+  "files": [
+    "dist",
+    "svg",
+    "metadata",
+    "LICENSE-MIT",
+    "LICENSE-CC-BY-4.0",
+    "LICENSE-LUCIDE",
+    "NOTICE"
+  ],
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "typecheck": "tsc --noEmit",
-    "build": "node scripts/generate.mjs && tsc"
+    "build": "node scripts/generate.mjs && tsc",
+    "prepack": "pnpm run build"
   }
 }
