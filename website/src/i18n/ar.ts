@@ -43,8 +43,8 @@ export const ar: TranslationKeys = {
   cssFontUsage: "خط الأيقونات CSS (WOFF2)",
   cdnUsage: "ورقة الأنماط وفئة الأيقونة عبر CDN",
   licenseNotice:
-    "الأعمال الفنية مرخصة بموجب CC BY 4.0 من صقر تك. الشيفرة البرمجية مرخصة بموجب MIT.",
-  footerText: "أيقونات صقر من صقر تك · الأعمال الفنية: CC BY 4.0 · البرمجيات: MIT",
+    "الأعمال الفنية مبنية على Lucide (ISC)، وتعديلات صقر تك مرخصة بموجب CC BY 4.0. الشيفرة البرمجية مرخصة بموجب MIT.",
+  footerText: "أيقونات صقر من صقر تك · مبنية على Lucide (ISC) · الأعمال الفنية: CC BY 4.0 · البرمجيات: MIT",
   footerLinksLabel: "روابط ذات صلة",
   saqrTechLink: "موقع صقر تك",
   githubLink: "أيقونات صقر على GitHub",

@@ -44,7 +44,7 @@ For another icon, open it in the catalogue and copy its class from the **CDN** t
 
 ## Use icons offline
 
-Download the archive, then extract it into your app's static assets folder (for example, `public/saqr-icons/`). It contains the SVGs under `svg/outline/`, metadata, and the icon artwork license.
+Download the archive, then extract it into your app's static assets folder (for example, `public/saqr-icons/`). It contains the SVGs under `svg/outline/`, metadata, and the icon artwork licenses.
 
 Download: [saqr-icons-all.zip](https://icons.sqr.workers.dev/generated/saqr-icons-all.zip)
 
@@ -94,4 +94,4 @@ Use the same `saqr-icon` classes shown above; the font and icons will then load 
 
 ## License
 
-Icon artwork is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). Software and tooling are licensed under the [MIT License](LICENSE-MIT). When redistributing icons, credit Saqr Icons and link to the [catalogue](https://icons.sqr.workers.dev/).
+The icon artwork is a restyled derivative of [Lucide](https://lucide.dev/), used under its ISC license (with Feather's MIT license for the icons Lucide took from Feather); see [LICENSE-LUCIDE](LICENSE-LUCIDE). Saqr Tech's modifications are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). Software and tooling are licensed under the [MIT License](LICENSE-MIT). When redistributing icons, keep `LICENSE-LUCIDE` and `NOTICE` with them, credit Saqr Icons and Lucide, and link to the [catalogue](https://icons.sqr.workers.dev/). See [NOTICE](NOTICE) for details.

@@ -87,8 +87,9 @@ export const en: TranslationKeys = {
   npmSvelteUsage: "Svelte (@saqr-tech/icons-svelte)",
   cssFontUsage: "CSS Icon Font (WOFF2)",
   cdnUsage: "CDN stylesheet + icon class",
-  licenseNotice: "Artwork licensed under CC BY 4.0 by Saqr Tech. Code licensed under MIT.",
-  footerText: "Saqr Icons by Saqr Tech · Artwork: CC BY 4.0 · Software: MIT",
+  licenseNotice:
+    "Artwork based on Lucide (ISC); Saqr Tech modifications licensed under CC BY 4.0. Code licensed under MIT.",
+  footerText: "Saqr Icons by Saqr Tech · Based on Lucide (ISC) · Artwork: CC BY 4.0 · Software: MIT",
   footerLinksLabel: "Related links",
   saqrTechLink: "Saqr Tech website",
   githubLink: "Saqr Icons on GitHub",

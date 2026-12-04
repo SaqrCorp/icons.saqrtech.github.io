@@ -59,6 +59,13 @@ fs.writeFileSync(path.join(FONTS_GEN_DIR, "saqr-icons.woff2"), woff2Buffer);
 
 // 3. Emit CSS stylesheet + JSON mapping
 const cssLines = [
+  "/*!",
+  " * Saqr Icons by Saqr Tech, a restyled derivative of Lucide (https://lucide.dev/).",
+  " * Lucide: ISC License, Copyright (c) 2026 Lucide Icons and Contributors.",
+  " * Feather: MIT License, Copyright (c) 2013-present Cole Bemis.",
+  " * Saqr Tech modifications: CC BY 4.0. Full notices: LICENSE-LUCIDE and NOTICE",
+  " * next to this file, or https://github.com/SaqrCorp/icons.saqrtech.github.io",
+  " */",
   "@font-face {",
   `  font-family: "Saqr Icons";`,
   `  src: url("../generated/saqr-icons.woff2") format("woff2"),`,

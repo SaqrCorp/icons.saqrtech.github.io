@@ -66,6 +66,11 @@ if (fs.existsSync(srcFontCss)) {
   fs.writeFileSync(path.join(OUT_DIR, "saqr-icons.css"), fontCss, "utf8");
 }
 
+// License notices travel with the CDN copies of the font and stylesheet.
+for (const file of ["LICENSE-LUCIDE", "LICENSE-CC-BY-4.0", "NOTICE"]) {
+  fs.copyFileSync(path.join(ROOT_DIR, file), path.join(OUT_DIR, file));
+}
+
 // Copy archives if built
 const srcAllZip = path.join(ARCHIVES_DIR, "saqr-icons-all.zip");
 if (fs.existsSync(srcAllZip)) {

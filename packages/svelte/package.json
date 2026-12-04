@@ -2,7 +2,7 @@
   "name": "@saqr-tech/icons-svelte",
   "version": "1.0.0",
   "description": "Tree-shakeable Svelte components for Saqr Icons by Saqr Tech.",
-  "license": "MIT",
+  "license": "MIT AND CC-BY-4.0 AND ISC",
   "type": "module",
   "sideEffects": false,
   "homepage": "https://icons.sqr.workers.dev/",
@@ -26,7 +26,7 @@
     },
     "./icons/*": "./src/generated/icons/*"
   },
-  "files": ["src/generated", "README.md", "LICENSE-MIT", "LICENSE-CC-BY-4.0", "NOTICE"],
+  "files": ["src/generated", "README.md", "LICENSE-MIT", "LICENSE-CC-BY-4.0", "LICENSE-LUCIDE", "NOTICE"],
   "peerDependencies": {
     "svelte": ">=4.0.0"
   },

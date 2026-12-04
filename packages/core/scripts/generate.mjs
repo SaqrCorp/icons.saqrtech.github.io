@@ -14,7 +14,7 @@ fs.mkdirSync(OUT_SVG_DIR, { recursive: true });
 fs.mkdirSync(OUT_META_DIR, { recursive: true });
 fs.mkdirSync(OUT_GEN_ICONS_DIR, { recursive: true });
 
-for (const file of ["LICENSE-MIT", "LICENSE-CC-BY-4.0", "NOTICE"]) {
+for (const file of ["LICENSE-MIT", "LICENSE-CC-BY-4.0", "LICENSE-LUCIDE", "NOTICE"]) {
   fs.copyFileSync(path.join(ROOT_DIR, file), path.join(PKG_DIR, file));
 }
 

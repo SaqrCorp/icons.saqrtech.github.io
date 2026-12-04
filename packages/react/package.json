@@ -2,7 +2,7 @@
   "name": "@saqr-tech/icons-react",
   "version": "1.0.0",
   "description": "Tree-shakeable React components for Saqr Icons by Saqr Tech.",
-  "license": "MIT",
+  "license": "MIT AND CC-BY-4.0 AND ISC",
   "type": "module",
   "sideEffects": false,
   "homepage": "https://icons.sqr.workers.dev/",
@@ -27,7 +27,7 @@
       "import": "./dist/generated/icons/*.js"
     }
   },
-  "files": ["dist", "README.md", "LICENSE-MIT", "LICENSE-CC-BY-4.0", "NOTICE"],
+  "files": ["dist", "README.md", "LICENSE-MIT", "LICENSE-CC-BY-4.0", "LICENSE-LUCIDE", "NOTICE"],
   "peerDependencies": {
     "react": ">=18.0.0"
   },

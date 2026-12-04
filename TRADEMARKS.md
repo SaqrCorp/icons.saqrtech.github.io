@@ -2,7 +2,7 @@
 
 The names **Saqr**, **Saqr Tech** (`صقر تك`), **Saqr Icons**, and all associated logos, wordmarks, brand marks, and visual identity elements are trademarks or brand assets of **Saqr Tech**.
 
-Neither `LICENSE-CC-BY-4.0` (covering original Saqr icon artwork) nor `LICENSE-MIT` (covering software code) grants any right, license, or permission to:
+None of `LICENSE-CC-BY-4.0` (covering Saqr Tech's modifications to the icon artwork), `LICENSE-LUCIDE` (covering the underlying Lucide artwork), or `LICENSE-MIT` (covering software code) grants any right, license, or permission to:
 
 1. Use any Saqr Tech name, logo, wordmark, or brand mark to imply endorsement, sponsorship, affiliation, or official status.
 2. Redistribute modified or unmodified icons under a name or brand presentation that suggests the derivative work is an official Saqr Tech release.
