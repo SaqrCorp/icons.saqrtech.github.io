@@ -7,6 +7,7 @@ Every production and development dependency in the **Saqr Icons** workspace is d
 | `@biomejs/biome` | `^1.9.4` | Root dev | MIT / Apache-2.0 | Single linter and formatter for TypeScript, JavaScript, and JSON |
 | `@types/node` | `^22.10.0` | Root dev | MIT | Node.js TypeScript type definitions |
 | `archiver` | `^7.0.1` | Root dev | MIT | Deterministic ZIP archive generation for SVG collections |
+| `canvaskit-wasm` | `^0.42.0` | Root dev | BSD-3-Clause | Skia path ops that turn icon strokes into filled outlines for the icon font |
 | `svg2ttf` | `^6.0.3` | Root dev | MIT | Converts SVG font streams into TrueType (`.ttf`) fonts |
 | `svgicons2svgfont` | `^15.0.0` | Root dev | MIT | Combines canonical SVG icons into an SVG font with PUA codepoints |
 | `svgo` | `^3.3.2` | Root dev | MIT | Deterministic SVG optimization preserving `viewBox` and geometry |
