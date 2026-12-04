@@ -14,15 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
+      # Version comes from "packageManager" in package.json.
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11.25.0
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "pnpm"
@@ -30,23 +29,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Validate canonical SVGs and metadata
-        run: pnpm validate
-
       - name: Lint and format check
         run: pnpm lint
 
-      - name: Build fonts and CSS
-        run: pnpm build:fonts
-
-      - name: Build packages
-        run: pnpm build:packages
-
-      - name: Build archives
-        run: pnpm build:archives
-
-      - name: Build website
-        run: pnpm build:website
+      # Validates icons, then builds packages, fonts, archives and the website.
+      - name: Build
+        run: pnpm build
 
       - name: Run automated tests
         run: pnpm test

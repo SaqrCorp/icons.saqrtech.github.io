@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Saqr Icons — Canonical Icon System by Saqr Tech</title>
     <link rel="icon" type="image/svg+xml" href="./saqr-falcon.svg" />
-    <link rel="canonical" href="https://icons.saqrtech.github.io/" />
+    <link rel="canonical" href="https://icons.sqr.workers.dev/" />
     <meta
       name="description"
       content="Browse and download 2,055 canonical 24×24 outline SVG icons by Saqr Tech, with React, Svelte, CSS font, and direct SVG usage."
@@ -19,7 +19,7 @@
       property="og:description"
       content="Browse and download 2,055 canonical 24×24 outline SVG icons by Saqr Tech."
     />
-    <meta property="og:url" content="https://icons.saqrtech.github.io/" />
+    <meta property="og:url" content="https://icons.sqr.workers.dev/" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_EG" />
     <meta name="twitter:card" content="summary" />
@@ -28,17 +28,7 @@
       name="twitter:description"
       content="Browse and download 2,055 canonical 24×24 outline SVG icons by Saqr Tech."
     />
-    <script>
-      document.documentElement.classList.add("js");
-      try {
-        var savedTheme = localStorage.getItem("theme");
-        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-          document.documentElement.classList.add("dark");
-          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#14171d");
-        }
-      } catch (e) {}
-    </script>
+    <script src="./theme-init.js"></script>
   </head>
   <body>
     <div id="app"></div>

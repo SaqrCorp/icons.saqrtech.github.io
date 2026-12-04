@@ -6,6 +6,15 @@ const META_DIR = path.resolve("metadata");
 
 const errors = [];
 
+// Every canonical icon uses exactly this root element (see CONTRIBUTING.md);
+// the font builder and package generators rely on these stroke settings.
+const CANONICAL_ROOT =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">';
+
+// Icons whose artwork is intentionally identical. Lucide ships clock-4 as an
+// exact copy of clock (the 4 o'clock position).
+const ALLOWED_DUPLICATES = [["clock", "clock-4"]];
+
 function fail(msg) {
   errors.push(msg);
 }
@@ -45,6 +54,8 @@ for (const rec of iconsMeta) {
   }
 }
 
+const idsByArtwork = new Map();
+
 for (const file of svgFiles) {
   const id = file.replace(/\.svg$/, "");
   if (!metaIds.has(id)) {
@@ -57,9 +68,12 @@ for (const file of svgFiles) {
   if (!content.includes("<svg") || !content.includes("</svg>")) {
     fail(`Malformed SVG (missing <svg> or </svg>): ${file}`);
   }
-  if (!/viewBox="0 0 24 24"/.test(content)) {
-    fail(`Missing or invalid viewBox="0 0 24 24" in ${file}`);
+  const root = content.match(/<svg\b[^>]*>/)?.[0];
+  if (root !== CANONICAL_ROOT) {
+    fail(`Root <svg> attributes in ${file} differ from the canonical root: ${root}`);
   }
+  const artwork = content.replace(/<svg\b[^>]*>/, "").replace(/\s+/g, "");
+  idsByArtwork.set(artwork, [...(idsByArtwork.get(artwork) ?? []), id]);
   if (/<script\b/i.test(content)) {
     fail(`Forbidden <script> tag in ${file}`);
   }
@@ -78,6 +92,13 @@ for (const file of svgFiles) {
   }
   if (!/<(path|circle|rect|line|polyline|polygon|ellipse)\b/i.test(content)) {
     fail(`Empty SVG (no vector primitives) in ${file}`);
+  }
+}
+
+const allowedDuplicates = new Set(ALLOWED_DUPLICATES.map((ids) => [...ids].sort().join(",")));
+for (const ids of idsByArtwork.values()) {
+  if (ids.length > 1 && !allowedDuplicates.has([...ids].sort().join(","))) {
+    fail(`Identical artwork shared by ${ids.join(", ")}`);
   }
 }
 

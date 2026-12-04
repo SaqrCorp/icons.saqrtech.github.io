@@ -15,6 +15,10 @@ coverage/
 /fonts/generated/
 /fonts/css/
 /packages/*/src/generated/
+/packages/*/LICENSE-*
+/packages/*/NOTICE
+/packages/core/svg/
+/packages/core/metadata/
 /website/public/generated/
 
 # Excluded raw Figma sheet (canonical SVGs live in icons/)

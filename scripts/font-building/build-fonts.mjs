@@ -5,6 +5,7 @@ import svg2ttf from "svg2ttf";
 import { SVGIcons2SVGFontStream } from "svgicons2svgfont";
 import ttf2woff from "ttf2woff";
 import ttf2woff2 from "ttf2woff2";
+import { outlineIconSvg } from "./outline-strokes.mjs";
 
 const ICONS_DIR = path.resolve("icons/outline");
 const META_DIR = path.resolve("metadata");
@@ -34,7 +35,7 @@ await new Promise((resolve, reject) => {
 
   for (const id of iconIds) {
     const svgPath = path.join(ICONS_DIR, `${id}.svg`);
-    const content = fs.readFileSync(svgPath, "utf8");
+    const content = outlineIconSvg(fs.readFileSync(svgPath, "utf8"));
     const stream = Readable.from([content]);
     stream.metadata = {
       name: id,
@@ -58,6 +59,13 @@ fs.writeFileSync(path.join(FONTS_GEN_DIR, "saqr-icons.woff2"), woff2Buffer);
 
 // 3. Emit CSS stylesheet + JSON mapping
 const cssLines = [
+  "/*!",
+  " * Saqr Icons by Saqr Tech, a restyled derivative of Lucide (https://lucide.dev/).",
+  " * Lucide: ISC License, Copyright (c) 2026 Lucide Icons and Contributors.",
+  " * Feather: MIT License, Copyright (c) 2013-present Cole Bemis.",
+  " * Saqr Tech modifications: CC BY 4.0. Full notices: LICENSE-LUCIDE and NOTICE",
+  " * next to this file, or https://github.com/SaqrCorp/icons.saqrtech.github.io",
+  " */",
   "@font-face {",
   `  font-family: "Saqr Icons";`,
   `  src: url("../generated/saqr-icons.woff2") format("woff2"),`,

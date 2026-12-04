@@ -37,7 +37,7 @@ export const state = {
   previewStroke: 1.75,
   previewColor: "",
   previewBg: "light" as PreviewBg,
-  activeSnippet: "react" as SnippetKind,
+  activeSnippet: "cdn" as SnippetKind,
   catalogue: null as CatalogueData | null,
   lastFocused: null as HTMLElement | null,
 };
