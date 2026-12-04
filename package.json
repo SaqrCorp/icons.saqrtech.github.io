@@ -2,7 +2,7 @@
   "name": "saqr-icons-monorepo",
   "version": "1.0.0",
   "private": true,
-  "description": "Saqr Icons — Canonical SVG icon collection, developer packages, icon fonts, and searchable catalogue by Saqr Tech.",
+  "description": "Saqr Icons: canonical SVG icon collection, developer packages, icon fonts, and searchable catalogue by Saqr Tech.",
   "homepage": "https://icons.sqr.workers.dev/",
   "repository": {
     "type": "git",
@@ -10,7 +10,7 @@
   },
   "packageManager": "pnpm@11.25.0",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "validate": "node scripts/validation/validate-icons.mjs",

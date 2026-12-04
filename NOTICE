@@ -17,7 +17,7 @@ Licensing Scope:
 - Website source code, build scripts, generators, and package implementation
   code are licensed under the MIT License. See LICENSE-MIT.
 - Saqr Tech names, logos, and brand marks are not licensed under any of the
-  above. See TRADEMARKS.md.
+  above. See docs/TRADEMARKS.md.
 
 Attribution Example:
   Icons provided by Saqr Icons (https://icons.sqr.workers.dev/), based on
