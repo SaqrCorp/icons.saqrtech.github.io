@@ -2,7 +2,7 @@
   "name": "saqr-icons-monorepo",
   "version": "1.0.0",
   "private": true,
-  "description": "Saqr Icons: canonical SVG icon collection, developer packages, icon fonts, and searchable catalogue by Saqr Tech.",
+  "description": "Source for Saqr Icons, a set of 2,055 interface icons published by Saqr Tech under CC BY 4.0: SVG files, metadata, packages, icon font and catalogue.",
   "homepage": "https://icons.sqr.workers.dev/",
   "repository": {
     "type": "git",
