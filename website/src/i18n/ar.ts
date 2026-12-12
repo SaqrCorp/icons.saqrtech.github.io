@@ -9,6 +9,7 @@ export const ar: TranslationKeys = {
   navCatalogue: "الفهرس",
   navGetStarted: "ابدأ",
   navGithub: "GitHub",
+  heroSource: "المصدر على GitHub",
   navSaqrTech: "صقر تك",
   navMenu: "القائمة",
   toggleTheme: "تبديل المظهر",

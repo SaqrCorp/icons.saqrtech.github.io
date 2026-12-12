@@ -6,6 +6,7 @@ export interface TranslationKeys {
   navCatalogue: string;
   navGetStarted: string;
   navGithub: string;
+  heroSource: string;
   navSaqrTech: string;
   navMenu: string;
   toggleTheme: string;
@@ -100,6 +101,7 @@ export const en: TranslationKeys = {
   navCatalogue: "Catalogue",
   navGetStarted: "Get started",
   navGithub: "GitHub",
+  heroSource: "Source on GitHub",
   navSaqrTech: "Saqr Tech",
   navMenu: "Menu",
   toggleTheme: "Toggle color theme",
