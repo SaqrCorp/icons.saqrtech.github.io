@@ -10,8 +10,9 @@
 <h1 align="center">Saqr Icons</h1>
 
 <p align="center">
-  2,055 outline SVG icons on a 24 × 24 grid, drawn with one stroke and generated from one source.<br>
-  Use them as SVG files, a CSS icon font, or React and Svelte components.
+  One stroke. 2,055 icons.<br>
+  Same 24 × 24 grid, same 1.75 line, same square caps, from search to settings.<br>
+  Take them as SVG files, a CSS icon font, or React and Svelte components.
 </p>
 
 <p align="center">

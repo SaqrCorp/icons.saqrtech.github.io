@@ -185,7 +185,7 @@ function renderHeader(dict: TranslationKeys): string {
   return `
     <header class="site-header">
       <div class="container header-inner">
-        <a href="./" class="site-logo" aria-label="${escapeHtml(dict.heroTitle)}">${lockup(92, 36)}</a>
+        <a href="./" class="site-logo" aria-label="${escapeHtml(dict.heroEyebrow)}">${lockup(92, 36)}</a>
         <nav id="site-nav" class="site-nav" aria-label="${escapeHtml(dict.navLabel)}">
           <ul class="nav-list">
             <li><a class="nav-link" href="#catalogue">${escapeHtml(dict.navCatalogue)}</a></li>
@@ -418,7 +418,7 @@ function renderFooter(dict: TranslationKeys): string {
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="./" class="footer-logo" aria-label="${escapeHtml(dict.heroTitle)}">${lockup(120, 47)}</a>
+            <a href="./" class="footer-logo" aria-label="${escapeHtml(dict.heroEyebrow)}">${lockup(120, 47)}</a>
             <p>${escapeHtml(dict.footerDesc)}</p>
           </div>
           ${footerColumn("footer-icons", dict.footerIcons, [
