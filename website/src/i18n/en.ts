@@ -95,7 +95,7 @@ export interface TranslationKeys {
 export const en: TranslationKeys = {
   pageTitle: "Saqr Icons | Saqr Tech",
   metaDescription:
-    "Browse and download 2,055 canonical 24×24 outline SVG icons by Saqr Tech, with React, Svelte, CSS font, and direct SVG usage.",
+    "2,055 outline icons on one 24 × 24 grid, drawn with one 1.75 stroke. SVG files, a CSS icon font, React and Svelte components. Artwork under CC BY 4.0.",
   skipLink: "Skip to content",
   navLabel: "Primary",
   navCatalogue: "Catalogue",
@@ -106,10 +106,10 @@ export const en: TranslationKeys = {
   navMenu: "Menu",
   toggleTheme: "Toggle color theme",
   toggleLang: "العربية",
-  heroEyebrow: "Saqr Tech · Open source",
-  heroTitle: "Saqr Icons",
+  heroEyebrow: "Saqr Icons",
+  heroTitle: "One stroke. 2,055 icons.",
   heroDesc:
-    "2,055 outline icons on a 24 × 24 grid, drawn with one stroke and generated from one source. Use them as SVG files, a CSS icon font, or React and Svelte components.",
+    "Same grid, same 1.75 line, same square caps, from search to settings. Take them as SVG files, a CSS icon font, or React and Svelte components.",
   downloadAll: "Download all SVGs",
   browseCatalogue: "Browse the catalogue",
   factsLabel: "The icon set",
@@ -121,24 +121,22 @@ export const en: TranslationKeys = {
   factStrokeValue: "1.75",
   factLicense: "License",
   startEyebrow: "Get started",
-  startTitle: "Three ways to use the set",
+  startTitle: "Three ways in.",
   startLead:
-    "Every format is built from the same SVG sources, so an icon looks the same wherever you use it.",
+    "Every format is built from the same SVG sources. An icon looks the same wherever it lands.",
   cdnTitle: "CDN stylesheet",
-  cdnDesc:
-    "Add the stylesheet once, then place any icon with its class. Open an icon to copy its class name.",
+  cdnDesc: "Link one stylesheet. Then place any icon by its class. Open an icon to copy the name.",
   zipTitle: "SVG files",
-  zipDesc: "Download every icon as a standalone SVG for design tools, apps and build pipelines.",
+  zipDesc: "Every icon as a standalone SVG. For design tools, apps and build pipelines.",
   zipLink: "Download the ZIP",
   pkgTitle: "React and Svelte",
   pkgDesc:
-    "Tree-shakeable components with size, color, stroke width and title props. The packages are not on npm yet.",
+    "Tree-shakeable components. Size, color, stroke width and title as props. Not on npm yet.",
   pkgReact: "React package",
   pkgSvelte: "Svelte package",
   catalogueEyebrow: "Catalogue",
-  catalogueTitle: "Browse the icons",
-  catalogueLead:
-    "Open an icon to change its size, stroke and color, then copy the SVG or a usage snippet.",
+  catalogueTitle: "Every icon, up close.",
+  catalogueLead: "Open one. Set its size, stroke and color. Copy the SVG or a usage snippet.",
   searchPlaceholder: "Search by name, ID or tag",
   searchLabel: "Search icons",
   searchClear: "Clear search",
@@ -170,7 +168,7 @@ export const en: TranslationKeys = {
   licenseNotice:
     "Artwork based on Lucide (ISC); Saqr Tech modifications licensed under CC BY 4.0. Code licensed under MIT.",
   footerDesc:
-    "The interface icon set of Saqr Tech, based on Lucide. Artwork under CC BY 4.0, code under MIT.",
+    "The set Saqr Tech draws its interfaces with, based on Lucide. Artwork under CC BY 4.0, code under MIT.",
   footerIcons: "Icons",
   footerDevelopers: "Developers",
   footerLicense: "License",
