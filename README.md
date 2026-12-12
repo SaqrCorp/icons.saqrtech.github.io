@@ -123,7 +123,7 @@ website/          The catalogue at icons.sqr.workers.dev (Vite, TypeScript)
 scripts/          Validation, SVG optimization, font and archive builds
 tests/            Node test suite for sources and build outputs
 docs/             Usage, licensing, trademarks, releases, platforms, dependencies
-.github/          CI workflow, contributing guide and README assets
+.github/          CI workflow, contributing, security and conduct policies, issue and pull request templates, README assets
 ```
 
 Fonts, archives, package sources under `src/generated/` and `website/public/generated/` are build outputs. They are not committed; edit the SVGs and metadata instead.
@@ -155,6 +155,8 @@ Deployment and versioning are covered in [docs/RELEASES.md](docs/RELEASES.md).
 ## Contributing
 
 To add or change an icon, edit `icons/outline/<id>.svg` and its metadata, then run the checks above. The construction rules and steps are in [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+
+Report a security problem privately as described in [SECURITY.md](.github/SECURITY.md), never in a public issue. Everyone taking part follows the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 ## License
 

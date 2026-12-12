@@ -250,6 +250,10 @@ function renderHero(dict: TranslationKeys): string {
                 ${icon("download", 18)}
                 <span>${escapeHtml(dict.downloadAll)}</span>
               </a>
+              <a class="btn-secondary" href="${REPO_URL}" rel="noopener">
+                ${icon("code", 18)}
+                <span>${escapeHtml(dict.heroSource)}</span>
+              </a>
               <a class="btn-secondary" href="#catalogue">
                 <span>${escapeHtml(dict.browseCatalogue)}</span>
                 ${icon("arrow-right", 18, "arrow")}
