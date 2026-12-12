@@ -3,7 +3,7 @@ import type { TranslationKeys } from "./en.js";
 export const ar: TranslationKeys = {
   pageTitle: "أيقونات صقر | صقر تك",
   metaDescription:
-    "٢٬٠٥٥ أيقونة خطية على شبكة ٢٤ × ٢٤، بخطٍّ واحد ومصدرٍ واحد. ملفات SVG وخط أيقونات CSS ومكوّنات React وSvelte، والأعمال الفنية بترخيص CC BY 4.0.",
+    "أيقونات صقر مجموعة من ٢٬٠٥٥ أيقونة للواجهات، تنشرها صقر تك برخصة CC BY 4.0. ملفات SVG وخط أيقونات CSS ومكوّنات React وSvelte.",
   skipLink: "انتقل إلى المحتوى",
   navLabel: "التنقل الرئيسي",
   navCatalogue: "الفهرس",
@@ -15,9 +15,9 @@ export const ar: TranslationKeys = {
   toggleTheme: "تبديل المظهر",
   toggleLang: "English",
   heroEyebrow: "أيقونات صقر",
-  heroTitle: "خطٌّ واحد، ولغةٌ واحدة",
+  heroTitle: "٢٬٠٥٥ أيقونة للواجهات، برخصة CC BY 4.0.",
   heroDesc:
-    "٢٬٠٥٥ أيقونة على شبكة ٢٤ × ٢٤، سُمكها واحد وأطرافها مربّعة، من البحث إلى الإعدادات. خذها ملفات SVG، أو خط أيقونات CSS، أو مكوّنات React وSvelte.",
+    "أيقونات صقر مجموعة أيقونات مفتوحة المصدر تنشرها صقر تك. تُرسم كل أيقونة على شبكة ٢٤ × ٢٤ بخطٍّ سُمكه ١٫٧٥ وأطراف مربّعة وزوايا حادّة، وتُوزَّع المجموعة ملفاتِ SVG وخطَّ أيقونات CSS ومكوّناتِ React وSvelte.",
   downloadAll: "تنزيل جميع ملفات SVG",
   browseCatalogue: "تصفّح الفهرس",
   factsLabel: "مجموعة الأيقونات",
@@ -29,13 +29,13 @@ export const ar: TranslationKeys = {
   factStrokeValue: "١٫٧٥",
   factLicense: "الترخيص",
   startEyebrow: "ابدأ",
-  startTitle: "ثلاث طرق، ومصدر واحد",
-  startLead: "كل الصيغ تُبنى من ملفات SVG نفسها، فالأيقونة هي هي أينما وضعتها.",
+  startTitle: "ثلاث صيغ",
+  startLead: "تُبنى كل الصيغ من ملفات SVG نفسها، فتظهر الأيقونة بالشكل نفسه في كلٍّ منها.",
   cdnTitle: "ورقة أنماط عبر CDN",
   cdnDesc:
     "أضف ورقة الأنماط مرة واحدة، ثم استدعِ أي أيقونة باسم فئتها. افتح الأيقونة تجد الاسم جاهزًا للنسخ.",
   zipTitle: "ملفات SVG",
-  zipDesc: "كل أيقونة في ملف SVG مستقل، لأدوات التصميم والتطبيقات وخطوط البناء.",
+  zipDesc: "كل أيقونة في ملف SVG منفصل، لأدوات التصميم والتطبيقات وخطوط البناء.",
   zipLink: "تنزيل ملف ZIP",
   pkgTitle: "React وSvelte",
   pkgDesc:
@@ -43,7 +43,7 @@ export const ar: TranslationKeys = {
   pkgReact: "حزمة React",
   pkgSvelte: "حزمة Svelte",
   catalogueEyebrow: "الفهرس",
-  catalogueTitle: "تأمّلها عن قُرب",
+  catalogueTitle: "ابحث في المجموعة واستعرضها",
   catalogueLead: "افتح أيقونة، واضبط حجمها وسُمكها ولونها، ثم انسخ ملف SVG أو مثال الاستخدام.",
   searchPlaceholder: "ابحث بالاسم أو المعرّف أو الوسم",
   searchLabel: "البحث في الأيقونات",
@@ -76,7 +76,7 @@ export const ar: TranslationKeys = {
   licenseNotice:
     "الأعمال الفنية مبنية على Lucide (ISC)، وتعديلات صقر تك مرخصة بموجب CC BY 4.0. الشيفرة البرمجية مرخصة بموجب MIT.",
   footerDesc:
-    "الأيقونات التي ترسم بها صقر تك واجهاتها، مبنية على Lucide. الأعمال الفنية بترخيص CC BY 4.0 والشيفرة بترخيص MIT.",
+    "أيقونات صقر مجموعة أيقونات مفتوحة المصدر تنشرها صقر تك، مبنية على Lucide. الأعمال الفنية بترخيص CC BY 4.0 والشيفرة بترخيص MIT.",
   footerIcons: "الأيقونات",
   footerDevelopers: "للمطوّرين",
   footerLicense: "الترخيص",
@@ -96,6 +96,6 @@ export const ar: TranslationKeys = {
   linkResearch: "الأبحاث",
   linkProducts: "المنتجات",
   linkContact: "تواصل معنا",
-  copyright: "© {year} صقر تك لتطوير البرمجيات والتقنية، القاهرة، مصر",
+  copyright: "© {year} صقر تك لتطوير البرمجيات والتقنية",
   loadError: "تعذّر تحميل فهرس الأيقونات. تحقّق من اتصالك ثم أعد تحميل الصفحة.",
 };

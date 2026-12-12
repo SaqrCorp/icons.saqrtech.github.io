@@ -95,7 +95,7 @@ export interface TranslationKeys {
 export const en: TranslationKeys = {
   pageTitle: "Saqr Icons | Saqr Tech",
   metaDescription:
-    "2,055 outline icons on one 24 × 24 grid, drawn with one 1.75 stroke. SVG files, a CSS icon font, React and Svelte components. Artwork under CC BY 4.0.",
+    "Saqr Icons is a set of 2,055 interface icons, published by Saqr Tech under CC BY 4.0. SVG files, a CSS icon font, and React and Svelte components.",
   skipLink: "Skip to content",
   navLabel: "Primary",
   navCatalogue: "Catalogue",
@@ -107,9 +107,9 @@ export const en: TranslationKeys = {
   toggleTheme: "Toggle color theme",
   toggleLang: "العربية",
   heroEyebrow: "Saqr Icons",
-  heroTitle: "One stroke. 2,055 icons.",
+  heroTitle: "2,055 interface icons under CC BY 4.0.",
   heroDesc:
-    "Same grid, same 1.75 line, same square caps, from search to settings. Take them as SVG files, a CSS icon font, or React and Svelte components.",
+    "Saqr Icons is an open source icon set published by Saqr Tech. Each icon is drawn on a 24 × 24 grid with a 1.75 stroke, square caps and mitered joins. The set is distributed as SVG files, a CSS icon font, and React and Svelte components.",
   downloadAll: "Download all SVGs",
   browseCatalogue: "Browse the catalogue",
   factsLabel: "The icon set",
@@ -121,9 +121,9 @@ export const en: TranslationKeys = {
   factStrokeValue: "1.75",
   factLicense: "License",
   startEyebrow: "Get started",
-  startTitle: "Three ways in.",
+  startTitle: "Three formats",
   startLead:
-    "Every format is built from the same SVG sources. An icon looks the same wherever it lands.",
+    "Every format is built from the same SVG sources, so an icon renders the same in each.",
   cdnTitle: "CDN stylesheet",
   cdnDesc: "Link one stylesheet. Then place any icon by its class. Open an icon to copy the name.",
   zipTitle: "SVG files",
@@ -135,7 +135,7 @@ export const en: TranslationKeys = {
   pkgReact: "React package",
   pkgSvelte: "Svelte package",
   catalogueEyebrow: "Catalogue",
-  catalogueTitle: "Every icon, up close.",
+  catalogueTitle: "Search and preview the set",
   catalogueLead: "Open one. Set its size, stroke and color. Copy the SVG or a usage snippet.",
   searchPlaceholder: "Search by name, ID or tag",
   searchLabel: "Search icons",
@@ -168,7 +168,7 @@ export const en: TranslationKeys = {
   licenseNotice:
     "Artwork based on Lucide (ISC); Saqr Tech modifications licensed under CC BY 4.0. Code licensed under MIT.",
   footerDesc:
-    "The set Saqr Tech draws its interfaces with, based on Lucide. Artwork under CC BY 4.0, code under MIT.",
+    "Saqr Icons is an open source icon set published by Saqr Tech, based on Lucide. Artwork under CC BY 4.0, code under MIT.",
   footerIcons: "Icons",
   footerDevelopers: "Developers",
   footerLicense: "License",
@@ -188,6 +188,6 @@ export const en: TranslationKeys = {
   linkResearch: "Research",
   linkProducts: "Products",
   linkContact: "Contact",
-  copyright: "© {year} Saqr Tech for Software and Technology Development, Cairo, Egypt",
+  copyright: "© {year} Saqr Tech for Software and Technology Development",
   loadError: "The icon catalogue could not be loaded. Check your connection and reload the page.",
 };

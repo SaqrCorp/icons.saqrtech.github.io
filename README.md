@@ -10,9 +10,9 @@
 <h1 align="center">Saqr Icons</h1>
 
 <p align="center">
-  One stroke. 2,055 icons.<br>
-  Same 24 × 24 grid, same 1.75 line, same square caps, from search to settings.<br>
-  Take them as SVG files, a CSS icon font, or React and Svelte components.
+  Saqr Icons is a set of 2,055 interface icons, published by Saqr Tech under CC BY 4.0.<br>
+  Each icon is drawn on a 24 × 24 grid with a 1.75 stroke, square caps and mitered joins.<br>
+  The set is distributed as SVG files, a CSS icon font, and React and Svelte components.
 </p>
 
 <p align="center">

@@ -1,7 +1,7 @@
 {
   "name": "@saqr-tech/icons-react",
   "version": "1.0.0",
-  "description": "Tree-shakeable React components for Saqr Icons by Saqr Tech.",
+  "description": "Tree-shakeable React components for Saqr Icons, a set of 2,055 interface icons published by Saqr Tech under CC BY 4.0.",
   "license": "MIT AND CC-BY-4.0 AND ISC",
   "type": "module",
   "sideEffects": false,
