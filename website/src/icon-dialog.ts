@@ -18,7 +18,10 @@ async function copyText(
   button: HTMLButtonElement,
   dict: TranslationKeys,
 ): Promise<void> {
-  const original = button.textContent ?? "";
+  // Kept on the button, so a second click while "Copied" shows does not make
+  // "Copied" the label it returns to.
+  const original = button.dataset.label ?? button.textContent ?? "";
+  button.dataset.label = original;
   try {
     await navigator.clipboard.writeText(text);
     button.textContent = dict.copied;

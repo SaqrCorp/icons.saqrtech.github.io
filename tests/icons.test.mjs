@@ -65,6 +65,8 @@ test("core package exports and renderIconSvg work", async () => {
   assert.ok(svg.includes('stroke-width="2"'));
   assert.ok(svg.includes('viewBox="0 0 24 24"'));
   assert.throws(() => core.renderIconSvg("non-existent-icon-xyz"), /Unknown Saqr icon/);
+  assert.throws(() => core.renderIconSvg("constructor"), /Unknown Saqr icon/);
+  assert.equal(core.getIcon("toString"), undefined);
   assert.ok(core.renderIconSvg("ampersand").includes('aria-hidden="true"'));
   assert.ok(core.renderIconSvg("ampersand", { title: "And" }).includes('role="img"'));
 });

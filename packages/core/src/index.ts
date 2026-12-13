@@ -19,12 +19,13 @@ function escapeAttr(value: string): string {
 
 /** Look up an icon definition by its canonical ID. */
 export function getIcon(id: string): IconDefinition | undefined {
-  return iconRegistry[id];
+  // Own keys only, so "toString" or "constructor" is not mistaken for an icon.
+  return Object.hasOwn(iconRegistry, id) ? iconRegistry[id] : undefined;
 }
 
 /** Render a canonical icon as a standalone SVG string with optional overrides. */
 export function renderIconSvg(id: string, options: IconRenderOptions = {}): string {
-  const def = iconRegistry[id];
+  const def = getIcon(id);
   if (!def) {
     throw new Error(`Unknown Saqr icon: "${id}"`);
   }
