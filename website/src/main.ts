@@ -11,14 +11,12 @@ import {
   PAGE_SIZE,
   state,
 } from "./app-state.js";
-import { ICONS_ORIGIN } from "./constants.js";
+import { ICONS_ORIGIN, REPO_URL, SAQR_TECH_ORIGIN, ogImagePath } from "./constants.js";
 import { ar } from "./i18n/ar.js";
 import { type TranslationKeys, en } from "./i18n/en.js";
 import { closeModal, renderModal } from "./icon-dialog.js";
 import { escapeHtml, icon, syncUrl } from "./utils.js";
 
-const REPO_URL = "https://github.com/SaqrCorp/icons.saqrtech.github.io";
-const SITE_URL = "https://saqrtech.sqr.workers.dev";
 const ZIP_PATH = "/generated/saqr-icons-all.zip";
 
 /** Each language has its own address: English at /, Arabic at /ar/. */
@@ -165,10 +163,20 @@ function updateDocumentMetadata(dict: TranslationKeys): void {
     ?.setAttribute("content", dict.metaDescription);
   document
     .querySelector('meta[property="og:locale"]')
-    ?.setAttribute("content", state.lang === "ar" ? "ar_EG" : "en_US");
+    ?.setAttribute("content", state.lang === "ar" ? "ar_AR" : "en_US");
   document
     .querySelector('meta[property="og:locale:alternate"]')
-    ?.setAttribute("content", state.lang === "ar" ? "en_US" : "ar_EG");
+    ?.setAttribute("content", state.lang === "ar" ? "en_US" : "ar_AR");
+  document
+    .querySelector('meta[property="og:site_name"]')
+    ?.setAttribute("content", dict.heroEyebrow);
+  const imageUrl = `${ICONS_ORIGIN}${ogImagePath(state.lang)}`;
+  for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+    document.querySelector(selector)?.setAttribute("content", imageUrl);
+  }
+  for (const selector of ['meta[property="og:image:alt"]', 'meta[name="twitter:image:alt"]']) {
+    document.querySelector(selector)?.setAttribute("content", dict.ogImageAlt);
+  }
   const pageUrl = `${ICONS_ORIGIN}${homePath(state.lang)}`;
   document.querySelector('link[rel="canonical"]')?.setAttribute("href", pageUrl);
   document.querySelector('meta[property="og:url"]')?.setAttribute("content", pageUrl);
@@ -208,7 +216,7 @@ function renderHeader(dict: TranslationKeys): string {
             <li><a class="nav-link" href="#catalogue">${escapeHtml(dict.navCatalogue)}</a></li>
             <li><a class="nav-link" href="#get-started">${escapeHtml(dict.navGetStarted)}</a></li>
             <li><a class="nav-link" href="${REPO_URL}">${escapeHtml(dict.navGithub)}</a></li>
-            <li><a class="nav-link" href="${SITE_URL}/${state.lang}/">${escapeHtml(dict.navSaqrTech)}</a></li>
+            <li><a class="nav-link" href="${SAQR_TECH_ORIGIN}/${state.lang}/">${escapeHtml(dict.navSaqrTech)}</a></li>
           </ul>
         </nav>
         <div class="header-utility">
@@ -429,7 +437,7 @@ function renderCatalogue(dict: TranslationKeys): string {
 
 function renderFooter(dict: TranslationKeys): string {
   const otherLang = state.lang === "ar" ? "en" : "ar";
-  const site = `${SITE_URL}/${state.lang}`;
+  const site = `${SAQR_TECH_ORIGIN}/${state.lang}`;
   return `
     <footer class="site-footer">
       <div class="container">
@@ -538,9 +546,9 @@ function renderShell(root: HTMLElement): void {
     } catch {
       // ignore storage errors
     }
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", isDark ? "#14171d" : "#ffffff");
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+      meta.setAttribute("content", isDark ? "#14171d" : "#ffffff");
+    }
   });
 
   const menuButton = root.querySelector<HTMLButtonElement>("#menu-btn");

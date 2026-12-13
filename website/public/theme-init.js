@@ -3,9 +3,14 @@ document.documentElement.classList.add("js");
 try {
   const savedTheme = localStorage.getItem("theme");
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-    document.documentElement.classList.add("dark");
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#14171d");
+  const isDark = savedTheme === "dark" || (!savedTheme && prefersDark);
+  if (isDark) document.documentElement.classList.add("dark");
+  // The page carries a light and a dark theme-color chosen by media query; a
+  // saved choice overrides both so the browser bar follows the toggle.
+  if (savedTheme) {
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+      meta.setAttribute("content", isDark ? "#14171d" : "#ffffff");
+    }
   }
   // The address sets the language: / is English, /ar/ is Arabic. A visitor
   // who chose Arabic before and opens / is sent on to /ar/.

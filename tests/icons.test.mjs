@@ -118,4 +118,78 @@ test("website build outputs exist", () => {
   assert.ok(fontCss.includes('url("./fonts/saqr-icons.woff2")'));
   const headers = fs.readFileSync(headersPath, "utf8");
   assert.ok(headers.includes("Access-Control-Allow-Origin: *"));
+
+  // The Vite plugin writes the addresses from src/constants.ts, the JSON-LD,
+  // robots.txt and sitemap.xml.
+  for (const page of ["index.html", "ar/index.html", "404.html"]) {
+    const html = fs.readFileSync(path.join(ROOT, "website/dist", page), "utf8");
+    assert.ok(!/%[A-Z_]+%/.test(html), `${page} has an address placeholder left`);
+  }
+  for (const page of ["index.html", "ar/index.html"]) {
+    const html = fs.readFileSync(path.join(ROOT, "website/dist", page), "utf8");
+    assert.ok(html.includes('<script type="application/ld+json">'), `${page} has no JSON-LD`);
+  }
+  const robots = fs.readFileSync(path.join(ROOT, "website/dist/robots.txt"), "utf8");
+  assert.match(robots, /^Sitemap: https:\/\/\S+\/sitemap\.xml$/m);
+  const sitemap = fs.readFileSync(path.join(ROOT, "website/dist/sitemap.xml"), "utf8");
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 2);
+  assert.equal((sitemap.match(/hreflang="ar"/g) ?? []).length, 2);
+});
+
+/** Width, height and whether a PNG can be transparent, from its header. */
+function pngInfo(file) {
+  const data = fs.readFileSync(file);
+  assert.equal(data.subarray(1, 4).toString("latin1"), "PNG", `${file} is not a PNG`);
+  const colorType = data[25];
+  return {
+    width: data.readUInt32BE(16),
+    height: data.readUInt32BE(20),
+    bytes: data.length,
+    alpha: colorType === 4 || colorType === 6 || data.includes("tRNS"),
+  };
+}
+
+test("link preview cards, site icons and page metadata", () => {
+  const publicDir = path.join(ROOT, "website/public");
+  for (const lang of ["en", "ar"]) {
+    const card = pngInfo(path.join(publicDir, `og/saqr-icons-${lang}.png`));
+    assert.deepEqual([card.width, card.height], [1200, 630], `${lang} card size`);
+    assert.ok(card.bytes < 300 * 1024, `${lang} card is ${card.bytes} bytes`);
+  }
+
+  const apple = pngInfo(path.join(publicDir, "apple-touch-icon.png"));
+  assert.deepEqual([apple.width, apple.height, apple.alpha], [180, 180, false]);
+  for (const size of [32, 48, 192]) {
+    const iconPng = pngInfo(path.join(publicDir, `brand/icon-${size}.png`));
+    assert.deepEqual([iconPng.width, iconPng.height], [size, size]);
+  }
+  const ico = fs.readFileSync(path.join(publicDir, "favicon.ico"));
+  assert.equal(ico.readUInt16LE(2), 1, "favicon.ico is not an icon file");
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(publicDir, "site.webmanifest"), "utf8"));
+  assert.ok(manifest.icons.some((entry) => entry.purpose === "maskable"));
+  for (const entry of manifest.icons) {
+    const iconPng = pngInfo(path.join(publicDir, entry.src));
+    assert.equal(`${iconPng.width}x${iconPng.height}`, entry.sizes, entry.src);
+  }
+
+  const pages = [
+    ["website/index.html", "en", "en_US", "ar_AR"],
+    ["website/ar/index.html", "ar", "ar_AR", "en_US"],
+  ];
+  for (const [file, lang, locale, alternate] of pages) {
+    const html = fs.readFileSync(path.join(ROOT, file), "utf8");
+    const meta = (key) =>
+      html.match(new RegExp(`(?:property|name)="${key}"\\s+content="([^"]*)"`))?.[1];
+    assert.equal(meta("og:image"), `%ICONS_ORIGIN%/og/saqr-icons-${lang}.png`, file);
+    assert.equal(meta("twitter:image"), meta("og:image"), file);
+    assert.equal(meta("twitter:card"), "summary_large_image", file);
+    assert.equal(meta("og:locale"), locale, file);
+    assert.equal(meta("og:locale:alternate"), alternate, file);
+    for (const key of ["og:image:alt", "twitter:image:alt", "og:title", "og:description"]) {
+      assert.ok(meta(key), `${file} has no ${key}`);
+    }
+    // Hosts come only from src/constants.ts.
+    assert.ok(!html.includes("sqr.workers.dev"), `${file} writes a host`);
+  }
 });
