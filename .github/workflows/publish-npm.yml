@@ -1,0 +1,72 @@
+name: Publish saqr-icons to npm
+
+# Publishes packages/saqr-icons when a tag icons-v<version> is pushed, for
+# example icons-v1.0.0. The tag must match the version in its package.json.
+# Without the NPM_TOKEN secret the job only prints a notice and publishes
+# nothing; no other step runs.
+
+on:
+  push:
+    tags:
+      - "icons-v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # npm provenance signs the package with this workflow's OIDC identity.
+      id-token: write
+    env:
+      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+    steps:
+      - name: Skip without NPM_TOKEN
+        if: env.HAS_NPM_TOKEN != 'true'
+        run: echo "::notice::NPM_TOKEN is not set, so nothing was published. Add the secret and push the tag again."
+
+      - name: Checkout repository
+        if: env.HAS_NPM_TOKEN == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        if: env.HAS_NPM_TOKEN == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Check the tag matches the package version
+        if: env.HAS_NPM_TOKEN == 'true'
+        run: |
+          tag_version="${GITHUB_REF_NAME#icons-v}"
+          pkg_version="$(node -p "require('./packages/saqr-icons/package.json').version")"
+          if [ "$tag_version" != "$pkg_version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match saqr-icons version $pkg_version."
+            exit 1
+          fi
+
+      # Both scripts use Node's standard library only, so no install is needed.
+      - name: Validate icons
+        if: env.HAS_NPM_TOKEN == 'true'
+        run: node scripts/validation/validate-icons.mjs
+
+      - name: Generate the package
+        if: env.HAS_NPM_TOKEN == 'true'
+        run: node packages/saqr-icons/scripts/generate.mjs
+
+      - name: Publish with provenance
+        if: env.HAS_NPM_TOKEN == 'true'
+        working-directory: packages/saqr-icons
+        run: npm publish --provenance --access public --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

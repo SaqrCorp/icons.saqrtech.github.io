@@ -1,0 +1,65 @@
+/* 404 page: one English and one Arabic block side by side, on the
+ * catalogue's header, tokens and buttons. Each block sets its own lang and
+ * dir, so the Arabic rules key on :lang(ar) instead of the <html> element. */
+
+.not-found {
+  min-block-size: calc(100vh - var(--header-height));
+}
+
+.not-found-grid {
+  display: grid;
+  gap: var(--space-12);
+}
+
+@media (min-width: 48rem) {
+  .not-found-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  /* The grid runs left to right (the page is English first), so the divider
+     is the end edge of the English block, and the Arabic block's inline end
+     (its left side) faces it. */
+  .not-found-block {
+    padding-inline-end: var(--space-10);
+  }
+
+  .not-found-block:first-child {
+    border-inline-end: 1px solid var(--border);
+  }
+}
+
+.not-found-title {
+  font-size: var(--text-4xl);
+}
+
+.not-found-text {
+  max-inline-size: 32rem;
+  margin-block-start: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-8);
+}
+
+.not-found-block:lang(ar) {
+  font-family: var(--font-ar);
+  line-height: var(--leading-loose);
+}
+
+.not-found-block:lang(ar) .not-found-title {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.not-found-block:lang(ar) .eyebrow {
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  text-transform: none;
+}

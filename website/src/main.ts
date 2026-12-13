@@ -4,7 +4,13 @@ import "@fontsource/cairo";
 import "@fontsource/cairo/700.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
-import { type CatalogueData, type CatalogueIcon, PAGE_SIZE, state } from "./app-state.js";
+import {
+  type CatalogueData,
+  type CatalogueIcon,
+  type Lang,
+  PAGE_SIZE,
+  state,
+} from "./app-state.js";
 import { ICONS_ORIGIN } from "./constants.js";
 import { ar } from "./i18n/ar.js";
 import { type TranslationKeys, en } from "./i18n/en.js";
@@ -13,7 +19,12 @@ import { escapeHtml, icon, syncUrl } from "./utils.js";
 
 const REPO_URL = "https://github.com/SaqrCorp/icons.saqrtech.github.io";
 const SITE_URL = "https://saqrtech.sqr.workers.dev";
-const ZIP_PATH = "./generated/saqr-icons-all.zip";
+const ZIP_PATH = "/generated/saqr-icons-all.zip";
+
+/** Each language has its own address: English at /, Arabic at /ar/. */
+function homePath(lang: Lang): string {
+  return lang === "ar" ? "/ar/" : "/";
+}
 
 function t(): TranslationKeys {
   return state.lang === "ar" ? ar : en;
@@ -155,12 +166,18 @@ function updateDocumentMetadata(dict: TranslationKeys): void {
   document
     .querySelector('meta[property="og:locale"]')
     ?.setAttribute("content", state.lang === "ar" ? "ar_EG" : "en_US");
+  document
+    .querySelector('meta[property="og:locale:alternate"]')
+    ?.setAttribute("content", state.lang === "ar" ? "en_US" : "ar_EG");
+  const pageUrl = `${ICONS_ORIGIN}${homePath(state.lang)}`;
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", pageUrl);
+  document.querySelector('meta[property="og:url"]')?.setAttribute("content", pageUrl);
 }
 
 function lockup(width: number, height: number): string {
   return `
-    <img src="./brand/lockup.svg" alt="" width="${width}" height="${height}" class="lockup lockup-light" />
-    <img src="./brand/lockup-reversed.svg" alt="" width="${width}" height="${height}" class="lockup lockup-dark" />
+    <img src="/brand/lockup.svg" alt="" width="${width}" height="${height}" class="lockup lockup-light" />
+    <img src="/brand/lockup-reversed.svg" alt="" width="${width}" height="${height}" class="lockup lockup-dark" />
   `;
 }
 
@@ -185,7 +202,7 @@ function renderHeader(dict: TranslationKeys): string {
   return `
     <header class="site-header">
       <div class="container header-inner">
-        <a href="./" class="site-logo" aria-label="${escapeHtml(dict.heroEyebrow)}">${lockup(92, 36)}</a>
+        <a href="${homePath(state.lang)}" class="site-logo" aria-label="${escapeHtml(dict.heroEyebrow)}">${lockup(92, 36)}</a>
         <nav id="site-nav" class="site-nav" aria-label="${escapeHtml(dict.navLabel)}">
           <ul class="nav-list">
             <li><a class="nav-link" href="#catalogue">${escapeHtml(dict.navCatalogue)}</a></li>
@@ -235,7 +252,7 @@ function renderHero(dict: TranslationKeys): string {
     [dict.factCategories, formatNumber(categories)],
     [dict.factGrid, dict.factGridValue],
     [dict.factStroke, dict.factStrokeValue],
-    [dict.factLicense, "CC BY 4.0"],
+    [dict.factLicense, dict.factLicenseValue],
   ];
   return `
     <section class="hero band-ink" aria-labelledby="hero-title">
@@ -260,7 +277,7 @@ function renderHero(dict: TranslationKeys): string {
               </a>
             </div>
           </div>
-          <img class="hero-mark" src="./saqr-falcon.svg" alt="" width="288" height="262" />
+          <img class="hero-mark" src="/saqr-falcon.svg" alt="" width="288" height="262" />
         </div>
         <dl class="hero-facts" aria-label="${escapeHtml(dict.factsLabel)}">
           ${facts
@@ -418,14 +435,14 @@ function renderFooter(dict: TranslationKeys): string {
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="./" class="footer-logo" aria-label="${escapeHtml(dict.heroEyebrow)}">${lockup(120, 47)}</a>
+            <a href="${homePath(state.lang)}" class="footer-logo" aria-label="${escapeHtml(dict.heroEyebrow)}">${lockup(120, 47)}</a>
             <p>${escapeHtml(dict.footerDesc)}</p>
           </div>
           ${footerColumn("footer-icons", dict.footerIcons, [
             ["#catalogue", dict.navCatalogue],
             [ZIP_PATH, dict.linkZip, true],
-            ["./generated/saqr-icons.css", dict.linkStylesheet],
-            ["./generated/saqr-sprite.svg", dict.linkSprite],
+            ["/generated/saqr-icons.css", dict.linkStylesheet],
+            ["/generated/saqr-sprite.svg", dict.linkSprite],
           ])}
           ${footerColumn("footer-developers", dict.footerDevelopers, [
             [REPO_URL, dict.linkRepo],
@@ -466,6 +483,12 @@ function switchLanguage(root: HTMLElement, origin: string): void {
     } catch {
       // ignore storage errors
     }
+    // Move to the language's own address so the page can be linked and shared.
+    window.history.replaceState(
+      null,
+      "",
+      `${homePath(state.lang)}${window.location.search}${window.location.hash}`,
+    );
     renderShell(root);
     renderGrid(root);
     renderModal(root, t);
@@ -567,14 +590,15 @@ async function init(): Promise<void> {
   const root = document.querySelector<HTMLElement>("#app");
   if (!root) return;
 
-  // theme-init.js applies the saved language to <html> before first paint.
+  // The language comes from the page: ar/index.html is served at /ar/ with
+  // lang="ar", index.html at / with lang="en".
   if (document.documentElement.lang === "ar") state.lang = "ar";
 
   const params = new URLSearchParams(window.location.search);
   state.query = params.get("q") ?? "";
 
   try {
-    const catalogueRes = await fetch("./generated/catalogue.json");
+    const catalogueRes = await fetch("/generated/catalogue.json");
     if (!catalogueRes.ok) throw new Error(`HTTP ${catalogueRes.status}`);
     state.catalogue = (await catalogueRes.json()) as CatalogueData;
   } catch {

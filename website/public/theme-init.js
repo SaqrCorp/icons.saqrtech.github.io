@@ -7,10 +7,10 @@ try {
     document.documentElement.classList.add("dark");
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#14171d");
   }
-  const savedLang = localStorage.getItem("lang");
-  if (savedLang === "ar") {
-    document.documentElement.lang = "ar";
-    document.documentElement.dir = "rtl";
+  // The address sets the language: / is English, /ar/ is Arabic. A visitor
+  // who chose Arabic before and opens / is sent on to /ar/.
+  if (window.location.pathname === "/" && localStorage.getItem("lang") === "ar") {
+    window.location.replace(`/ar/${window.location.search}${window.location.hash}`);
   }
 } catch {
   // Storage can be unavailable (private mode, blocked cookies); fall back to defaults.
