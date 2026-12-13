@@ -47,7 +47,7 @@ Literals that cannot read it. `tests/site-config.test.mjs` fails until each one 
 
 | Value | Files |
 | --- | --- |
-| Catalogue host | `README.md`, `NOTICE`, `package.json`, `packages/{core,react,svelte,saqr-icons}/package.json` (`homepage`), `packages/saqr-icons/README.md`, `docs/DEPENDENCIES.md`, `docs/LICENSING.md`, `docs/RELEASES.md`, `docs/TRADEMARKS.md`, `website/index.html`, `website/ar/index.html` (canonical, hreflang, `og:url`), `website/public/robots.txt`, `website/public/sitemap.xml` |
+| Catalogue host | `README.md`, `NOTICE`, `package.json`, `packages/{core,react,svelte,saqr-icons}/package.json` (`homepage`), `packages/saqr-icons/README.md`, `docs/DEPENDENCIES.md`, `docs/LICENSING.md`, `docs/RELEASES.md`, `docs/TRADEMARKS.md`. The HTML pages, `robots.txt` and `sitemap.xml` get it at build time from `website/vite.config.ts` |
 | Saqr Tech website host | `README.md` (top links) |
 | Contact email | `.github/SECURITY.md`, `.github/CODE_OF_CONDUCT.md` |
 

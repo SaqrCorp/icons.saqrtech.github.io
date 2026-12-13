@@ -28,10 +28,6 @@ const HOST_LITERALS = [
   "docs/LICENSING.md",
   "docs/RELEASES.md",
   "docs/TRADEMARKS.md",
-  "website/index.html",
-  "website/ar/index.html",
-  "website/public/robots.txt",
-  "website/public/sitemap.xml",
 ];
 
 // Files that give the contact email as a literal.
