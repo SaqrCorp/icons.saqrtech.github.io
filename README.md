@@ -133,7 +133,7 @@ packages/         @saqr-tech/icons (core), icons-react, icons-svelte and saqr-ic
 website/          The catalogue at icons.sqr.workers.dev (Vite, TypeScript)
 scripts/          Validation, SVG optimization, font and archive builds
 tests/            Node test suite for sources and build outputs
-docs/             Usage, licensing, trademarks, releases, platforms, dependencies
+docs/             Usage, licensing, trademarks, releases, dependencies
 .github/          CI workflow, contributing, security and conduct policies, issue and pull request templates, README assets
 ```
 

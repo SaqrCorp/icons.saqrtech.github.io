@@ -28,21 +28,23 @@ pnpm run deploy:worker
 
 Authenticate Wrangler with the intended Cloudflare account before deploying.
 
-## npm Publishing (Requires Explicit Owner Authorization)
-Do not publish packages to npm without explicit owner approval, configured `@saqr-tech` npm organization ownership, and `NPM_TOKEN` configured in repository secrets.
+## npm Publishing
+
+`@saqr-tech/icons`, `@saqr-tech/icons-react` and `@saqr-tech/icons-svelte` are built and tested here but are not published and have no publish workflow. Publishing them needs explicit owner approval, the `@saqr-tech` npm organization and a workflow like the one below.
 
 ### saqr-icons
 
 `packages/saqr-icons` (the SVG files and an ID to SVG string map) is published by `.github/workflows/publish-npm.yml`. The `@saqr` npm scope belongs to another account, so the package uses the unscoped name `saqr-icons`, which was free on 2026-12-13.
 
-The owner's steps, once:
+One-time setup:
 
 1. Sign in to npm with the account that will own the package and turn on two-factor authentication.
 2. Create a granular access token with read and write access to packages (it can be limited to `saqr-icons` after the first publish), and save it as the repository secret `NPM_TOKEN`.
 
-Each release:
+Each release needs explicit owner approval before the tag is pushed. A configured `NPM_TOKEN` is not approval.
 
-1. Set `version` in `packages/saqr-icons/package.json` and merge it to `main`.
-2. Push a tag `icons-v<version>` on that commit, for example `git tag icons-v1.0.0 && git push origin icons-v1.0.0`.
+1. Get the owner's approval for the version.
+2. Set `version` in `packages/saqr-icons/package.json` and merge it to `main`.
+3. Push a tag `icons-v<version>` on that commit, for example `git tag icons-v1.0.0 && git push origin icons-v1.0.0`.
 
 The workflow checks that the tag matches the version, validates the icons, generates the package and runs `npm publish --provenance --access public`. Without `NPM_TOKEN` it prints a notice and publishes nothing. Provenance needs the repository to stay public.
