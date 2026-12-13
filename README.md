@@ -10,7 +10,7 @@
 <h1 align="center">Saqr Icons</h1>
 
 <p align="center">
-  Saqr Icons is a set of 2,055 interface icons, published by Saqr Tech under CC BY 4.0.<br>
+  Saqr Icons is a set of 2,055 open source interface icons published by Saqr Tech, based on Lucide.<br>
   Each icon is drawn on a 24 × 24 grid with a 1.75 stroke, square caps and mitered joins.<br>
   The set is distributed as SVG files, a CSS icon font, and React and Svelte components.
 </p>
@@ -37,7 +37,7 @@
 | Stroke | 1.75, square caps, mitered joins, `currentColor` |
 | Formats | SVG files, ZIP archive, SVG sprite, CSS icon font (WOFF2, WOFF, TTF), React and Svelte components |
 | Origin | A restyled derivative of [Lucide](https://lucide.dev/) |
-| License | Artwork CC BY 4.0 and ISC, code MIT ([details](#license)) |
+| License | Icons ISC (Lucide) and MIT (Feather), Saqr Tech changes CC BY 4.0, code MIT ([details](#license)) |
 
 Icon IDs are kebab-case and match the file names, for example `search`, `map-pin` or `file-text`. Find any icon in the [catalogue](https://icons.sqr.workers.dev/), where you can preview its size, stroke and color and copy the SVG or a usage snippet.
 
@@ -161,12 +161,13 @@ Report a security problem privately as described in [SECURITY.md](.github/SECURI
 
 ## License
 
-- **Icon artwork** is a restyled derivative of [Lucide](https://lucide.dev/), used under the ISC license, with Feather's MIT license for the icons Lucide took from Feather ([LICENSE-LUCIDE](LICENSE-LUCIDE)). Saqr Tech's modifications are licensed under [CC BY 4.0](LICENSE-CC-BY-4.0).
+- **Icon files** are derived from [Lucide](https://lucide.dev/) and remain under Lucide's ISC license. The icons Lucide took from [Feather](https://feathericons.com/) also remain under Feather's MIT license. Both notices are in [LICENSE-LUCIDE](LICENSE-LUCIDE).
+- **Saqr Tech's own work**, its changes to those files and any icon it draws itself, is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). CC BY 4.0 does not replace the ISC and MIT terms, so the set as a whole is not CC BY 4.0.
 - **Code** (packages, website and scripts) is licensed under the [MIT License](LICENSE-MIT).
 - **Saqr Tech names and logos** are not covered by these licenses; see [docs/TRADEMARKS.md](docs/TRADEMARKS.md).
 
 When you redistribute the icons, keep `LICENSE-LUCIDE` and `NOTICE` with them and credit both projects, for example:
 
-> Icons by [Saqr Icons](https://icons.sqr.workers.dev/), based on [Lucide](https://lucide.dev/). Licensed under CC BY 4.0 and ISC.
+> Icons by [Saqr Icons](https://icons.sqr.workers.dev/), based on [Lucide](https://lucide.dev/) and [Feather](https://feathericons.com/). Licensed under ISC, MIT and CC BY 4.0.
 
 More in [NOTICE](NOTICE) and [docs/LICENSING.md](docs/LICENSING.md).

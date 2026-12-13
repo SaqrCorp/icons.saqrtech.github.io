@@ -24,6 +24,7 @@ export interface TranslationKeys {
   factStroke: string;
   factStrokeValue: string;
   factLicense: string;
+  factLicenseValue: string;
   startEyebrow: string;
   startTitle: string;
   startLead: string;
@@ -95,7 +96,7 @@ export interface TranslationKeys {
 export const en: TranslationKeys = {
   pageTitle: "Saqr Icons | Saqr Tech",
   metaDescription:
-    "Saqr Icons is a set of 2,055 interface icons, published by Saqr Tech under CC BY 4.0. SVG files, a CSS icon font, and React and Svelte components.",
+    "Saqr Icons is a set of 2,055 open source interface icons published by Saqr Tech, based on Lucide. SVG files, a CSS icon font, and React and Svelte components.",
   skipLink: "Skip to content",
   navLabel: "Primary",
   navCatalogue: "Catalogue",
@@ -107,9 +108,9 @@ export const en: TranslationKeys = {
   toggleTheme: "Toggle color theme",
   toggleLang: "العربية",
   heroEyebrow: "Saqr Icons",
-  heroTitle: "2,055 interface icons under CC BY 4.0.",
+  heroTitle: "2,055 open source interface icons.",
   heroDesc:
-    "Saqr Icons is an open source icon set published by Saqr Tech. Each icon is drawn on a 24 × 24 grid with a 1.75 stroke, square caps and mitered joins. The set is distributed as SVG files, a CSS icon font, and React and Svelte components.",
+    "Saqr Icons is an open source icon set published by Saqr Tech, based on Lucide. Each icon is drawn on a 24 × 24 grid with a 1.75 stroke, square caps and mitered joins. The set is distributed as SVG files, a CSS icon font, and React and Svelte components.",
   downloadAll: "Download all SVGs",
   browseCatalogue: "Browse the catalogue",
   factsLabel: "The icon set",
@@ -120,6 +121,7 @@ export const en: TranslationKeys = {
   factStroke: "Stroke",
   factStrokeValue: "1.75",
   factLicense: "License",
+  factLicenseValue: "ISC · MIT · CC BY 4.0",
   startEyebrow: "Get started",
   startTitle: "Three formats",
   startLead:
@@ -166,9 +168,9 @@ export const en: TranslationKeys = {
   cssFontUsage: "CSS Icon Font (WOFF2)",
   cdnUsage: "CDN stylesheet + icon class",
   licenseNotice:
-    "Artwork based on Lucide (ISC); Saqr Tech modifications licensed under CC BY 4.0. Code licensed under MIT.",
+    "Derived from Lucide: ISC license, and MIT for the icons Lucide took from Feather. Saqr Tech's changes are CC BY 4.0. Keep LICENSE-LUCIDE and NOTICE with every copy. Code is MIT.",
   footerDesc:
-    "Saqr Icons is an open source icon set published by Saqr Tech, based on Lucide. Artwork under CC BY 4.0, code under MIT.",
+    "Saqr Icons is an open source icon set published by Saqr Tech. The icons are derived from Lucide and stay under its ISC license, and under Feather's MIT license where Lucide took them from Feather. Saqr Tech's changes are CC BY 4.0; code is MIT.",
   footerIcons: "Icons",
   footerDevelopers: "Developers",
   footerLicense: "License",
@@ -180,8 +182,8 @@ export const en: TranslationKeys = {
   linkReact: "React package",
   linkSvelte: "Svelte package",
   linkIssues: "Report an issue",
-  linkCcBy: "Artwork: CC BY 4.0",
-  linkLucide: "Lucide: ISC",
+  linkCcBy: "Saqr Tech changes: CC BY 4.0",
+  linkLucide: "Lucide ISC, Feather MIT",
   linkMit: "Code: MIT",
   linkNotice: "Notice",
   linkSite: "Website",

@@ -3,7 +3,7 @@ import type { TranslationKeys } from "./en.js";
 export const ar: TranslationKeys = {
   pageTitle: "أيقونات صقر | صقر تك",
   metaDescription:
-    "أيقونات صقر مجموعة من ٢٬٠٥٥ أيقونة للواجهات، تنشرها صقر تك برخصة CC BY 4.0. ملفات SVG وخط أيقونات CSS ومكوّنات React وSvelte.",
+    "أيقونات صقر مجموعة مفتوحة المصدر من ٢٬٠٥٥ أيقونة للواجهات، تنشرها صقر تك، وأصلها مجموعة Lucide. ملفات SVG وخط أيقونات CSS ومكوّنات React وSvelte.",
   skipLink: "انتقل إلى المحتوى",
   navLabel: "التنقل الرئيسي",
   navCatalogue: "الفهرس",
@@ -15,9 +15,9 @@ export const ar: TranslationKeys = {
   toggleTheme: "تبديل المظهر",
   toggleLang: "English",
   heroEyebrow: "أيقونات صقر",
-  heroTitle: "٢٬٠٥٥ أيقونة للواجهات، برخصة CC BY 4.0.",
+  heroTitle: "٢٬٠٥٥ أيقونة للواجهات، مفتوحة المصدر.",
   heroDesc:
-    "أيقونات صقر مجموعة أيقونات مفتوحة المصدر تنشرها صقر تك. تُرسم كل أيقونة على شبكة ٢٤ × ٢٤ بخطٍّ سُمكه ١٫٧٥ وأطراف مربّعة وزوايا حادّة، وتُوزَّع المجموعة ملفاتِ SVG وخطَّ أيقونات CSS ومكوّناتِ React وSvelte.",
+    "أيقونات صقر مجموعة أيقونات مفتوحة المصدر تنشرها صقر تك، وأصلها مجموعة Lucide. تُرسم كل أيقونة على شبكة ٢٤ × ٢٤ بخطٍّ سُمكه ١٫٧٥ وأطراف مربّعة وزوايا حادّة، وتُوزَّع المجموعة ملفاتِ SVG وخطَّ أيقونات CSS ومكوّناتِ React وSvelte.",
   downloadAll: "تنزيل جميع ملفات SVG",
   browseCatalogue: "تصفّح الفهرس",
   factsLabel: "مجموعة الأيقونات",
@@ -28,6 +28,7 @@ export const ar: TranslationKeys = {
   factStroke: "سُمك الخط",
   factStrokeValue: "١٫٧٥",
   factLicense: "الترخيص",
+  factLicenseValue: "ISC · MIT · CC BY 4.0",
   startEyebrow: "ابدأ",
   startTitle: "ثلاث صيغ",
   startLead: "تُبنى كل الصيغ من ملفات SVG نفسها، فتظهر الأيقونة بالشكل نفسه في كلٍّ منها.",
@@ -74,9 +75,9 @@ export const ar: TranslationKeys = {
   cssFontUsage: "خط الأيقونات CSS (WOFF2)",
   cdnUsage: "ورقة الأنماط وفئة الأيقونة عبر CDN",
   licenseNotice:
-    "الأعمال الفنية مبنية على Lucide (ISC)، وتعديلات صقر تك مرخصة بموجب CC BY 4.0. الشيفرة البرمجية مرخصة بموجب MIT.",
+    "الأيقونات مشتقّة من Lucide وتبقى بترخيص ISC، وما أخذه Lucide من Feather يبقى أيضًا بترخيص MIT. تعديلات صقر تك مرخّصة بموجب CC BY 4.0. احتفظ بملفَّي LICENSE-LUCIDE وNOTICE مع كل نسخة. الشيفرة البرمجية بترخيص MIT.",
   footerDesc:
-    "أيقونات صقر مجموعة أيقونات مفتوحة المصدر تنشرها صقر تك، مبنية على Lucide. الأعمال الفنية بترخيص CC BY 4.0 والشيفرة بترخيص MIT.",
+    "أيقونات صقر مجموعة أيقونات مفتوحة المصدر تنشرها صقر تك. الأيقونات مشتقّة من Lucide وتبقى بترخيصه ISC، وما أخذه Lucide من Feather يبقى بترخيص MIT. تعديلات صقر تك بترخيص CC BY 4.0، والشيفرة بترخيص MIT.",
   footerIcons: "الأيقونات",
   footerDevelopers: "للمطوّرين",
   footerLicense: "الترخيص",
@@ -88,8 +89,8 @@ export const ar: TranslationKeys = {
   linkReact: "حزمة React",
   linkSvelte: "حزمة Svelte",
   linkIssues: "الإبلاغ عن مشكلة",
-  linkCcBy: "الأعمال الفنية: CC BY 4.0",
-  linkLucide: "Lucide: ISC",
+  linkCcBy: "تعديلات صقر تك: CC BY 4.0",
+  linkLucide: "Lucide بترخيص ISC، وFeather بترخيص MIT",
   linkMit: "الشيفرة: MIT",
   linkNotice: "إشعار الحقوق",
   linkSite: "الموقع",

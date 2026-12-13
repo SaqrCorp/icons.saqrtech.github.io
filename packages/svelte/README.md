@@ -32,4 +32,4 @@ For example, `bluetooth-searching` is exported as `BluetoothSearching`.
 
 ## Licensing
 
-Package code is MIT-licensed. The included icon artwork is a restyled derivative of [Lucide](https://lucide.dev/) (ISC); Saqr Tech's modifications are licensed under CC BY 4.0. See the included [LICENSE-MIT](LICENSE-MIT), [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0), [LICENSE-LUCIDE](LICENSE-LUCIDE), and [NOTICE](NOTICE).
+Package code is MIT-licensed. The included icons are derived from [Lucide](https://lucide.dev/) and remain under its ISC license, with Feather's MIT license for the icons Lucide took from Feather; Saqr Tech's changes are licensed under CC BY 4.0. See the included [LICENSE-MIT](LICENSE-MIT), [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0), [LICENSE-LUCIDE](LICENSE-LUCIDE), and [NOTICE](NOTICE).
