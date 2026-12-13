@@ -99,6 +99,6 @@ export const ar: TranslationKeys = {
   linkResearch: "الأبحاث",
   linkProducts: "المنتجات",
   linkContact: "تواصل معنا",
-  copyright: "© {year} صقر تك لتطوير البرمجيات والتقنية",
+  copyright: "© {year} {operator}",
   loadError: "تعذّر تحميل فهرس الأيقونات. تحقّق من اتصالك ثم أعد تحميل الصفحة.",
 };

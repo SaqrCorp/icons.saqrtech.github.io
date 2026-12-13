@@ -11,7 +11,7 @@ import {
   PAGE_SIZE,
   state,
 } from "./app-state.js";
-import { ICONS_ORIGIN, REPO_URL, SAQR_TECH_ORIGIN, ogImagePath } from "./constants.js";
+import { ICONS_ORIGIN, OPERATOR, REPO_URL, SAQR_TECH_ORIGIN, ogImagePath } from "./constants.js";
 import { ar } from "./i18n/ar.js";
 import { type TranslationKeys, en } from "./i18n/en.js";
 import { closeModal, renderModal } from "./icon-dialog.js";
@@ -438,6 +438,9 @@ function renderCatalogue(dict: TranslationKeys): string {
 function renderFooter(dict: TranslationKeys): string {
   const otherLang = state.lang === "ar" ? "en" : "ar";
   const site = `${SAQR_TECH_ORIGIN}/${state.lang}`;
+  const copyright = dict.copyright
+    .replace("{year}", String(new Date().getFullYear()))
+    .replace("{operator}", OPERATOR[state.lang]);
   return `
     <footer class="site-footer">
       <div class="container">
@@ -472,7 +475,7 @@ function renderFooter(dict: TranslationKeys): string {
           ])}
         </div>
         <div class="footer-bottom">
-          <p>${escapeHtml(dict.copyright.replace("{year}", String(new Date().getFullYear())))}</p>
+          <p>${escapeHtml(copyright)}</p>
           <button type="button" class="footer-lang" data-lang-switch="footer" lang="${otherLang}">
             ${icon("globe", 16)}
             <span>${escapeHtml(dict.toggleLang)}</span>

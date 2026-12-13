@@ -1,11 +1,21 @@
-/**
- * The site's addresses, written once. The HTML pages, robots.txt and
- * sitemap.xml read them through the Vite plugin in vite.config.ts, which
- * replaces %ICONS_ORIGIN%, %REPO_URL% and %SAQR_TECH_ORIGIN% at build time.
- */
-export const ICONS_ORIGIN = "https://icons.sqr.workers.dev";
-export const SAQR_TECH_ORIGIN = "https://saqrtech.sqr.workers.dev";
-export const REPO_URL = "https://github.com/SaqrCorp/icons.saqrtech.github.io";
+// Hosts, contact and operator come from site.config.json at the repository
+// root, the one place to change them (docs/LAUNCH-RUNBOOK.md). The HTML pages,
+// robots.txt and sitemap.xml read these through the Vite plugin in
+// vite.config.ts, which replaces %ICONS_ORIGIN%, %REPO_URL% and
+// %SAQR_TECH_ORIGIN% at build time.
+import site from "../../site.config.json";
+
+/** The catalogue's own origin, used for canonical links and CDN snippets. */
+export const ICONS_ORIGIN = site.iconsOrigin;
+
+/** The Saqr Tech website, linked from the header and footer. */
+export const SAQR_TECH_ORIGIN = site.companyOrigin;
+
+/** The public source repository. */
+export const REPO_URL = site.repository;
+
+/** Who publishes the site, in English and Arabic; shown in the copyright line. */
+export const OPERATOR = site.operator;
 
 /** Link preview card per language, rendered by scripts/social-images.mjs. */
 export function ogImagePath(lang: "en" | "ar"): string {

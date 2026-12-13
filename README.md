@@ -131,9 +131,11 @@ icons/outline/    Canonical SVG sources, one file per icon (the source of truth)
 metadata/         Icon records, categories, tags and font codepoints
 packages/         @saqr-tech/icons (core), icons-react, icons-svelte and saqr-icons (SVG strings)
 website/          The catalogue at icons.sqr.workers.dev (Vite, TypeScript)
+worker/           The Worker script that moves the catalogue's pages to a custom domain once one is set
+site.config.json  The one place for the catalogue's address, the contact email and the operator's name
 scripts/          Validation, SVG optimization, font and archive builds
 tests/            Node test suite for sources and build outputs
-docs/             Usage, licensing, trademarks, releases, dependencies
+docs/             Usage, licensing, trademarks, releases, dependencies, the domain launch runbook
 .github/          CI workflow, contributing, security and conduct policies, issue and pull request templates, README assets
 ```
 
@@ -161,7 +163,7 @@ pnpm test
 | `pnpm test` | Node test suite |
 | `pnpm deploy:worker` | Deploys `website/dist` to the Cloudflare Worker |
 
-Deployment and versioning are covered in [docs/RELEASES.md](docs/RELEASES.md).
+Deployment and versioning are covered in [docs/RELEASES.md](docs/RELEASES.md), and moving to a custom domain in [docs/LAUNCH-RUNBOOK.md](docs/LAUNCH-RUNBOOK.md).
 
 ## Contributing
 
