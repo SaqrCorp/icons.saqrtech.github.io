@@ -1,0 +1,41 @@
+{
+  "name": "saqr-icons",
+  "version": "1.0.0",
+  "description": "The 2,055 SVG files of Saqr Icons, published by Saqr Tech and based on Lucide, with an ESM map from icon ID to SVG markup.",
+  "license": "CC-BY-4.0 AND ISC AND MIT",
+  "type": "module",
+  "sideEffects": false,
+  "homepage": "https://icons.sqr.workers.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SaqrCorp/icons.saqrtech.github.io.git",
+    "directory": "packages/saqr-icons"
+  },
+  "bugs": {
+    "url": "https://github.com/SaqrCorp/icons.saqrtech.github.io/issues"
+  },
+  "keywords": ["icons", "svg", "saqr-icons", "lucide"],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./svg/*": "./dist/svg/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE-CC-BY-4.0", "LICENSE-LUCIDE", "LICENSE-MIT", "NOTICE"],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "node scripts/generate.mjs",
+    "prepack": "node scripts/generate.mjs"
+  }
+}

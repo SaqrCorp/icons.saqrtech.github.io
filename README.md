@@ -81,6 +81,16 @@ import { Search } from "@saqr-tech/icons-react";
 
 See the [React](packages/react/README.md) and [Svelte](packages/svelte/README.md) guides, and [docs/USAGE.md](docs/USAGE.md) for the core `@saqr-tech/icons` API.
 
+### SVG strings from npm
+
+[`saqr-icons`](packages/saqr-icons/README.md) ships every SVG file and an ESM map from icon ID to SVG markup. It is ready to publish but **not yet on npm**; the [publish workflow](.github/workflows/publish-npm.yml) runs on a tag `icons-v<version>` once the owner adds an npm token.
+
+```js
+import { icons } from "saqr-icons";
+
+button.innerHTML = icons.search;
+```
+
 ## Use offline
 
 The CDN stylesheet loads its font from the internet. To serve the CSS classes from your own app, download these files and keep this structure, because the stylesheet uses relative font paths:
@@ -119,7 +129,7 @@ For an icon-only button, put the label on the button (`aria-label="Search"`). Fo
 ```text
 icons/outline/    Canonical SVG sources, one file per icon (the source of truth)
 metadata/         Icon records, categories, tags and font codepoints
-packages/         @saqr-tech/icons (core), icons-react and icons-svelte
+packages/         @saqr-tech/icons (core), icons-react, icons-svelte and saqr-icons (SVG strings)
 website/          The catalogue at icons.sqr.workers.dev (Vite, TypeScript)
 scripts/          Validation, SVG optimization, font and archive builds
 tests/            Node test suite for sources and build outputs
