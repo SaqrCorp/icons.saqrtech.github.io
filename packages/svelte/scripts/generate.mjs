@@ -49,8 +49,8 @@ const baseComponent = `<script>
   stroke-linecap="square"
   stroke-linejoin="miter"
   class={className}
-  aria-hidden={title || $$restProps["aria-label"] ? undefined : "true"}
-  role={title || $$restProps["aria-label"] ? "img" : undefined}
+  aria-hidden={title || $$restProps["aria-label"] || $$restProps["aria-labelledby"] ? undefined : "true"}
+  role={title || $$restProps["aria-label"] || $$restProps["aria-labelledby"] ? "img" : undefined}
   {...$$restProps}
 >
   {#if title}

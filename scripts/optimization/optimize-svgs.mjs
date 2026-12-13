@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { optimize } from "svgo";
 
 const ICONS_DIR = path.resolve("icons/outline");
@@ -28,10 +29,7 @@ export function optimizeSvgString(svg) {
   return result.data;
 }
 
-if (
-  import.meta.url === `file://${process.argv[1].replace(/\\/g, "/")}` ||
-  process.argv[1]?.endsWith("optimize-svgs.mjs")
-) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const files = fs
     .readdirSync(ICONS_DIR)
