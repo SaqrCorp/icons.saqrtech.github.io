@@ -28,6 +28,23 @@ pnpm run deploy:worker
 
 Authenticate Wrangler with the intended Cloudflare account before deploying.
 
+## Site address, metadata and link previews
+
+The site's address, the repository URL and the Saqr Tech site address are written once, in `website/src/constants.ts`. A small Vite plugin in `website/vite.config.ts` replaces `%ICONS_ORIGIN%`, `%REPO_URL%` and `%SAQR_TECH_ORIGIN%` in the HTML pages, adds each indexed page's JSON-LD (`website/src/structured-data.ts`) and writes `robots.txt` and `sitemap.xml`. To move the site to another host, change `constants.ts` only.
+
+Each language has its own title, description, canonical URL, hreflang links and preview card (`website/public/og/saqr-icons-en.png`, `saqr-icons-ar.png`, 1200 × 630). The runtime language switch updates the same tags. The site icons (`favicon.ico`, `apple-touch-icon.png`, `brand/icon-*.png`) and the manifest (`site.webmanifest`) are in `website/public`.
+
+The cards and icons are committed PNG files rendered by `website/scripts/social-images.mjs` from the site's strings, the falcon mark and real icons from `icons/outline`. Run it after a change to the copy, the icon count or the mark. It uses Playwright's Chromium and sharp from a folder outside the repository, so neither becomes a dependency:
+
+```bash
+npm install --prefix /tmp/social-tools playwright@1.61.1 sharp@0.34.5
+npx --prefix /tmp/social-tools playwright install chromium
+pnpm install
+SOCIAL_TOOLS_DIR=/tmp/social-tools node website/scripts/social-images.mjs --github /tmp/social-preview.png
+```
+
+`--github` also writes the 1280 × 640 social preview for the repository settings (Settings, General, Social preview); it is not committed.
+
 ## npm Publishing
 
 `@saqr-tech/icons`, `@saqr-tech/icons-react` and `@saqr-tech/icons-svelte` are built and tested here but are not published and have no publish workflow. Publishing them needs explicit owner approval, the `@saqr-tech` npm organization and a workflow like the one below.

@@ -1,6 +1,7 @@
 export interface TranslationKeys {
   pageTitle: string;
   metaDescription: string;
+  ogImageAlt: string;
   skipLink: string;
   navLabel: string;
   navCatalogue: string;
@@ -97,6 +98,8 @@ export const en: TranslationKeys = {
   pageTitle: "Saqr Icons | Saqr Tech",
   metaDescription:
     "Saqr Icons is a set of 2,055 open source interface icons published by Saqr Tech, based on Lucide. SVG files, a CSS icon font, and React and Svelte components.",
+  ogImageAlt:
+    "Saqr Icons by Saqr Tech: 2,055 open source interface icons, beside a grid of 25 icons from the set.",
   skipLink: "Skip to content",
   navLabel: "Primary",
   navCatalogue: "Catalogue",

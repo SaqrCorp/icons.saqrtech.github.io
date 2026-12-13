@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://icons.sqr.workers.dev/sitemap.xml

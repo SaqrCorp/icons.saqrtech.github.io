@@ -3,10 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#ffffff" />
     <title>Not found | Saqr Icons · الصفحة غير موجودة</title>
+    <meta
+      name="description"
+      content="This page does not exist. Every icon is in the catalogue. لم نجد هذه الصفحة. ستجد كل الأيقونات في الفهرس."
+    />
+    <!-- Served at any mistyped address, so it has no canonical, hreflang or preview card. -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#14171d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/saqr-falcon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/brand/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <script src="/theme-init.js"></script>
   </head>
   <body>
@@ -28,7 +40,7 @@
           </p>
           <div class="not-found-actions">
             <a class="btn-primary" href="/">Browse the catalogue</a>
-            <a class="btn-secondary" href="https://github.com/SaqrCorp/icons.saqrtech.github.io">Source on GitHub</a>
+            <a class="btn-secondary" href="%REPO_URL%">Source on GitHub</a>
           </div>
         </section>
         <section class="not-found-block" lang="ar" dir="rtl" aria-labelledby="not-found-ar">
@@ -39,7 +51,7 @@
           </p>
           <div class="not-found-actions">
             <a class="btn-primary" href="/ar/">تصفّح الفهرس</a>
-            <a class="btn-secondary" href="https://github.com/SaqrCorp/icons.saqrtech.github.io">المصدر على GitHub</a>
+            <a class="btn-secondary" href="%REPO_URL%">المصدر على GitHub</a>
           </div>
         </section>
       </div>
