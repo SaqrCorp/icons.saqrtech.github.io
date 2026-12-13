@@ -127,7 +127,12 @@ const escapeHtml = (text) =>
 /** Card copy, all from the site's string tables. */
 function copyFor(dict, lang) {
   // The second sentence of the meta description names the formats.
-  const formats = dict.metaDescription.slice(dict.metaDescription.indexOf(". ") + 2);
+  // A narrow no-break space after a waw joined to a Latin name ("وSvelte"):
+  // drawn right to left, the waw otherwise touches the Latin word and reads as
+  // one word ("Svelteg").
+  const formats = dict.metaDescription
+    .slice(dict.metaDescription.indexOf(". ") + 2)
+    .replace(/\u0648(?=[A-Za-z])/g, "\u0648\u202F");
   const number = (value) => value.toLocaleString(lang === "ar" ? "ar-EG" : "en-US");
   return {
     lang,
@@ -137,7 +142,9 @@ function copyFor(dict, lang) {
     headline: dict.heroTitle,
     line: formats,
     facts: [
-      [dict.factCategories, number(categories.length)],
+      // The card sets each label over its value, so it takes the heading form
+      // ("التصنيفات"), not the hero's counted form ("٣٨ تصنيفًا").
+      [dict.categoryLabel, number(categories.length)],
       [dict.factGrid, dict.factGridValue],
       [dict.factStroke, dict.factStrokeValue],
     ],
@@ -157,7 +164,9 @@ function cardHtml(copy, width, height) {
   const facts = copy.facts
     .map(
       ([label, value]) =>
-        `<div class="fact"><span class="fact-value">${escapeHtml(value)}</span><span class="fact-label">${escapeHtml(label)}</span></div>`,
+        // Short vowel marks are dropped from the small labels: at 20 px a damma
+        // over sin reads as the dots of shin ("سُمك" looked like "شمك").
+        `<div class="fact"><span class="fact-value">${escapeHtml(value)}</span><span class="fact-label">${escapeHtml(label.replace(/[\u064B-\u0652]/g, ""))}</span></div>`,
     )
     .join("");
   return `<!doctype html>
