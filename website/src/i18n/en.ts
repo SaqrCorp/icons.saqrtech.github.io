@@ -193,6 +193,6 @@ export const en: TranslationKeys = {
   linkResearch: "Research",
   linkProducts: "Products",
   linkContact: "Contact",
-  copyright: "© {year} Saqr Tech for Software and Technology Development",
+  copyright: "© {year} {operator}",
   loadError: "The icon catalogue could not be loaded. Check your connection and reload the page.",
 };

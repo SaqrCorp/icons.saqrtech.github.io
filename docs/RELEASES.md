@@ -14,7 +14,9 @@ pnpm test
 
 ## Cloudflare Workers Deployment
 
-The catalogue is served at `https://icons.sqr.workers.dev/` by an assets-only Cloudflare Worker using the built files in `website/dist`. The root `wrangler.jsonc` points at that output. Its `name` must stay `icons`, the Worker name in the Cloudflare dashboard: Workers Builds refuses to deploy when the two differ. Unknown paths return `404.html` with a 404 status, so a mistyped font or stylesheet URL fails loudly instead of returning the catalogue page. Response headers (caching, CORS for fonts, security headers) live in `website/public/_headers`.
+The catalogue is served at `https://icons.sqr.workers.dev/` by a Cloudflare Worker using the built files in `website/dist` as static assets. The root `wrangler.jsonc` points at that output. Its `name` must stay `icons`, the Worker name in the Cloudflare dashboard: Workers Builds refuses to deploy when the two differ. Unknown paths return `404.html` with a 404 status, so a mistyped font or stylesheet URL fails loudly instead of returning the catalogue page. Response headers (caching, CORS for fonts, security headers) live in `website/public/_headers`.
+
+The Worker's script, `worker/index.js`, runs only for the pages `/` and `/ar/` (`assets.run_worker_first`). It sends them with a 301 to the catalogue's address when they are requested on a host listed in `redirectHosts` in `site.config.json`; that list is empty, so today it only serves the page. Every other file is a static asset and never runs the script. `site.config.json` is the one place for the catalogue's address, the Saqr Tech website, the contact email and the operator's name; moving to a custom domain is in [LAUNCH-RUNBOOK.md](LAUNCH-RUNBOOK.md).
 
 For Cloudflare Workers Builds, use the repository root as the project root, `pnpm run build` as the build command, and `pnpm run deploy:worker` as the deploy command. Use Node.js 22.13 or later and pnpm 11.25.0.
 
@@ -30,7 +32,7 @@ Authenticate Wrangler with the intended Cloudflare account before deploying.
 
 ## Site address, metadata and link previews
 
-The site's address, the repository URL and the Saqr Tech site address are written once, in `website/src/constants.ts`. A small Vite plugin in `website/vite.config.ts` replaces `%ICONS_ORIGIN%`, `%REPO_URL%` and `%SAQR_TECH_ORIGIN%` in the HTML pages, adds each indexed page's JSON-LD (`website/src/structured-data.ts`) and writes `robots.txt` and `sitemap.xml`. To move the site to another host, change `constants.ts` only.
+The site's address, the repository URL and the Saqr Tech site address are written once, in `site.config.json` at the repository root, and read through `website/src/constants.ts`. A small Vite plugin in `website/vite.config.ts` replaces `%ICONS_ORIGIN%`, `%REPO_URL%` and `%SAQR_TECH_ORIGIN%` in the HTML pages, adds each indexed page's JSON-LD (`website/src/structured-data.ts`) and writes `robots.txt` and `sitemap.xml`. To move the site to another host, change `site.config.json` only (`docs/LAUNCH-RUNBOOK.md`).
 
 Each language has its own title, description, canonical URL, hreflang links and preview card (`website/public/og/saqr-icons-en.png`, `saqr-icons-ar.png`, 1200 × 630). The runtime language switch updates the same tags. The site icons (`favicon.ico`, `apple-touch-icon.png`, `brand/icon-*.png`) and the manifest (`site.webmanifest`) are in `website/public`.
 
