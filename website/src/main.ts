@@ -26,6 +26,7 @@ import { closeModal, renderModal } from "./icon-dialog.js";
 import { escapeHtml, icon, syncUrl } from "./utils.js";
 
 const ZIP_PATH = "/generated/saqr-icons-all.zip";
+const SPRITE_PATH = "/generated/saqr-sprite.svg";
 
 /** Each language has its own address: English at /, Arabic at /ar/. */
 function homePath(lang: Lang): string {
@@ -344,7 +345,7 @@ function renderHero(dict: TranslationKeys): string {
 function renderGetStarted(dict: TranslationKeys): string {
   const cdnSnippet = `<link rel="stylesheet" href="${ICONS_ORIGIN}/generated/saqr-icons.css">\n<i class="saqr-icon saqr-icon-search" aria-hidden="true"></i>`;
   const zipSnippet = `curl -L "${ICONS_ORIGIN}/generated/saqr-icons-all.zip" -o saqr-icons-all.zip`;
-  const pkgSnippet = `import { Search } from "@saqr-tech/icons-react";\n\n<Search size={20} />`;
+  const spriteSnippet = `<svg width="24" height="24" aria-hidden="true">\n  <use href="/saqr-sprite.svg#saqr-search"></use>\n</svg>`;
   return `
     <section class="section" id="get-started" aria-labelledby="start-title">
       <div class="container">
@@ -372,18 +373,13 @@ function renderGetStarted(dict: TranslationKeys): string {
             </a>
           </article>
           <article class="tile">
-            <span class="tile-icon">${icon("package", 24)}</span>
-            <h3 class="tile-title">${escapeHtml(dict.pkgTitle)}</h3>
-            <p class="tile-text">${escapeHtml(dict.pkgDesc)}</p>
-            <pre class="code-box"><code>${escapeHtml(pkgSnippet)}</code></pre>
-            <div class="tile-links">
-              <a class="arrow-link" href="${REPO_URL}/blob/main/packages/react/README.md">
-                ${escapeHtml(dict.pkgReact)} ${icon("arrow-right", 16, "arrow")}
-              </a>
-              <a class="arrow-link" href="${REPO_URL}/blob/main/packages/svelte/README.md">
-                ${escapeHtml(dict.pkgSvelte)} ${icon("arrow-right", 16, "arrow")}
-              </a>
-            </div>
+            <span class="tile-icon">${icon("layers", 24)}</span>
+            <h3 class="tile-title">${escapeHtml(dict.spriteTitle)}</h3>
+            <p class="tile-text">${escapeHtml(dict.spriteDesc)}</p>
+            <pre class="code-box"><code>${escapeHtml(spriteSnippet)}</code></pre>
+            <a class="arrow-link" href="${SPRITE_PATH}" download>
+              ${escapeHtml(dict.spriteLink)} ${icon("arrow-right", 16, "arrow")}
+            </a>
           </article>
         </div>
       </div>
@@ -494,12 +490,10 @@ function renderFooter(dict: TranslationKeys): string {
             ["#catalogue", dict.navCatalogue],
             [ZIP_PATH, dict.linkZip, true],
             ["/generated/saqr-icons.css", dict.linkStylesheet],
-            ["/generated/saqr-sprite.svg", dict.linkSprite],
+            [SPRITE_PATH, dict.linkSprite],
           ])}
           ${footerColumn("footer-developers", dict.footerDevelopers, [
             [REPO_URL, dict.linkRepo],
-            [`${REPO_URL}/blob/main/packages/react/README.md`, dict.linkReact],
-            [`${REPO_URL}/blob/main/packages/svelte/README.md`, dict.linkSvelte],
             [`${REPO_URL}/issues`, dict.linkIssues],
           ])}
           ${footerColumn("footer-license", dict.footerLicense, [

@@ -23,7 +23,7 @@ export interface CatalogueData {
 
 export type Lang = "en" | "ar";
 export type PreviewBg = "light" | "dark" | "gold";
-export type SnippetKind = "react" | "svelte" | "css" | "cdn";
+export type SnippetKind = "css" | "cdn" | "sprite";
 
 export const PAGE_SIZE = 120;
 

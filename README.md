@@ -12,7 +12,7 @@
 <p align="center">
   Saqr Icons is a set of 2,055 open source interface icons published by Saqr Tech, based on Lucide.<br>
   Each icon is drawn on a 24 × 24 grid with a 1.75 stroke, square caps and mitered joins.<br>
-  The set is distributed as SVG files, a CSS icon font, and React and Svelte components.
+  It comes as SVG files, a ZIP archive, an SVG sprite and a CSS icon font.
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 | Icons | 2,055 in 38 categories |
 | Grid | `viewBox="0 0 24 24"` |
 | Stroke | 1.75, square caps, mitered joins, `currentColor` |
-| Formats | SVG files, ZIP archive, SVG sprite, CSS icon font (WOFF2, WOFF, TTF), React and Svelte components |
+| Formats | SVG files, ZIP archive, SVG sprite, CSS icon font (WOFF2, WOFF, TTF) |
 | Origin | A restyled derivative of [Lucide](https://lucide.dev/) |
 | License | Icons ISC (Lucide) and MIT (Feather), Saqr Tech changes CC BY 4.0, code MIT ([details](#license)) |
 
@@ -69,27 +69,19 @@ curl -L "https://icons.sqr.workers.dev/generated/saqr-icons-all.zip" -o saqr-ico
 
 An icon loaded through `<img>` does not inherit `currentColor`. Inline the SVG markup, or use the CSS classes, when the stroke color has to follow your styles.
 
-### React and Svelte
+### SVG sprite
 
-The component packages are built in this repository but **not yet published to npm**. Each icon is a tree-shakeable component named in PascalCase (`map-pin` becomes `MapPin`) and accepts `size`, `color`, `strokeWidth` and `title`.
+[saqr-sprite.svg](https://icons.sqr.workers.dev/generated/saqr-sprite.svg) holds every icon as a `<symbol>` with the ID `saqr-<icon-id>`. Browsers only follow `<use>` to a file on the same origin, so serve the sprite from your own site:
 
-```tsx
-import { Search } from "@saqr-tech/icons-react";
-
-<Search size={20} />;
+```html
+<svg width="24" height="24" aria-hidden="true">
+  <use href="/saqr-sprite.svg#saqr-search"></use>
+</svg>
 ```
 
-See the [React](packages/react/README.md) and [Svelte](packages/svelte/README.md) guides, and [docs/USAGE.md](docs/USAGE.md) for the core `@saqr-tech/icons` API.
+### Packages
 
-### SVG strings from npm
-
-[`saqr-icons`](packages/saqr-icons/README.md) ships every SVG file and an ESM map from icon ID to SVG markup. It is ready to publish but **not yet on npm**; the [publish workflow](.github/workflows/publish-npm.yml) runs on a tag `icons-v<version>` once the owner adds an npm token.
-
-```js
-import { icons } from "saqr-icons";
-
-button.innerHTML = icons.search;
-```
+`packages/` holds React and Svelte components and `saqr-icons`, a map from icon ID to SVG markup. None of them is on npm. Their APIs are in [docs/USAGE.md](docs/USAGE.md) and [packages/saqr-icons/README.md](packages/saqr-icons/README.md).
 
 ## Use offline
 
@@ -131,7 +123,7 @@ icons/outline/    Canonical SVG sources, one file per icon (the source of truth)
 metadata/         Icon records, categories, tags and font codepoints
 packages/         @saqr-tech/icons (core), icons-react, icons-svelte and saqr-icons (SVG strings)
 website/          The catalogue at icons.sqr.workers.dev (Vite, TypeScript)
-worker/           The Worker script that moves the catalogue's pages to a custom domain once one is set
+worker/           The Worker script that serves the catalogue's two pages
 site.config.json  The one place for the catalogue's address, the contact email, the operator's name and the Saqr Tech product links
 scripts/          Validation, SVG optimization, font and archive builds
 tests/            Node test suite for sources and build outputs
@@ -167,7 +159,7 @@ Deployment and versioning are covered in [docs/RELEASES.md](docs/RELEASES.md), a
 
 ## Contributing
 
-To add or change an icon, edit `icons/outline/<id>.svg` and its metadata, then run the checks above. The construction rules and steps are in [CONTRIBUTING.md](.github/CONTRIBUTING.md), with the rules for the site's copy (owner, 2026-12-14): the set speaks for itself, with no lines about languages, process or internal facts.
+To add or change an icon, edit `icons/outline/<id>.svg` and its metadata, then run the checks above. The construction rules, the steps and the rules for the site's copy are in [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 Report a security problem privately as described in [SECURITY.md](.github/SECURITY.md), never in a public issue. Everyone taking part follows the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 

@@ -5,14 +5,6 @@ import { buildSvgMarkup, escapeHtml, icon as spriteIcon, syncUrl } from "./utils
 
 type TranslationGetter = () => TranslationKeys;
 
-function toPascalCase(id: string): string {
-  const raw = id
-    .split("-")
-    .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : ""))
-    .join("");
-  return /^[0-9]/.test(raw) ? `Icon${raw}` : raw;
-}
-
 async function copyText(
   text: string,
   button: HTMLButtonElement,
@@ -47,13 +39,11 @@ function downloadIconSvg(icon: CatalogueIcon): void {
 }
 
 function getUsageSnippets(icon: CatalogueIcon): Record<SnippetKind, string> {
-  const componentName = toPascalCase(icon.id);
   const cssIcon = `<i class="saqr-icon saqr-icon-${icon.id}" aria-hidden="true"></i>`;
   return {
-    react: `import { ${componentName} } from "@saqr-tech/icons-react";\n\n<${componentName} size={${state.previewSize}} strokeWidth={${state.previewStroke}} />`,
-    svelte: `<script>\n  import { ${componentName} } from "@saqr-tech/icons-svelte";\n</script>\n\n<${componentName} size={${state.previewSize}} strokeWidth={${state.previewStroke}} />`,
     css: cssIcon,
     cdn: `<link rel="stylesheet" href="${ICONS_ORIGIN}/generated/saqr-icons.css">\n${cssIcon}`,
+    sprite: `<svg width="${state.previewSize}" height="${state.previewSize}" aria-hidden="true">\n  <use href="/saqr-sprite.svg#saqr-${icon.id}"></use>\n</svg>`,
   };
 }
 
@@ -96,10 +86,9 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
   const wasHidden = backdrop.hidden;
   const snippets = getUsageSnippets(icon);
   const snippetTitles: Record<SnippetKind, string> = {
-    react: dict.npmReactUsage,
-    svelte: dict.npmSvelteUsage,
     css: dict.cssFontUsage,
     cdn: dict.cdnUsage,
+    sprite: dict.spriteUsage,
   };
   const activeSnippet = snippets[state.activeSnippet] ? state.activeSnippet : "cdn";
   state.activeSnippet = activeSnippet;
@@ -165,8 +154,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
         <div class="snippet-tabs" role="tablist" aria-labelledby="snippet-title">
           <button type="button" id="tab-cdn" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "cdn"}" aria-controls="usage-panel" tabindex="${activeSnippet === "cdn" ? "0" : "-1"}" data-snippet="cdn">CDN</button>
           <button type="button" id="tab-css" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "css"}" aria-controls="usage-panel" tabindex="${activeSnippet === "css" ? "0" : "-1"}" data-snippet="css">CSS</button>
-          <button type="button" id="tab-react" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "react"}" aria-controls="usage-panel" tabindex="${activeSnippet === "react" ? "0" : "-1"}" data-snippet="react">React</button>
-          <button type="button" id="tab-svelte" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "svelte"}" aria-controls="usage-panel" tabindex="${activeSnippet === "svelte" ? "0" : "-1"}" data-snippet="svelte">Svelte</button>
+          <button type="button" id="tab-sprite" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "sprite"}" aria-controls="usage-panel" tabindex="${activeSnippet === "sprite" ? "0" : "-1"}" data-snippet="sprite">${escapeHtml(dict.spriteTab)}</button>
         </div>
         <div class="snippet-panel" id="usage-panel" role="tabpanel" aria-labelledby="tab-${activeSnippet}" tabindex="0">
           <pre class="code-box"><code id="usage-source">${escapeHtml(snippets[activeSnippet])}</code></pre>
@@ -250,7 +238,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
   for (const tab of snippetTabs) {
     tab.addEventListener("click", () => {
       const kind = tab.dataset.snippet;
-      if (kind !== "react" && kind !== "svelte" && kind !== "css" && kind !== "cdn") return;
+      if (kind !== "css" && kind !== "cdn" && kind !== "sprite") return;
       state.activeSnippet = kind;
       for (const item of snippetTabs) {
         const selected = item === tab;

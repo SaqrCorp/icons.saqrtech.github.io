@@ -38,10 +38,9 @@ export interface TranslationKeys {
   zipTitle: string;
   zipDesc: string;
   zipLink: string;
-  pkgTitle: string;
-  pkgDesc: string;
-  pkgReact: string;
-  pkgSvelte: string;
+  spriteTitle: string;
+  spriteDesc: string;
+  spriteLink: string;
   catalogueEyebrow: string;
   catalogueTitle: string;
   catalogueLead: string;
@@ -69,8 +68,8 @@ export interface TranslationKeys {
   downloadSvg: string;
   copyBtn: string;
   svgSource: string;
-  npmReactUsage: string;
-  npmSvelteUsage: string;
+  spriteTab: string;
+  spriteUsage: string;
   cssFontUsage: string;
   cdnUsage: string;
   licenseNotice: string;
@@ -84,8 +83,6 @@ export interface TranslationKeys {
   linkStylesheet: string;
   linkSprite: string;
   linkRepo: string;
-  linkReact: string;
-  linkSvelte: string;
   linkIssues: string;
   linkCcBy: string;
   linkLucide: string;
@@ -106,9 +103,9 @@ export interface TranslationKeys {
 export const en: TranslationKeys = {
   pageTitle: "Saqr Icons | Saqr Tech",
   metaDescription:
-    "Saqr Icons: 2,055 interface icons by Saqr Tech, based on Lucide, on a 24 × 24 grid with a 1.75 stroke. Copy the SVG, link the CSS font or download them all.",
+    "2,055 outline icons in 38 categories, based on Lucide, with a 1.75 stroke and square ends. Copy one SVG, link the CSS font or download the whole set.",
   ogImageAlt:
-    "Saqr Icons by Saqr Tech: 2,055 open source interface icons, beside a grid of 25 icons from the set.",
+    "A card that reads 2,055 open source interface icons, beside a grid of 25 icons from the set.",
   skipLink: "Skip to content",
   navLabel: "Primary",
   navCatalogue: "Catalogue",
@@ -120,11 +117,12 @@ export const en: TranslationKeys = {
   toggleTheme: "Toggle color theme",
   toggleLang: "العربية",
   productName: "Saqr Icons",
-  heroLine: "2,055 interface icons on one grid and one stroke, ready for your app.",
+  heroLine:
+    "Lucide's icons with a 1.75 stroke, square ends and sharp corners. Copy one as SVG or download them all.",
   showcaseLabel: "Twenty-four icons from the set, drawn on the 24 × 24 grid with a 1.75 stroke",
   // The link preview card (scripts/social-images.mjs), not the page.
   cardHeadline: "2,055 open source interface icons.",
-  cardLine: "SVG files, a CSS icon font, and React and Svelte components.",
+  cardLine: "SVG files, an SVG sprite and a CSS icon font.",
   downloadAll: "Download all SVGs",
   browseCatalogue: "Browse the catalogue",
   factsLabel: "The icon set",
@@ -145,13 +143,12 @@ export const en: TranslationKeys = {
   cdnTitle: "CDN stylesheet",
   cdnDesc: "Link one stylesheet. Then place any icon by its class. Open an icon to copy the name.",
   zipTitle: "SVG files",
-  zipDesc: "Every icon as a standalone SVG. For design tools, apps and build pipelines.",
+  zipDesc: "Every icon as its own SVG file, in one ZIP with the metadata and license files.",
   zipLink: "Download the ZIP",
-  pkgTitle: "React and Svelte",
-  pkgDesc:
-    "Tree-shakeable components built from the same sources. Size, color, stroke width and title as props.",
-  pkgReact: "React package",
-  pkgSvelte: "Svelte package",
+  spriteTitle: "SVG sprite",
+  spriteDesc:
+    "Every icon as a <symbol> in one file. Serve it from your own site, then point <use> at the icon's ID.",
+  spriteLink: "Download the sprite",
   catalogueEyebrow: "Catalogue",
   catalogueTitle: "Search and preview the set",
   catalogueLead: "Open one. Set its size, stroke and color. Copy the SVG or a usage snippet.",
@@ -179,8 +176,8 @@ export const en: TranslationKeys = {
   downloadSvg: "Download SVG",
   copyBtn: "Copy",
   svgSource: "SVG Source",
-  npmReactUsage: "React component (source on GitHub)",
-  npmSvelteUsage: "Svelte component (source on GitHub)",
+  spriteTab: "Sprite",
+  spriteUsage: "SVG sprite, served from your site",
   cssFontUsage: "CSS Icon Font (WOFF2)",
   cdnUsage: "CDN stylesheet + icon class",
   licenseNotice:
@@ -196,8 +193,6 @@ export const en: TranslationKeys = {
   linkStylesheet: "CSS stylesheet",
   linkSprite: "SVG sprite",
   linkRepo: "GitHub repository",
-  linkReact: "React package",
-  linkSvelte: "Svelte package",
   linkIssues: "Report an issue",
   linkCcBy: "Saqr Tech changes: CC BY 4.0",
   linkLucide: "Lucide ISC, Feather MIT",
