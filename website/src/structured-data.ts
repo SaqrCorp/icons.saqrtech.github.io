@@ -6,7 +6,7 @@
  * engines read both sites as published by one organization.
  */
 import type { Lang } from "./app-state.js";
-import { ICONS_ORIGIN, REPO_URL, SAQR_TECH_ORIGIN, ogImagePath } from "./constants.js";
+import { ICONS_ORIGIN, REPO_URL, SAQR_TECH_ORIGIN, X_URL, ogImagePath } from "./constants.js";
 import { ar } from "./i18n/ar.js";
 import { en } from "./i18n/en.js";
 
@@ -29,8 +29,8 @@ export function structuredData(lang: Lang): Record<string, unknown> {
         "@type": "WebSite",
         "@id": siteId,
         url: `${ICONS_ORIGIN}/`,
-        name: en.heroEyebrow,
-        alternateName: ar.heroEyebrow,
+        name: en.productName,
+        alternateName: ar.productName,
         description: dict.metaDescription,
         inLanguage: ["en", "ar"],
         publisher: { "@id": orgId },
@@ -59,15 +59,15 @@ export function structuredData(lang: Lang): Record<string, unknown> {
         alternateName: ar.navSaqrTech,
         url: `${SAQR_TECH_ORIGIN}/`,
         logo: `${ICONS_ORIGIN}/brand/icon-512.png`,
-        sameAs: ["https://github.com/SaqrCorp"],
+        sameAs: ["https://github.com/SaqrCorp", X_URL],
       },
       {
         // The set as its repository describes it: SVG sources, packages and
         // the font build, under the licences in the repository root.
         "@type": "SoftwareSourceCode",
         "@id": sourceId,
-        name: en.heroEyebrow,
-        alternateName: ar.heroEyebrow,
+        name: en.productName,
+        alternateName: ar.productName,
         description: dict.metaDescription,
         url: `${ICONS_ORIGIN}/`,
         codeRepository: REPO_URL,

@@ -7,5 +7,12 @@
     "en": "Saqr Tech",
     "ar": "صقر تك"
   },
+  "products": {
+    "wasl": "https://wasl.sqr.workers.dev",
+    "nour": "https://search.nourengine.workers.dev",
+    "sadim": "https://sadimbrowser.sqr.workers.dev",
+    "sshield": "https://secure.sshield.workers.dev"
+  },
+  "x": "https://x.com/SaqrCorp",
   "redirectHosts": []
 }

@@ -22,3 +22,15 @@ All icons live in `icons/outline/<id>.svg` and are indexed in `metadata/icons.js
    pnpm build
    pnpm test
    ```
+
+## Site copy
+
+Copy on the catalogue (`website/src/i18n/en.ts` and `ar.ts`, the HTML pages, the link cards) is written in English and Arabic, each natively, and both say the same facts.
+
+Owner rule, 2026-12-14: the site lets the set speak for itself.
+
+- No line that sells language support. The pages exist in both languages and never talk about it.
+- No line about how Saqr Tech works, what it learns or what it values.
+- No internal facts: budgets, hosting or free-tier details, the missing domain, planning status, internal versions, notes for contributors or agents.
+- The product name is the headline, one short line says what it does for the person, then named features and real numbers with a source in this repository.
+- No hype words, no exclamation marks, no em or en dashes.

@@ -1,17 +1,23 @@
 import { fileURLToPath } from "node:url";
 import { type Plugin, defineConfig } from "vite";
-import { ICONS_ORIGIN, REPO_URL, SAQR_TECH_ORIGIN } from "./src/constants.js";
+import { ICONS_ORIGIN, PRODUCTS, REPO_URL, SAQR_TECH_ORIGIN, X_URL } from "./src/constants.js";
 import { pageUrl, structuredData } from "./src/structured-data.js";
 
 const page = (file: string) => fileURLToPath(new URL(file, import.meta.url));
 
-const ADDRESSES: Record<string, string> = { ICONS_ORIGIN, REPO_URL, SAQR_TECH_ORIGIN };
+const ADDRESSES: Record<string, string> = {
+  ICONS_ORIGIN,
+  REPO_URL,
+  SAQR_TECH_ORIGIN,
+  WASL_ORIGIN: PRODUCTS.wasl,
+  NOUR_ORIGIN: PRODUCTS.nour,
+  SADIM_ORIGIN: PRODUCTS.sadim,
+  SSHIELD_ORIGIN: PRODUCTS.sshield,
+  X_URL,
+};
 
 function withAddresses(text: string): string {
-  return text.replace(
-    /%(ICONS_ORIGIN|REPO_URL|SAQR_TECH_ORIGIN)%/g,
-    (_, key) => ADDRESSES[key] ?? "",
-  );
+  return text.replace(/%([A-Z_]+)%/g, (match, key) => ADDRESSES[key] ?? match);
 }
 
 function sitemap(): string {
