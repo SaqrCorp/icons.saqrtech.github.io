@@ -11,7 +11,15 @@ import {
   PAGE_SIZE,
   state,
 } from "./app-state.js";
-import { ICONS_ORIGIN, OPERATOR, REPO_URL, SAQR_TECH_ORIGIN, ogImagePath } from "./constants.js";
+import {
+  ICONS_ORIGIN,
+  OPERATOR,
+  PRODUCTS,
+  REPO_URL,
+  SAQR_TECH_ORIGIN,
+  X_URL,
+  ogImagePath,
+} from "./constants.js";
 import { ar } from "./i18n/ar.js";
 import { type TranslationKeys, en } from "./i18n/en.js";
 import { closeModal, renderModal } from "./icon-dialog.js";
@@ -169,7 +177,7 @@ function updateDocumentMetadata(dict: TranslationKeys): void {
     ?.setAttribute("content", state.lang === "ar" ? "en_US" : "ar_AR");
   document
     .querySelector('meta[property="og:site_name"]')
-    ?.setAttribute("content", dict.heroEyebrow);
+    ?.setAttribute("content", dict.productName);
   const imageUrl = `${ICONS_ORIGIN}${ogImagePath(state.lang)}`;
   for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
     document.querySelector(selector)?.setAttribute("content", imageUrl);
@@ -210,7 +218,7 @@ function renderHeader(dict: TranslationKeys): string {
   return `
     <header class="site-header">
       <div class="container header-inner">
-        <a href="${homePath(state.lang)}" class="site-logo" aria-label="${escapeHtml(dict.heroEyebrow)}">${lockup(92, 36)}</a>
+        <a href="${homePath(state.lang)}" class="site-logo" aria-label="${escapeHtml(dict.productName)}">${lockup(92, 36)}</a>
         <nav id="site-nav" class="site-nav" aria-label="${escapeHtml(dict.navLabel)}">
           <ul class="nav-list">
             <li><a class="nav-link" href="#catalogue">${escapeHtml(dict.navCatalogue)}</a></li>
@@ -252,6 +260,35 @@ function renderHeader(dict: TranslationKeys): string {
   `;
 }
 
+/** Icons drawn in the hero, straight from the set; two sit on gold tiles, as on the link card. */
+const SHOWCASE_ICONS = [
+  "search",
+  "house",
+  "settings",
+  "bell",
+  "heart",
+  "map-pin",
+  "calendar",
+  "camera",
+  "cloud",
+  "code",
+  "download",
+  "file-text",
+  "folder",
+  "globe",
+  "image",
+  "lock",
+  "mail",
+  "message-circle",
+  "moon",
+  "package",
+  "layers",
+  "star",
+  "user",
+  "sun",
+];
+const SHOWCASE_GOLD = new Set(["map-pin", "folder"]);
+
 function renderHero(dict: TranslationKeys): string {
   const total = state.catalogue?.total ?? 0;
   const categories = state.catalogue?.categories.length ?? 0;
@@ -260,32 +297,36 @@ function renderHero(dict: TranslationKeys): string {
     [dict.factCategories, formatNumber(categories)],
     [dict.factGrid, dict.factGridValue],
     [dict.factStroke, dict.factStrokeValue],
+    [dict.factOrigin, dict.factOriginValue],
     [dict.factLicense, dict.factLicenseValue],
   ];
+  const showcase = SHOWCASE_ICONS.map(
+    (id) =>
+      `<span class="showcase-tile${SHOWCASE_GOLD.has(id) ? " is-gold" : ""}">${icon(id, 28)}</span>`,
+  ).join("");
   return `
     <section class="hero band-ink" aria-labelledby="hero-title">
       <div class="container">
         <div class="hero-grid">
           <div>
-            <p class="eyebrow">${escapeHtml(dict.heroEyebrow)}</p>
-            <h1 id="hero-title" class="hero-headline">${escapeHtml(dict.heroTitle)}</h1>
-            <p class="hero-sub">${escapeHtml(dict.heroDesc)}</p>
+            <h1 id="hero-title" class="hero-headline">${escapeHtml(dict.productName)}</h1>
+            <p class="hero-sub">${escapeHtml(dict.heroLine)}</p>
             <div class="hero-actions">
-              <a class="btn-primary" href="${ZIP_PATH}" download>
-                ${icon("download", 18)}
-                <span>${escapeHtml(dict.downloadAll)}</span>
-              </a>
-              <a class="btn-secondary" href="${REPO_URL}" rel="noopener">
-                ${icon("code", 18)}
-                <span>${escapeHtml(dict.heroSource)}</span>
-              </a>
-              <a class="btn-secondary" href="#catalogue">
+              <a class="btn-primary" href="#catalogue">
                 <span>${escapeHtml(dict.browseCatalogue)}</span>
                 ${icon("arrow-right", 18, "arrow")}
               </a>
+              <a class="btn-secondary" href="${ZIP_PATH}" download>
+                ${icon("download", 18)}
+                <span>${escapeHtml(dict.downloadAll)}</span>
+              </a>
             </div>
+            <a class="arrow-link hero-source" href="${REPO_URL}" rel="noopener">
+              ${icon("code", 16)}
+              <span>${escapeHtml(dict.heroSource)}</span>
+            </a>
           </div>
-          <img class="hero-mark" src="/saqr-falcon.svg" alt="" width="288" height="262" />
+          <div class="hero-showcase" role="img" aria-label="${escapeHtml(dict.showcaseLabel)}">${showcase}</div>
         </div>
         <dl class="hero-facts" aria-label="${escapeHtml(dict.factsLabel)}">
           ${facts
@@ -446,7 +487,7 @@ function renderFooter(dict: TranslationKeys): string {
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="${homePath(state.lang)}" class="footer-logo" aria-label="${escapeHtml(dict.heroEyebrow)}">${lockup(120, 47)}</a>
+            <a href="${homePath(state.lang)}" class="footer-logo" aria-label="${escapeHtml(dict.productName)}">${lockup(120, 47)}</a>
             <p>${escapeHtml(dict.footerDesc)}</p>
           </div>
           ${footerColumn("footer-icons", dict.footerIcons, [
@@ -467,11 +508,17 @@ function renderFooter(dict: TranslationKeys): string {
             [`${REPO_URL}/blob/main/LICENSE-MIT`, dict.linkMit],
             [`${REPO_URL}/blob/main/NOTICE`, dict.linkNotice],
           ])}
+          ${footerColumn("footer-products", dict.footerProducts, [
+            [`${PRODUCTS.wasl}/`, dict.productWasl],
+            [`${PRODUCTS.nour}/`, dict.productNour],
+            [`${PRODUCTS.sadim}/`, dict.productSadim],
+            [`${PRODUCTS.sshield}/`, dict.productSshield],
+          ])}
           ${footerColumn("footer-company", dict.footerCompany, [
             [`${site}/`, dict.linkSite],
             [`${site}/research/`, dict.linkResearch],
-            [`${site}/products/`, dict.linkProducts],
             [`${site}/company/contact/`, dict.linkContact],
+            [X_URL, dict.linkX],
           ])}
         </div>
         <div class="footer-bottom">

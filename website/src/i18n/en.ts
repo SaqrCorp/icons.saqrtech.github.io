@@ -12,9 +12,11 @@ export interface TranslationKeys {
   navMenu: string;
   toggleTheme: string;
   toggleLang: string;
-  heroEyebrow: string;
-  heroTitle: string;
-  heroDesc: string;
+  productName: string;
+  heroLine: string;
+  showcaseLabel: string;
+  cardHeadline: string;
+  cardLine: string;
   downloadAll: string;
   browseCatalogue: string;
   factsLabel: string;
@@ -24,6 +26,8 @@ export interface TranslationKeys {
   factGridValue: string;
   factStroke: string;
   factStrokeValue: string;
+  factOrigin: string;
+  factOriginValue: string;
   factLicense: string;
   factLicenseValue: string;
   startEyebrow: string;
@@ -74,6 +78,7 @@ export interface TranslationKeys {
   footerIcons: string;
   footerDevelopers: string;
   footerLicense: string;
+  footerProducts: string;
   footerCompany: string;
   linkZip: string;
   linkStylesheet: string;
@@ -88,8 +93,12 @@ export interface TranslationKeys {
   linkNotice: string;
   linkSite: string;
   linkResearch: string;
-  linkProducts: string;
   linkContact: string;
+  linkX: string;
+  productWasl: string;
+  productNour: string;
+  productSadim: string;
+  productSshield: string;
   copyright: string;
   loadError: string;
 }
@@ -97,7 +106,7 @@ export interface TranslationKeys {
 export const en: TranslationKeys = {
   pageTitle: "Saqr Icons | Saqr Tech",
   metaDescription:
-    "Saqr Icons is a set of 2,055 open source interface icons published by Saqr Tech, based on Lucide. SVG files, a CSS icon font, and React and Svelte components.",
+    "Saqr Icons: 2,055 interface icons by Saqr Tech, based on Lucide, on a 24 × 24 grid with a 1.75 stroke. Copy the SVG, link the CSS font or download them all.",
   ogImageAlt:
     "Saqr Icons by Saqr Tech: 2,055 open source interface icons, beside a grid of 25 icons from the set.",
   skipLink: "Skip to content",
@@ -110,10 +119,12 @@ export const en: TranslationKeys = {
   navMenu: "Menu",
   toggleTheme: "Toggle color theme",
   toggleLang: "العربية",
-  heroEyebrow: "Saqr Icons",
-  heroTitle: "2,055 open source interface icons.",
-  heroDesc:
-    "Saqr Icons is an open source icon set published by Saqr Tech, based on Lucide. Each icon is drawn on a 24 × 24 grid with a 1.75 stroke, square caps and mitered joins. The set is distributed as SVG files, a CSS icon font, and React and Svelte components.",
+  productName: "Saqr Icons",
+  heroLine: "2,055 interface icons on one grid and one stroke, ready for your app.",
+  showcaseLabel: "Twenty-four icons from the set, drawn on the 24 × 24 grid with a 1.75 stroke",
+  // The link preview card (scripts/social-images.mjs), not the page.
+  cardHeadline: "2,055 open source interface icons.",
+  cardLine: "SVG files, a CSS icon font, and React and Svelte components.",
   downloadAll: "Download all SVGs",
   browseCatalogue: "Browse the catalogue",
   factsLabel: "The icon set",
@@ -123,6 +134,8 @@ export const en: TranslationKeys = {
   factGridValue: "24 × 24",
   factStroke: "Stroke",
   factStrokeValue: "1.75",
+  factOrigin: "Based on",
+  factOriginValue: "Lucide",
   factLicense: "License",
   factLicenseValue: "ISC · MIT · CC BY 4.0",
   startEyebrow: "Get started",
@@ -136,7 +149,7 @@ export const en: TranslationKeys = {
   zipLink: "Download the ZIP",
   pkgTitle: "React and Svelte",
   pkgDesc:
-    "Tree-shakeable components. Size, color, stroke width and title as props. Not on npm yet.",
+    "Tree-shakeable components built from the same sources. Size, color, stroke width and title as props.",
   pkgReact: "React package",
   pkgSvelte: "Svelte package",
   catalogueEyebrow: "Catalogue",
@@ -166,17 +179,18 @@ export const en: TranslationKeys = {
   downloadSvg: "Download SVG",
   copyBtn: "Copy",
   svgSource: "SVG Source",
-  npmReactUsage: "React (@saqr-tech/icons-react, not yet on npm)",
-  npmSvelteUsage: "Svelte (@saqr-tech/icons-svelte, not yet on npm)",
+  npmReactUsage: "React component (source on GitHub)",
+  npmSvelteUsage: "Svelte component (source on GitHub)",
   cssFontUsage: "CSS Icon Font (WOFF2)",
   cdnUsage: "CDN stylesheet + icon class",
   licenseNotice:
     "Derived from Lucide: ISC license, and MIT for the icons Lucide took from Feather. Saqr Tech's changes are CC BY 4.0. Keep LICENSE-LUCIDE and NOTICE with every copy. Code is MIT.",
   footerDesc:
-    "Saqr Icons is an open source icon set published by Saqr Tech. The icons are derived from Lucide and stay under its ISC license, and under Feather's MIT license where Lucide took them from Feather. Saqr Tech's changes are CC BY 4.0; code is MIT.",
+    "Interface icons by Saqr Tech, derived from Lucide. The icons stay under Lucide's ISC license, and Feather's MIT license where Lucide took them from Feather. Saqr Tech's changes are CC BY 4.0; code is MIT.",
   footerIcons: "Icons",
   footerDevelopers: "Developers",
   footerLicense: "License",
+  footerProducts: "Products",
   footerCompany: "Saqr Tech",
   linkZip: "All SVGs (ZIP)",
   linkStylesheet: "CSS stylesheet",
@@ -191,8 +205,12 @@ export const en: TranslationKeys = {
   linkNotice: "Notice",
   linkSite: "Website",
   linkResearch: "Research",
-  linkProducts: "Products",
   linkContact: "Contact",
+  linkX: "X (@SaqrCorp)",
+  productWasl: "Wasl",
+  productNour: "Nour",
+  productSadim: "Sadim",
+  productSshield: "SShield",
   copyright: "© {year} {operator}",
   loadError: "The icon catalogue could not be loaded. Check your connection and reload the page.",
 };

@@ -38,6 +38,8 @@ repository cannot see which of the addresses above they use, so every one of the
 | `repository` | `https://github.com/SaqrCorp/icons.saqrtech.github.io` | unchanged |
 | `contactEmail` | `saqrcorp@gmail.com` | `hello@DOMAIN` |
 | `operator.en`, `operator.ar` | `Saqr Tech`, `صقر تك` | the registered name in English and Arabic, once the company is registered |
+| `products.wasl`, `products.nour`, `products.sadim`, `products.sshield` | each product's address | each product's new address, when it moves |
+| `x` | `https://x.com/SaqrCorp` | unchanged |
 | `redirectHosts` | `[]` | `["icons.sqr.workers.dev"]` |
 
 The catalogue (`website/src/constants.ts`), the Worker (`worker/index.js`) and the `saqr-icons` package header

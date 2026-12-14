@@ -126,20 +126,17 @@ const escapeHtml = (text) =>
 
 /** Card copy, all from the site's string tables. */
 function copyFor(dict, lang) {
-  // The second sentence of the meta description names the formats.
   // A narrow no-break space after a waw joined to a Latin name ("وSvelte"):
   // drawn right to left, the waw otherwise touches the Latin word and reads as
   // one word ("Svelteg").
-  const formats = dict.metaDescription
-    .slice(dict.metaDescription.indexOf(". ") + 2)
-    .replace(/\u0648(?=[A-Za-z])/g, "\u0648\u202F");
+  const formats = dict.cardLine.replace(/\u0648(?=[A-Za-z])/g, "\u0648\u202F");
   const number = (value) => value.toLocaleString(lang === "ar" ? "ar-EG" : "en-US");
   return {
     lang,
     dir: lang === "ar" ? "rtl" : "ltr",
-    name: dict.heroEyebrow,
+    name: dict.productName,
     company: dict.navSaqrTech,
-    headline: dict.heroTitle,
+    headline: dict.cardHeadline,
     line: formats,
     facts: [
       // The card sets each label over its value, so it takes the heading form

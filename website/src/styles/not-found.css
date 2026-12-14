@@ -63,3 +63,46 @@
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* The Saqr Tech family, once per language, on the catalogue's footer band. */
+.not-found-footer {
+  padding-block: var(--space-8);
+}
+
+.not-found-family {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .not-found-family {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.not-found-family ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.not-found-family a {
+  display: inline-flex;
+  min-block-size: 1.5rem;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.not-found-family a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.not-found-family :lang(ar) {
+  font-family: var(--font-ar);
+}

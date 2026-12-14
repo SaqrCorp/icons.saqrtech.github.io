@@ -525,10 +525,15 @@ html[lang="ar"] .hero-headline {
 }
 
 .hero-sub {
-  max-inline-size: 38rem;
-  margin-block-start: var(--space-6);
+  max-inline-size: 30rem;
+  margin-block-start: var(--space-5);
   color: var(--text-muted);
-  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: var(--leading-snug);
+}
+
+html[lang="ar"] .hero-sub {
+  line-height: var(--leading-base);
 }
 
 .hero-actions {
@@ -538,19 +543,38 @@ html[lang="ar"] .hero-headline {
   margin-block-start: var(--space-10);
 }
 
-.hero-mark {
-  display: none;
-  inline-size: clamp(14rem, 22vw, 18rem);
-  block-size: auto;
+.hero-source {
+  margin-block-start: var(--space-6);
+  color: var(--text-muted);
+}
+
+/* A sample of the set itself: real icons from the sprite on hairline tiles. */
+.hero-showcase {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  gap: 1px;
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+
+.showcase-tile {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  background: var(--band-ink);
+  color: var(--text);
+}
+
+.showcase-tile.is-gold {
+  background: var(--gold);
+  color: var(--on-gold);
 }
 
 @media (min-width: 64rem) {
   .hero-grid {
-    grid-template-columns: 1fr auto;
-  }
-
-  .hero-mark {
-    display: block;
+    grid-template-columns: 1fr minmax(20rem, 26rem);
   }
 }
 
@@ -567,6 +591,25 @@ html[lang="ar"] .hero-headline {
   display: flex;
   flex-direction: column-reverse;
   gap: var(--space-1);
+}
+
+/* The licence value is the longest; on a phone it takes the full row, and on
+   a wide screen the facts sit in one line, each at its own width. */
+@media (max-width: 40rem) {
+  .hero-fact:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero-facts {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .hero-fact dd {
+    white-space: nowrap;
+  }
 }
 
 .hero-fact dt {
@@ -968,7 +1011,7 @@ html[lang="ar"] .hero-fact dd {
 
 @media (min-width: 64rem) {
   .footer-grid {
-    grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 2fr) repeat(5, minmax(0, 1fr));
   }
 
   .footer-brand {
