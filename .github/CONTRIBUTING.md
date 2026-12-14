@@ -34,3 +34,40 @@ Owner rule, 2026-12-14: the site lets the set speak for itself.
 - No internal facts: budgets, hosting or free-tier details, the missing domain, planning status, internal versions, notes for contributors or agents.
 - The product name is the headline, one short line says what it does for the person, then named features and real numbers with a source in this repository.
 - No hype words, no exclamation marks, no em or en dashes.
+- No React, Svelte or npm install lines on the site while those packages are not on npm.
+
+## Phrases we never write (owner, 14 December 2026)
+
+Generic, machine-sounding copy is out. Every line says one thing only this product does, or a fact a reader can
+check. Short sentences, plain words, written the way a person would say it. If a line could sit on any other
+product's page, cut it or replace it with a fact.
+
+Never write these, in any form:
+
+- "seamless", "seamlessly"
+- "empower", "unlock", "elevate"
+- "designed to", "built for", "crafted for"
+- "whether you're ... or ..."
+- "at its core"
+- "not just X, but Y", "more than just X"
+- three adjectives in a row ("fast, simple and secure")
+- rhetorical questions ("Tired of slow search?")
+- "your X, your way"
+- vague benefit claims: "save time", "work smarter", "boost productivity", "peace of mind", "effortless",
+  "everything you need", "all in one place", "like never before"
+- filler intros: "Meet X", "Introducing X", "Welcome to X", "In today's world"
+- colon-led taglines ("Wasl: your AI companion")
+- the usual tells: "powerful", "cutting-edge", "robust", "intuitive", "supercharge", "harness", "leverage",
+  "streamline", "transform", "journey", "dive in", "next level", "game-changing"
+
+Arabic, the same spirit, written natively, never translated from the English: no «بسلاسة», «يمكّنك», «أطلق العنان»,
+«ارتقِ بـ», «مصمَّم لـ» or «صُمِّم خصيصًا», «سواء كنت ... أو ...», «في جوهره», «ليس مجرد ... بل», «بطريقتك»,
+«تجربة فريدة», «بكل سهولة», «كل ما تحتاجه», «عالم من», «اكتشف», «قوي» as praise, rhetorical questions or three
+adjectives in a row.
+
+| Instead of | Write |
+| --- | --- |
+| "2,055 interface icons on one grid and one stroke, ready for your app." | "Lucide's icons with a 1.75 stroke, square ends and sharp corners. Copy one as SVG or download them all." |
+| "Every icon as a standalone SVG. For design tools, apps and build pipelines." | "Every icon as its own SVG file, in one ZIP with the metadata and license files." |
+| "Saqr Icons: 2,055 interface icons by Saqr Tech..." | "2,055 outline icons in 38 categories, based on Lucide, with a 1.75 stroke and square ends." |
+| «٢٬٠٥٥ أيقونة للواجهات، على شبكةٍ واحدة وخطٍّ واحد، جاهزةٌ لتطبيقك.» | «أيقونات Lucide بخطٍّ سُمكه ١٫٧٥، أطرافه مربّعة وزواياه حادّة.» |

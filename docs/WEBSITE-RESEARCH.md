@@ -24,8 +24,9 @@ third-party write-ups are marked secondary. Nothing here copies another company'
 
 ## What fits Saqr Icons
 
-1. **The name is the headline.** The hero reads "Saqr Icons", then one line with the count and the construction
-   rule (one grid, one stroke).
+1. **The name is the headline.** The hero reads "Saqr Icons", then one line on what sets it apart from Lucide
+   (a 1.75 stroke, square caps, mitered joins) and what a visitor can do (copy one SVG or download them all).
+   The count sits in the facts row below.
 2. **The set is the picture.** An icon set has no app screen to show, so the hero draws 24 real icons from the
    sprite, the same files a visitor downloads, on hairline tiles.
 3. **Numbers with a source.** Icon and category counts come from the catalogue the page loads
@@ -37,7 +38,8 @@ third-party write-ups are marked secondary. Nothing here copies another company'
    contact, X), from `site.config.json`, on the catalogue and on the 404 page.
 6. **Link cards per language.** Each page has its own title, a description of about 150 to 160 characters,
    `og:image` at 1200 x 630, `og:image:alt`, `twitter:image:alt` and `twitter:site`.
-7. **Calm copy.** No lines about languages, process or values; the set and its facts speak.
+7. **Calm copy.** No lines about languages, process or values; the set and its facts speak. The phrases the
+   owner banned on 2026-12-14 are listed in `.github/CONTRIBUTING.md`.
 
 ## What does not fit
 

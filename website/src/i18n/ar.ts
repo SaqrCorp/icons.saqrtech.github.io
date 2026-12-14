@@ -3,9 +3,9 @@ import type { TranslationKeys } from "./en.js";
 export const ar: TranslationKeys = {
   pageTitle: "أيقونات صقر | صقر تك",
   metaDescription:
-    "أيقونات صقر من صقر تك: ٢٬٠٥٥ أيقونة للواجهات أصلها Lucide، مرسومة على شبكة ٢٤ × ٢٤ بخط سُمكه ١٫٧٥. انسخ ملف SVG، أو اربط خط الأيقونات، أو نزّلها كلها.",
+    "٢٬٠٥٥ أيقونة خطّية في ٣٨ تصنيفًا، أصلها Lucide، بخطٍّ سُمكه ١٫٧٥ وأطرافٍ مربّعة. انسخ ملف SVG لأيقونة واحدة، أو اربط خط الأيقونات، أو نزّل المجموعة كلها.",
   ogImageAlt:
-    "أيقونات صقر من صقر تك: ٢٬٠٥٥ أيقونة للواجهات مفتوحة المصدر، بجانب شبكة تضم ٢٥ أيقونة من المجموعة.",
+    "بطاقة كُتب عليها «٢٬٠٥٥ أيقونة للواجهات، مفتوحة المصدر»، وبجانبها شبكة فيها ٢٥ أيقونة من المجموعة.",
   skipLink: "انتقل إلى المحتوى",
   navLabel: "التنقل الرئيسي",
   navCatalogue: "الفهرس",
@@ -17,11 +17,12 @@ export const ar: TranslationKeys = {
   toggleTheme: "تبديل المظهر",
   toggleLang: "English",
   productName: "أيقونات صقر",
-  heroLine: "٢٬٠٥٥ أيقونة للواجهات، على شبكةٍ واحدة وخطٍّ واحد، جاهزةٌ لتطبيقك.",
+  heroLine:
+    "أيقونات Lucide بخطٍّ سُمكه ١٫٧٥، أطرافه مربّعة وزواياه حادّة. انسخ أيقونة واحدة بصيغة SVG، أو نزّلها كلها.",
   showcaseLabel: "أربع وعشرون أيقونة من المجموعة، مرسومة على شبكة ٢٤ × ٢٤ بخط سُمكه ١٫٧٥",
   // بطاقة معاينة الرابط (scripts/social-images.mjs)، لا الصفحة.
   cardHeadline: "٢٬٠٥٥ أيقونة للواجهات، مفتوحة المصدر.",
-  cardLine: "ملفات SVG وخط أيقونات CSS ومكوّنات React وSvelte.",
+  cardLine: "ملفات SVG، وملف SVG مجمّع، وخط أيقونات CSS.",
   downloadAll: "تنزيل جميع ملفات SVG",
   browseCatalogue: "تصفّح الفهرس",
   factsLabel: "مجموعة الأيقونات",
@@ -42,13 +43,12 @@ export const ar: TranslationKeys = {
   cdnDesc:
     "أضف ورقة الأنماط مرة واحدة، ثم استدعِ أي أيقونة باسم فئتها. افتح الأيقونة تجد الاسم جاهزًا للنسخ.",
   zipTitle: "ملفات SVG",
-  zipDesc: "كل أيقونة في ملف SVG منفصل، لأدوات التصميم والتطبيقات وخطوط البناء.",
+  zipDesc: "كل أيقونة في ملف SVG مستقل، داخل ملف ZIP واحد مع ملفات البيانات والتراخيص.",
   zipLink: "تنزيل ملف ZIP",
-  pkgTitle: "React و\u00A0Svelte",
-  pkgDesc:
-    "مكوّنات لا يدخل منها في البناء إلا ما تستخدمه، مبنيّة من ملفات المصدر نفسها، تقبل الحجم واللون وسُمك الخط والعنوان.",
-  pkgReact: "حزمة React",
-  pkgSvelte: "حزمة Svelte",
+  spriteTitle: "ملف SVG مجمّع",
+  spriteDesc:
+    "كل الأيقونات في ملف واحد، كلٌّ منها عنصر <symbol>. ضع الملف على موقعك، ثم استدعِ الأيقونة بمعرّفها في عنصر <use>.",
+  spriteLink: "تنزيل الملف المجمّع",
   catalogueEyebrow: "الفهرس",
   catalogueTitle: "ابحث في المجموعة واستعرضها",
   catalogueLead: "افتح أيقونة، واضبط حجمها وسُمكها ولونها، ثم انسخ ملف SVG أو مثال الاستخدام.",
@@ -76,8 +76,8 @@ export const ar: TranslationKeys = {
   downloadSvg: "تنزيل SVG",
   copyBtn: "نسخ",
   svgSource: "مصدر SVG",
-  npmReactUsage: "مكوّن React (المصدر على GitHub)",
-  npmSvelteUsage: "مكوّن Svelte (المصدر على GitHub)",
+  spriteTab: "الملف المجمّع",
+  spriteUsage: "الملف المجمّع من موقعك",
   cssFontUsage: "خط الأيقونات CSS (WOFF2)",
   cdnUsage: "ورقة الأنماط وفئة الأيقونة عبر CDN",
   licenseNotice:
@@ -93,8 +93,6 @@ export const ar: TranslationKeys = {
   linkStylesheet: "ورقة أنماط CSS",
   linkSprite: "ملف SVG المجمّع",
   linkRepo: "المستودع على GitHub",
-  linkReact: "حزمة React",
-  linkSvelte: "حزمة Svelte",
   linkIssues: "الإبلاغ عن مشكلة",
   linkCcBy: "تعديلات صقر تك: CC BY 4.0",
   linkLucide: "Lucide بترخيص ISC، و\u00A0Feather بترخيص MIT",

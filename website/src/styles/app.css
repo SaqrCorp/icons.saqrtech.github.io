@@ -668,12 +668,6 @@ html[lang="ar"] .hero-fact dd {
   margin-block: var(--space-2);
 }
 
-.tile-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
-}
-
 .tile .arrow-link {
   margin-block-start: auto;
 }
