@@ -12,6 +12,7 @@ import {
   state,
 } from "./app-state.js";
 import {
+  COMMUNITY_ORIGIN,
   ICONS_ORIGIN,
   OPERATOR,
   PRODUCTS,
@@ -475,6 +476,7 @@ function renderCatalogue(dict: TranslationKeys): string {
 function renderFooter(dict: TranslationKeys): string {
   const otherLang = state.lang === "ar" ? "en" : "ar";
   const site = `${SAQR_TECH_ORIGIN}/${state.lang}`;
+  const community = `${COMMUNITY_ORIGIN}/${state.lang}`;
   const copyright = dict.copyright
     .replace("{year}", String(new Date().getFullYear()))
     .replace("{operator}", OPERATOR[state.lang]);
@@ -495,6 +497,11 @@ function renderFooter(dict: TranslationKeys): string {
           ${footerColumn("footer-developers", dict.footerDevelopers, [
             [REPO_URL, dict.linkRepo],
             [`${REPO_URL}/issues`, dict.linkIssues],
+          ])}
+          ${footerColumn("footer-help", dict.footerHelp, [
+            [`${community}/help/icons`, dict.linkHelpCentre],
+            [`${community}/forum/icons`, dict.linkCommunity],
+            [`${community}/forum/icons?kind=idea`, dict.linkFeedback],
           ])}
           ${footerColumn("footer-license", dict.footerLicense, [
             [`${REPO_URL}/blob/main/LICENSE-CC-BY-4.0`, dict.linkCcBy],
