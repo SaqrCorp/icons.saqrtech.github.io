@@ -11,6 +11,12 @@ export const ICONS_ORIGIN = site.iconsOrigin;
 /** The Saqr Tech website, linked from the header and footer. */
 export const SAQR_TECH_ORIGIN = site.companyOrigin;
 
+/**
+ * Saqr Tech Community, the forum and help centre. The footer links the set's
+ * help articles, its forum and its ideas there.
+ */
+export const COMMUNITY_ORIGIN = site.communityOrigin;
+
 /** The public source repository. */
 export const REPO_URL = site.repository;
 

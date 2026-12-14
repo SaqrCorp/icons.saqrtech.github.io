@@ -1005,7 +1005,7 @@ html[lang="ar"] .hero-fact dd {
 
 @media (min-width: 64rem) {
   .footer-grid {
-    grid-template-columns: minmax(0, 2fr) repeat(5, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 2fr) repeat(6, minmax(0, 1fr));
   }
 
   .footer-brand {

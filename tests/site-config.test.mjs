@@ -54,7 +54,7 @@ function textFiles(dir) {
 }
 
 test("site.config.json has every value", () => {
-  for (const key of ["iconsOrigin", "companyOrigin"]) {
+  for (const key of ["iconsOrigin", "companyOrigin", "communityOrigin"]) {
     assert.ok(site[key].startsWith("https://"), `${key} must be https`);
     assert.equal(site[key], new URL(site[key]).origin, `${key} must be an origin, no path`);
   }

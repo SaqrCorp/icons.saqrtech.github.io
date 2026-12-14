@@ -12,6 +12,7 @@ that domain (for example `saqr.example`); the catalogue moves to `icons.DOMAIN`.
 | Raw files at a commit | `https://raw.githubusercontent.com/SaqrCorp/icons.saqrtech.github.io/<commit>/icons/outline/<id>.svg` | How other projects can fetch icons at a pinned commit. Depends only on the repository's name |
 | npm | Nothing published | `saqr-icons` (unscoped, ready, `.github/workflows/publish-npm.yml`); `@saqr-tech/icons`, `@saqr-tech/icons-react`, `@saqr-tech/icons-svelte` (scope not created) |
 | Saqr Tech website link | `https://saqrtech.sqr.workers.dev/` | Header and footer of the catalogue |
+| Saqr Tech Community links | `https://community.saqrcommunity.workers.dev/` (placeholder until the owner confirms it) | The footer's Help column: the set's help articles, forum and ideas |
 | Contact | `saqrcorp@gmail.com` | `.github/SECURITY.md`, `.github/CODE_OF_CONDUCT.md` |
 
 What this repository publishes, which other sites, apps and Saqr Tech repositories may link to:
@@ -35,6 +36,7 @@ repository cannot see which of the addresses above they use, so every one of the
 | --- | --- | --- |
 | `iconsOrigin` | `https://icons.sqr.workers.dev` | `https://icons.DOMAIN` |
 | `companyOrigin` | `https://saqrtech.sqr.workers.dev` | `https://DOMAIN` |
+| `communityOrigin` | `https://community.saqrcommunity.workers.dev` | Saqr Tech Community's address (the footer's Help links: `/{lang}/help/icons`, `/{lang}/forum/icons` and its ideas). A placeholder until the owner confirms Community's host; set the confirmed one, and on domain day the address Community's own runbook names |
 | `repository` | `https://github.com/SaqrCorp/icons.saqrtech.github.io` | unchanged |
 | `contactEmail` | `saqrcorp@gmail.com` | `hello@DOMAIN` |
 | `operator.en`, `operator.ar` | `Saqr Tech`, `صقر تك` | the registered name in English and Arabic, once the company is registered |

@@ -78,6 +78,7 @@ export interface TranslationKeys {
   footerDevelopers: string;
   footerLicense: string;
   footerProducts: string;
+  footerHelp: string;
   footerCompany: string;
   linkZip: string;
   linkStylesheet: string;
@@ -92,6 +93,9 @@ export interface TranslationKeys {
   linkResearch: string;
   linkContact: string;
   linkX: string;
+  linkHelpCentre: string;
+  linkCommunity: string;
+  linkFeedback: string;
   productWasl: string;
   productNour: string;
   productSadim: string;
@@ -188,6 +192,7 @@ export const en: TranslationKeys = {
   footerDevelopers: "Developers",
   footerLicense: "License",
   footerProducts: "Products",
+  footerHelp: "Help",
   footerCompany: "Saqr Tech",
   linkZip: "All SVGs (ZIP)",
   linkStylesheet: "CSS stylesheet",
@@ -202,6 +207,9 @@ export const en: TranslationKeys = {
   linkResearch: "Research",
   linkContact: "Contact",
   linkX: "X (@SaqrCorp)",
+  linkHelpCentre: "Help centre",
+  linkCommunity: "Community",
+  linkFeedback: "Feedback",
   productWasl: "Wasl",
   productNour: "Nour",
   productSadim: "Sadim",
