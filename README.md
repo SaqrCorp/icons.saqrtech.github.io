@@ -132,10 +132,10 @@ metadata/         Icon records, categories, tags and font codepoints
 packages/         @saqr-tech/icons (core), icons-react, icons-svelte and saqr-icons (SVG strings)
 website/          The catalogue at icons.sqr.workers.dev (Vite, TypeScript)
 worker/           The Worker script that moves the catalogue's pages to a custom domain once one is set
-site.config.json  The one place for the catalogue's address, the contact email and the operator's name
+site.config.json  The one place for the catalogue's address, the contact email, the operator's name and the Saqr Tech product links
 scripts/          Validation, SVG optimization, font and archive builds
 tests/            Node test suite for sources and build outputs
-docs/             Usage, licensing, trademarks, releases, dependencies, the domain launch runbook
+docs/             Usage, licensing, trademarks, releases, dependencies, the domain launch runbook, website research
 .github/          CI workflow, contributing, security and conduct policies, issue and pull request templates, README assets
 ```
 
@@ -167,7 +167,7 @@ Deployment and versioning are covered in [docs/RELEASES.md](docs/RELEASES.md), a
 
 ## Contributing
 
-To add or change an icon, edit `icons/outline/<id>.svg` and its metadata, then run the checks above. The construction rules and steps are in [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+To add or change an icon, edit `icons/outline/<id>.svg` and its metadata, then run the checks above. The construction rules and steps are in [CONTRIBUTING.md](.github/CONTRIBUTING.md), with the rules for the site's copy (owner, 2026-12-14): the set speaks for itself, with no lines about languages, process or internal facts.
 
 Report a security problem privately as described in [SECURITY.md](.github/SECURITY.md), never in a public issue. Everyone taking part follows the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
