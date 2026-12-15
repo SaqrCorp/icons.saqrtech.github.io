@@ -286,7 +286,8 @@ export const en: TranslationKeys = {
   legalRowIcons: "Icon files",
   legalRowIconsValue:
     "ISC, from Lucide. The icons Lucide took from Feather are also under the MIT License.",
-  legalRowChanges: "Saqr Tech's changes to the icons (the 1.75 stroke, square caps and mitered joins)",
+  legalRowChanges:
+    "Saqr Tech's changes to the icons (the 1.75 stroke, square caps and mitered joins)",
   legalRowChangesValue: "CC BY 4.0",
   legalRowCode: "Code in the packages, the website and the build scripts",
   legalRowCodeValue: "MIT",

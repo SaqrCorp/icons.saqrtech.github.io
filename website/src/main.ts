@@ -5,9 +5,6 @@ import "@fontsource/cairo/700.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import { type CatalogueData, type CatalogueIcon, PAGE_SIZE, state } from "./app-state.js";
-import { ICONS_ORIGIN, ogImagePath } from "./constants.js";
-import { CATEGORY_NAMES_AR } from "./i18n/categories.js";
-import type { TranslationKeys } from "./i18n/en.js";
 import {
   bindMenu,
   bindThemeButton,
@@ -15,6 +12,9 @@ import {
   rememberLanguage,
   setMenuOpen,
 } from "./chrome.js";
+import { ICONS_ORIGIN, ogImagePath } from "./constants.js";
+import { CATEGORY_NAMES_AR } from "./i18n/categories.js";
+import type { TranslationKeys } from "./i18n/en.js";
 import { closeModal, renderModal } from "./icon-dialog.js";
 import { matchesTerms, normalizeText, queryTerms, searchText } from "./search.js";
 import {

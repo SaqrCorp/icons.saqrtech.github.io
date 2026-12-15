@@ -121,7 +121,13 @@ test("website build outputs exist", () => {
 
   // The Vite plugin writes the addresses from src/constants.ts, the JSON-LD,
   // robots.txt and sitemap.xml.
-  for (const page of ["index.html", "ar/index.html", "404.html", "legal/index.html", "ar/legal/index.html"]) {
+  for (const page of [
+    "index.html",
+    "ar/index.html",
+    "404.html",
+    "legal/index.html",
+    "ar/legal/index.html",
+  ]) {
     const html = fs.readFileSync(path.join(ROOT, "website/dist", page), "utf8");
     assert.ok(!/%[A-Z_]+%/.test(html), `${page} has an address placeholder left`);
   }

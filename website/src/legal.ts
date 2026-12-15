@@ -7,13 +7,7 @@
  * change this page with them.
  */
 import type { Lang } from "./app-state.js";
-import {
-  CONTACT_EMAIL,
-  ICONS_ORIGIN,
-  OPERATOR,
-  REPO_URL,
-  SECURITY_EMAIL,
-} from "./constants.js";
+import { CONTACT_EMAIL, ICONS_ORIGIN, OPERATOR, REPO_URL, SECURITY_EMAIL } from "./constants.js";
 import { dictionary, renderFooter, renderHeader } from "./shell.js";
 import { escapeHtml } from "./utils.js";
 
@@ -117,7 +111,10 @@ export function renderLegalMarkup(lang: Lang): string {
             <p>${escapeHtml(dict.legalPrivacy2)}</p>
             <p>${escapeHtml(dict.legalPrivacy3)}</p>
             <p>${fill(dict.legalPrivacy4, {
-              cloudflare: link("https://www.cloudflare.com/privacypolicy/", dict.legalPrivacyCloudflare),
+              cloudflare: link(
+                "https://www.cloudflare.com/privacypolicy/",
+                dict.legalPrivacyCloudflare,
+              ),
             })}</p>
             <p>${fill(dict.legalPrivacy5, { hello: mail(CONTACT_EMAIL) })}</p>
             <p>${fill(dict.legalPrivacy6, { operator: escapeHtml(OPERATOR[lang]) })}</p>
