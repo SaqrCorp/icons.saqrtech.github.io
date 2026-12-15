@@ -35,6 +35,9 @@ Owner rule, 2026-12-14: the site lets the set speak for itself.
 - The product name is the headline, one short line says what it does for the person, then named features and real numbers with a source in this repository.
 - No hype words, no exclamation marks, no em or en dashes.
 - No React, Svelte or npm install lines on the site while those packages are not on npm.
+- The legal page (`website/src/legal.ts`, strings `legal*` in `en.ts` and `ar.ts`) sums up `NOTICE`,
+  `docs/TRADEMARKS.md` and `.github/SECURITY.md`, and lists what the site keeps in local storage. Change it in the
+  same pull request as any of those, or as a new stored value, and move `LEGAL_UPDATED`.
 
 ## Phrases we never write (owner, 14 December 2026)
 

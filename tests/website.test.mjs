@@ -101,6 +101,8 @@ const COPY_FILES = [
   "website/src/i18n/categories.ts",
   "website/index.html",
   "website/ar/index.html",
+  "website/legal/index.html",
+  "website/ar/legal/index.html",
   "website/404.html",
   ...COUNT_FILES.filter((file) => file.endsWith(".md")),
 ];
@@ -258,6 +260,7 @@ test("Arabic copy follows the shared glossary", () => {
     "website/src/i18n/ar.ts",
     "website/src/i18n/categories.ts",
     "website/ar/index.html",
+    "website/ar/legal/index.html",
     "website/404.html",
   ]) {
     for (const pattern of GLOSSARY_AVOID) {

@@ -3,12 +3,14 @@ import { fileURLToPath } from "node:url";
 import { type Plugin, defineConfig } from "vite";
 import type { CatalogueCategory, Lang } from "./src/app-state.js";
 import {
+  CONTACT_EMAIL,
   ICONS_ORIGIN,
   PRODUCTS,
   REPO_URL,
   SAQR_TECH_ORIGIN,
   SECURITY_EMAIL,
 } from "./src/constants.js";
+import { renderLegalMarkup } from "./src/legal.js";
 import { renderShellMarkup } from "./src/shell.js";
 import { pageUrl, structuredData } from "./src/structured-data.js";
 
@@ -22,6 +24,8 @@ const ADDRESSES: Record<string, string> = {
   NOUR_ORIGIN: PRODUCTS.nour,
   SADIM_ORIGIN: PRODUCTS.sadim,
   SSHIELD_ORIGIN: PRODUCTS.sshield,
+  CONTACT_EMAIL,
+  SECURITY_EMAIL,
 };
 
 function withAddresses(text: string): string {
@@ -35,19 +39,26 @@ const readJson = <T>(file: string): T => JSON.parse(fs.readFileSync(fromRoot(fil
  * The page as it reads before script runs: the shell from src/shell.ts with the
  * counts from metadata/, and a sprite holding only the icons it draws. main.ts
  * binds to it and fills the sprite with every icon once the catalogue loads.
+ * The legal page gets the same treatment from src/legal.ts.
  */
 function staticShell(lang: Lang): string {
   const categories = readJson<CatalogueCategory[]>("metadata/categories.json");
   const total = readJson<unknown[]>("metadata/icons.json").length;
-  const markup = renderShellMarkup({
-    lang,
-    total,
-    categories,
-    category: "all",
-    query: "",
-    dark: false,
-    shortcutOn: true,
-  });
+  return withSprite(
+    renderShellMarkup({
+      lang,
+      total,
+      categories,
+      category: "all",
+      query: "",
+      dark: false,
+      shortcutOn: true,
+    }),
+  );
+}
+
+/** The markup of #app, after a sprite holding only the icons it draws. */
+function withSprite(markup: string): string {
   const ids = new Set(Array.from(markup.matchAll(/href="#saqr-([a-z0-9-]+)"/g), (m) => m[1]));
   const symbols = Array.from(ids, (id) => {
     const svg = fs.readFileSync(fromRoot(`icons/outline/${id}.svg`), "utf8");
@@ -59,13 +70,19 @@ function staticShell(lang: Lang): string {
 }
 
 function sitemap(): string {
-  const alternates = [
-    `    <xhtml:link rel="alternate" hreflang="en" href="${pageUrl("en")}" />`,
-    `    <xhtml:link rel="alternate" hreflang="ar" href="${pageUrl("ar")}" />`,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl("en")}" />`,
-  ].join("\n");
-  const urls = [pageUrl("en"), pageUrl("ar")]
-    .map((loc) => `  <url>\n    <loc>${loc}</loc>\n${alternates}\n  </url>`)
+  const pairs = [
+    [pageUrl("en"), pageUrl("ar")],
+    [`${pageUrl("en")}legal/`, `${pageUrl("ar")}legal/`],
+  ];
+  const urls = pairs
+    .flatMap(([en, ar]) => {
+      const alternates = [
+        `    <xhtml:link rel="alternate" hreflang="en" href="${en}" />`,
+        `    <xhtml:link rel="alternate" hreflang="ar" href="${ar}" />`,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${en}" />`,
+      ].join("\n");
+      return [en, ar].map((loc) => `  <url>\n    <loc>${loc}</loc>\n${alternates}\n  </url>`);
+    })
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 }
@@ -85,6 +102,10 @@ function siteMetadata(): Plugin {
         // 404.html is served at any mistyped address and is not indexed.
         if (ctx.filename.endsWith("404.html")) return out;
         const lang = /<html[^>]*\blang="ar"/.test(out) ? "ar" : "en";
+        // The legal page: its text from src/legal.ts, no JSON-LD of its own.
+        if (/[\\/]legal[\\/]index\.html$/.test(ctx.filename)) {
+          return out.replace('<div id="app"></div>', () => withSprite(renderLegalMarkup(lang)));
+        }
         return {
           html: out.replace('<div id="app"></div>', () => staticShell(lang)),
           tags: [
@@ -169,6 +190,8 @@ export default defineConfig({
       input: {
         en: page("./index.html"),
         ar: page("./ar/index.html"),
+        legalEn: page("./legal/index.html"),
+        legalAr: page("./ar/legal/index.html"),
         notFound: page("./404.html"),
       },
     },

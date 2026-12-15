@@ -34,8 +34,15 @@ third-party write-ups are marked secondary. Nothing here copies another company'
    `.github/CONTRIBUTING.md`; licences from `NOTICE`.
 4. **One primary action.** Browse the catalogue; downloading the ZIP is the secondary button; the source on
    GitHub is a text link.
-5. **A footer that links the family.** Products (Wasl, Nour, Sadim, SShield) and Saqr Tech (site, research,
-   contact), from `site.config.json`, on the catalogue and on the 404 page.
+5. **A footer that links the family.** The Saqr Tech site's footer, column for column: the set's own links,
+   then Products (Wasl and Sadim marked Beta, as the site marks them), Company and Legal, with hello@ and
+   security@ under the description. Every address comes from `site.config.json`. The 404 page carries a short
+   version. Updated 2026-12-15 against the Saqr Tech footer in SaqrCorp/saqrcorp.github.io
+   (`src/components/Footer.astro`).
+8. **A legal page of its own.** `/legal/` and `/ar/legal/` sum up the licences with a credit line to copy,
+   what the website keeps in the browser, trademarks and security, the way lucide.dev/license states its
+   licence on its own site (read 2026-12-15). The Saqr Tech privacy policy covers only the Saqr Tech site,
+   so the catalogue cannot link to it as its own.
 6. **Link cards per language.** Each page has its own title, a description of about 150 to 160 characters,
    `og:image` at 1200 x 630, `og:image:alt` and `twitter:image:alt`. No `twitter:site`: Saqr Tech has no X
    account.
