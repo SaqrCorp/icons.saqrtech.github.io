@@ -38,6 +38,7 @@ const allEntries = [
   { src: path.join(META_DIR, "icons.json"), dest: "metadata/icons.json" },
   { src: path.join(META_DIR, "categories.json"), dest: "metadata/categories.json" },
   { src: path.join(META_DIR, "tags.json"), dest: "metadata/tags.json" },
+  { src: path.join(META_DIR, "search-tags.json"), dest: "metadata/search-tags.json" },
   { src: path.join(META_DIR, "codepoints.json"), dest: "metadata/codepoints.json" },
   ...iconsMeta.map((ic) => ({
     src: path.join(ICONS_DIR, `${ic.id}.svg`),

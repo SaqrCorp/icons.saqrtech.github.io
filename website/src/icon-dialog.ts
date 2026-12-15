@@ -24,7 +24,7 @@ let statusTimer = 0;
  */
 async function copyText(
   text: string,
-  button: HTMLButtonElement,
+  button: HTMLElement,
   dict: TranslationKeys,
   copiedMessage: string,
 ): Promise<boolean> {
@@ -70,13 +70,48 @@ function downloadIconSvg(icon: CatalogueIcon): void {
   window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
+/** The SVG as JSX: one element per line, attribute names in camelCase. */
+function svgToJsx(svg: string): string {
+  return svg
+    .replace("<svg ", '<svg aria-hidden="true" ')
+    .replace(/ ((?!aria-|data-)[a-z]+(?:-[a-z]+)+)=/g, (_, name: string) =>
+      ` ${name.replace(/-([a-z])/g, (__, letter: string) => letter.toUpperCase())}=`,
+    )
+    .replace(/></g, ">\n  <")
+    .replace(/\n {2}<\/svg>$/, "\n</svg>");
+}
+
 function getUsageSnippets(icon: CatalogueIcon): Record<SnippetKind, string> {
   const cssIcon = `<i class="saqr-icon saqr-icon-${icon.id}" aria-hidden="true"></i>`;
   return {
+    jsx: svgToJsx(buildSvgMarkup(icon, state.previewSize, state.previewStroke, state.previewColor)),
     css: cssIcon,
     cdn: `<link rel="stylesheet" href="${ICONS_ORIGIN}/generated/saqr-icons.css">\n${cssIcon}`,
     sprite: `<svg width="${state.previewSize}" height="${state.previewSize}" aria-hidden="true">\n  <use href="/saqr-sprite.svg#saqr-${icon.id}"></use>\n</svg>`,
   };
+}
+
+function isSnippetKind(value: string | undefined): value is SnippetKind {
+  return value === "css" || value === "cdn" || value === "sprite" || value === "jsx";
+}
+
+/** "rgb(20, 23, 29)" to "#14171d", for the color input, which takes hex only. */
+function rgbToHex(rgb: string): string {
+  const parts = rgb.match(/\d+/g)?.slice(0, 3) ?? [];
+  if (parts.length < 3) return "#14171d";
+  return `#${parts.map((part) => Number(part).toString(16).padStart(2, "0")).join("")}`;
+}
+
+/**
+ * With no color picked the icon draws in currentColor, the preview's text
+ * color, so the swatch shows that color and the label says where it comes from.
+ */
+function syncColorControl(root: HTMLElement, dict: TranslationKeys): void {
+  const label = root.querySelector<HTMLElement>("#color-val");
+  if (label) label.textContent = state.previewColor || dict.colorInherit;
+  const input = root.querySelector<HTMLInputElement>("#ctrl-color");
+  const preview = root.querySelector<HTMLElement>("#preview-box");
+  if (input && preview && !state.previewColor) input.value = rgbToHex(getComputedStyle(preview).color);
 }
 
 function isPreviewBg(value: string | undefined): value is PreviewBg {
@@ -100,6 +135,7 @@ function updateModalOutput(root: HTMLElement, icon: CatalogueIcon, dict: Transla
   const usageSource = root.querySelector<HTMLElement>("#usage-source");
   const snippets = getUsageSnippets(icon);
   if (usageSource) usageSource.textContent = snippets[state.activeSnippet];
+  syncColorControl(root, dict);
 }
 
 export function renderModal(root: HTMLElement, getTranslation: TranslationGetter): void {
@@ -121,6 +157,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
     css: dict.cssFontUsage,
     cdn: dict.cdnUsage,
     sprite: dict.spriteUsage,
+    jsx: dict.jsxUsage,
   };
   const activeSnippet = snippets[state.activeSnippet] ? state.activeSnippet : "cdn";
   state.activeSnippet = activeSnippet;
@@ -136,9 +173,13 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
       <div class="modal-header">
         <div>
           <h2 id="modal-icon-title" class="modal-title">${escapeHtml(icon.name)}</h2>
-          <div class="modal-meta">
-            <code>${escapeHtml(icon.id)}</code> · ${escapeHtml(categoryName(icon.category, category, state.lang))} · ${escapeHtml(icon.style)}${cpHex ? ` · <code>${escapeHtml(cpHex)}</code>` : ""}
+          <div class="modal-meta modal-id">
+            <code>${escapeHtml(icon.id)}</code>
+            <button type="button" class="chip meta-copy" id="btn-copy-id">${spriteIcon("copy", 14)}<span>${escapeHtml(dict.copyId)}</span></button>
           </div>
+          <p class="modal-meta">
+            ${escapeHtml(categoryName(icon.category, category, state.lang))}${cpHex ? ` · ${escapeHtml(dict.codepointLabel)} <code dir="ltr">${escapeHtml(cpHex)}</code>` : ""}
+          </p>
         </div>
         <button type="button" class="modal-close" id="modal-close-btn" aria-label="${escapeHtml(dict.closeModal)}">${spriteIcon("x", 18)}</button>
       </div>
@@ -161,7 +202,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
             <input type="range" id="ctrl-stroke" min="1" max="3" step="0.25" value="${state.previewStroke}" />
           </label>
           <label class="control-row">
-            <span>${escapeHtml(dict.colorLabel)}</span>
+            <span>${escapeHtml(dict.colorLabel)}: <strong id="color-val">${escapeHtml(state.previewColor || dict.colorInherit)}</strong></span>
             <input class="color-input" type="color" id="ctrl-color" value="${state.previewColor || "#14171d"}" />
           </label>
           <div class="control-row">
@@ -189,6 +230,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
           <button type="button" id="tab-cdn" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "cdn"}" aria-controls="usage-panel" tabindex="${activeSnippet === "cdn" ? "0" : "-1"}" data-snippet="cdn">CDN</button>
           <button type="button" id="tab-css" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "css"}" aria-controls="usage-panel" tabindex="${activeSnippet === "css" ? "0" : "-1"}" data-snippet="css">CSS</button>
           <button type="button" id="tab-sprite" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "sprite"}" aria-controls="usage-panel" tabindex="${activeSnippet === "sprite" ? "0" : "-1"}" data-snippet="sprite">${escapeHtml(dict.spriteTab)}</button>
+          <button type="button" id="tab-jsx" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "jsx"}" aria-controls="usage-panel" tabindex="${activeSnippet === "jsx" ? "0" : "-1"}" data-snippet="jsx">JSX</button>
         </div>
         <div class="snippet-panel" id="usage-panel" role="tabpanel" aria-labelledby="tab-${activeSnippet}" tabindex="0">
           <pre class="code-box"><code id="usage-source">${escapeHtml(snippets[activeSnippet])}</code></pre>
@@ -220,6 +262,8 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
       });
   }
 
+  syncColorControl(backdrop, dict);
+
   const closeBtn = backdrop.querySelector<HTMLButtonElement>("#modal-close-btn");
   closeBtn?.focus();
   closeBtn?.addEventListener("click", () => closeModal(root, getTranslation));
@@ -245,6 +289,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
       for (const option of backdrop.querySelectorAll<HTMLButtonElement>(".bg-opt")) {
         option.setAttribute("aria-pressed", String(option === bgButton));
       }
+      syncColorControl(backdrop, dict);
     });
   }
 
@@ -269,6 +314,11 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
     ?.addEventListener("click", (event) => {
       copyCurrentSvg(event.currentTarget as HTMLButtonElement);
     });
+  backdrop.querySelector<HTMLButtonElement>("#btn-copy-id")?.addEventListener("click", (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    const label = button.querySelector("span");
+    if (label) void copyText(icon.id, label, dict, dict.idCopied);
+  });
   backdrop.querySelector<HTMLButtonElement>("#btn-download-svg")?.addEventListener("click", () => {
     downloadIconSvg(icon);
   });
@@ -277,7 +327,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
   for (const tab of snippetTabs) {
     tab.addEventListener("click", () => {
       const kind = tab.dataset.snippet;
-      if (kind !== "css" && kind !== "cdn" && kind !== "sprite") return;
+      if (!isSnippetKind(kind)) return;
       state.activeSnippet = kind;
       for (const item of snippetTabs) {
         const selected = item === tab;
@@ -289,7 +339,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
       const title = backdrop.querySelector<HTMLElement>("#snippet-title");
       if (title) title.textContent = snippetTitles[kind];
       const source = backdrop.querySelector<HTMLElement>("#usage-source");
-      if (source) source.textContent = snippets[kind];
+      if (source) source.textContent = getUsageSnippets(icon)[kind];
       const copyButton = backdrop.querySelector<HTMLButtonElement>("#btn-copy-snippet");
       if (copyButton) copyButton.textContent = dict.copyBtn;
     });
@@ -316,7 +366,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
     .querySelector<HTMLButtonElement>("#btn-copy-snippet")
     ?.addEventListener("click", (event) => {
       void copyText(
-        snippets[state.activeSnippet],
+        getUsageSnippets(icon)[state.activeSnippet],
         event.currentTarget as HTMLButtonElement,
         dict,
         dict.codeCopied,
