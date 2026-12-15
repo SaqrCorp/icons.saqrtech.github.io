@@ -202,7 +202,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
             <span class="source-meta">${escapeHtml(icon.id)}.svg</span>
             <button type="button" class="chip snippet-copy" id="btn-copy-svg-source">${escapeHtml(dict.copyBtn)}</button>
           </div>
-          <pre class="code-box"><code id="svg-source-code">${escapeHtml(svgCode)}</code></pre>
+          <pre class="code-box" tabindex="0"><code id="svg-source-code">${escapeHtml(svgCode)}</code></pre>
         </div>
       </details>
 

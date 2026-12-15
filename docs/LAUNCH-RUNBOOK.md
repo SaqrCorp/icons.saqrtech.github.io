@@ -50,7 +50,7 @@ Literals that cannot read it. `tests/site-config.test.mjs` fails until each one 
 
 | Value | Files |
 | --- | --- |
-| Catalogue host | `README.md`, `NOTICE`, `package.json`, `packages/{core,react,svelte,saqr-icons}/package.json` (`homepage`), `packages/saqr-icons/README.md`, `docs/DEPENDENCIES.md`, `docs/LICENSING.md`, `docs/RELEASES.md`, `docs/TRADEMARKS.md`. The HTML pages, `robots.txt` and `sitemap.xml` get it at build time from `website/vite.config.ts` |
+| Catalogue host | `README.md`, `NOTICE`, `package.json`, `packages/{core,react,svelte,saqr-icons}/package.json` (`homepage`), `packages/saqr-icons/README.md`, `docs/DEPENDENCIES.md`, `docs/LICENSING.md`, `docs/RELEASES.md`, `docs/TRADEMARKS.md`. The HTML pages, `robots.txt`, `sitemap.xml` and `.well-known/security.txt` get it at build time from `website/vite.config.ts` |
 | Saqr Tech website host | `README.md` (top links) |
 | Contact email | `.github/SECURITY.md`, `.github/CODE_OF_CONDUCT.md` |
 
@@ -90,8 +90,9 @@ Then set `redirectHosts` and the origins in `site.config.json` by hand.
 
 Not used by this repository, so nothing to change: Turnstile, Firebase, OAuth callbacks, CORS allow lists (the
 fonts already allow every origin), payment callbacks, update or crash endpoints, sending email. The CSP in
-`website/public/_headers` names only `'self'`. There is no `security.txt`; if one is added, put it in
-`website/public/.well-known/security.txt` with `Contact: mailto:security@DOMAIN` and check that it is served.
+`website/public/_headers` names only `'self'`. `/.well-known/security.txt` is written at build time by
+`website/vite.config.ts` from `site.config.json` (`contactEmail`, `iconsOrigin`, `repository`), so it follows the
+host on its own; check that it is served, and renew its `Expires` (2027-12-01) before it passes.
 
 ## 4. What keeps the old addresses
 

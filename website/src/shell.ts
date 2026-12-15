@@ -231,13 +231,13 @@ function renderGetStarted(dict: TranslationKeys): string {
             <span class="tile-icon">${icon("code", 24)}</span>
             <h3 class="tile-title">${escapeHtml(dict.cdnTitle)}</h3>
             <p class="tile-text">${escapeHtml(dict.cdnDesc)}</p>
-            <pre class="code-box"><code>${escapeHtml(cdnSnippet)}</code></pre>
+            <pre class="code-box" tabindex="0"><code>${escapeHtml(cdnSnippet)}</code></pre>
           </article>
           <article class="tile">
             <span class="tile-icon">${icon("file-archive", 24)}</span>
             <h3 class="tile-title">${escapeHtml(dict.zipTitle)}</h3>
             <p class="tile-text">${escapeHtml(dict.zipDesc)}</p>
-            <pre class="code-box"><code>${escapeHtml(zipSnippet)}</code></pre>
+            <pre class="code-box" tabindex="0"><code>${escapeHtml(zipSnippet)}</code></pre>
             <a class="arrow-link" href="${ZIP_PATH}" download>
               ${escapeHtml(dict.zipLink)} ${icon("arrow-right", 16, "arrow")}
             </a>
@@ -246,7 +246,7 @@ function renderGetStarted(dict: TranslationKeys): string {
             <span class="tile-icon">${icon("layers", 24)}</span>
             <h3 class="tile-title">${escapeHtml(dict.spriteTitle)}</h3>
             <p class="tile-text">${escapeHtml(dict.spriteDesc)}</p>
-            <pre class="code-box"><code>${escapeHtml(spriteSnippet)}</code></pre>
+            <pre class="code-box" tabindex="0"><code>${escapeHtml(spriteSnippet)}</code></pre>
             <a class="arrow-link" href="${SPRITE_PATH}" download>
               ${escapeHtml(dict.spriteLink)} ${icon("arrow-right", 16, "arrow")}
             </a>
@@ -334,10 +334,15 @@ function renderCatalogue(ctx: ShellContext, dict: TranslationKeys): string {
             </div>
             <p class="results-count" id="results-count" aria-live="polite">${escapeHtml(dict.loadingIcons)}</p>
             <div class="icon-grid" id="icon-grid"></div>
+            <button type="button" class="btn-secondary retry-btn" id="retry-btn" hidden>${escapeHtml(dict.retry)}</button>
             <div class="empty-state" id="empty-state" hidden>
-              <h3>${escapeHtml(dict.emptyTitle)}</h3>
               <p>${escapeHtml(dict.emptyDesc)}</p>
-              <button type="button" class="btn-secondary" id="clear-filters-btn">${escapeHtml(dict.clearFilters)}</button>
+              <div class="empty-actions">
+                <button type="button" class="btn-secondary" id="clear-filters-btn">${escapeHtml(dict.clearFilters)}</button>
+                <a class="arrow-link" href="${COMMUNITY_ORIGIN}/${ctx.lang}/forum/icons?kind=idea">
+                  ${escapeHtml(dict.askForIcon)} ${icon("arrow-right", 16, "arrow")}
+                </a>
+              </div>
             </div>
             <div class="load-more-wrap">
               <button type="button" class="btn-secondary" id="load-more-btn" hidden>${escapeHtml(dict.loadMore)}</button>
