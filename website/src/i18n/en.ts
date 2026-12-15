@@ -56,6 +56,7 @@ export interface TranslationKeys {
   clearFilters: string;
   closeModal: string;
   sizeLabel: string;
+  sizeValue: string;
   strokeLabel: string;
   colorLabel: string;
   bgLabel: string;
@@ -173,6 +174,7 @@ export const en: TranslationKeys = {
   clearFilters: "Clear filters",
   closeModal: "Close preview",
   sizeLabel: "Size",
+  sizeValue: "{n}px",
   strokeLabel: "Stroke",
   colorLabel: "Color",
   bgLabel: "Background",

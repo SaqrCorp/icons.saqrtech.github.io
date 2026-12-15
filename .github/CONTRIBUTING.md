@@ -71,3 +71,17 @@ adjectives in a row.
 | "Every icon as a standalone SVG. For design tools, apps and build pipelines." | "Every icon as its own SVG file, in one ZIP with the metadata and license files." |
 | "Saqr Icons: 2,055 interface icons by Saqr Tech..." | "2,055 outline icons in 38 categories, based on Lucide, with a 1.75 stroke and square ends." |
 | «٢٬٠٥٥ أيقونة للواجهات، على شبكةٍ واحدة وخطٍّ واحد، جاهزةٌ لتطبيقك.» | «أيقونات Lucide بخطٍّ سُمكه ١٫٧٥، أطرافه مربّعة وزواياه حادّة.» |
+
+## Owner decisions, 15 December 2026
+
+Decided by Karim for every Saqr Tech product, on the shared rules in SaqrCorp/Wasl `docs/UI_PRINCIPLES.md`.
+`tests/website.test.mjs` and `tests/icons.test.mjs` hold this site to them.
+
+- **Digits (S15).** Arabic pages and Arabic interface text use Arabic-Indic digits (١٢٣, with «٬» and «٫»).
+  Western digits stay in code, addresses, version numbers (CC BY 4.0, WOFF2), phone numbers and wherever a test or
+  standard requires them. On this site `formatNumber` in `website/src/shell.ts` writes every number a reader sees.
+- **Arabic glossary (S14).** "Trackers" is «المتتبعات», never «أدوات التتبع». "Block" is «يحظر», with its forms
+  «محظور» and «حظر», never «يحجب» (owner correction, same day). The catalogue uses neither word today.
+- **Focus (S2).** Focus rings are 2 px on every control.
+- **Wasl copy.** Wasl keeps "Welcome to Wasl", "How can we help?" and "Still need help?". That decision is Wasl's;
+  this site's phrase list above is unchanged.
