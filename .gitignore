@@ -10,6 +10,7 @@ coverage/
 *.tsbuildinfo
 *.tgz
 .wrangler/
+.lighthouseci/
 
 # Reproducible outputs generated from icons/ and metadata/
 /fonts/generated/

@@ -26,6 +26,7 @@
       "packages/*/src/generated/**",
       "website/dist/**",
       "website/public/**",
+      ".lighthouseci/**",
       "scripts/extraction/glyph-templates.json"
     ]
   }

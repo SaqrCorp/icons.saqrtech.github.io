@@ -9,15 +9,13 @@ generators or the website.
 **Do not open a public issue, pull request or discussion for a security
 problem.**
 
-Report it privately through GitHub:
+Report it privately, in either of these ways:
 
-1. Open the repository's [**Security** tab](https://github.com/SaqrCorp/icons.saqrtech.github.io/security).
-2. Choose **Report a vulnerability**
-   ([direct link](https://github.com/SaqrCorp/icons.saqrtech.github.io/security/advisories/new)).
-3. Fill in the advisory form.
-
-If you cannot use GitHub, email **security@saqrcorp.tech** with "SECURITY" in the
-subject line.
+- Email **security@saqrcorp.tech** with "SECURITY" in the subject line.
+- On GitHub: open the repository's [**Security** tab](https://github.com/SaqrCorp/icons.saqrtech.github.io/security),
+  choose **Report a vulnerability**
+  ([direct link](https://github.com/SaqrCorp/icons.saqrtech.github.io/security/advisories/new))
+  and fill in the advisory form.
 
 Include what the problem is and its impact, the affected package version or
 commit, the steps to reproduce, and anything else that helps.

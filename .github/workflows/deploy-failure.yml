@@ -1,0 +1,48 @@
+name: Deploy failure
+
+# Cloudflare Workers Builds reports each build of main as the check run
+# "Workers Builds: icons". When one fails, production keeps serving the last
+# good version and nobody is told, so this opens an issue (or comments on the
+# open one) with the commit and the build's own page. GitHub mails the issue
+# to everyone watching the repository.
+#
+# check_run runs only from the default branch's copy of this file, and never
+# for check runs that GitHub Actions creates, so it cannot trigger itself.
+
+on:
+  check_run:
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: Open an issue
+    if: >-
+      github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+      github.event.check_run.check_suite.head_branch == 'main' &&
+      contains(fromJSON('["failure", "timed_out"]'), github.event.check_run.conclusion)
+    runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the deploy issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CHECK_NAME: ${{ github.event.check_run.name }}
+          CHECK_URL: ${{ github.event.check_run.details_url }}
+          SHA: ${{ github.event.check_run.head_sha }}
+          SERVER: ${{ github.server_url }}
+        run: |
+          title="Deploy failed: $CHECK_NAME"
+          body="$(printf '%s failed for commit %s on main. Production still serves the last good version.\n\nBuild log: %s\n\nFix main, or roll back as docs/RELEASES.md describes. Close this issue once a build of main succeeds.' \
+            "$CHECK_NAME" "$SERVER/$GH_REPO/commit/$SHA" "$CHECK_URL")"
+          number="$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

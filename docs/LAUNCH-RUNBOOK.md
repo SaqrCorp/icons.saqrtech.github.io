@@ -129,8 +129,8 @@ Open the catalogue in English and Arabic and check the footer's links reach `DOM
 
 ## 6. Secrets, variables and accounts
 
-- Secrets and variables: none change. `NPM_TOKEN` (repository secret) is only for publishing `saqr-icons` and is
-  not tied to the domain. The Workers Builds connection stays as it is, unless step 1 moves the Worker.
+- Secrets and variables: none change. `NPM_TOKEN` (repository secret) is only for the first publish of `saqr-icons`
+  and is deleted once npm trusted publishing is set up (`docs/RELEASES.md`); it is not tied to the domain. The Workers Builds connection stays as it is, unless step 1 moves the Worker.
 - Accounts to create: an npm user account with two-factor authentication for `saqr-icons`; the npm organization
   `saqr-tech` before any `@saqr-tech/*` package (free for public packages; availability not checked); Google
   Search Console and Bing Webmaster Tools for `DOMAIN`.

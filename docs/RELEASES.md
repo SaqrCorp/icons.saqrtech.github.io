@@ -18,17 +18,54 @@ The catalogue is served at `https://icons.saqrcorp.tech/` by a Cloudflare Worker
 
 The Worker's script, `worker/index.js`, runs only for the pages `/` and `/ar/` (`assets.run_worker_first`). It sends them with a 301 to the catalogue's address when they are requested on a host listed in `redirectHosts` in `site.config.json`; that list is empty, so today it only serves the page. Every other file is a static asset and never runs the script. The pages it passes on keep the `_headers` rules, because answers from `env.ASSETS.fetch` carry them; its own 301 carries the same security headers from `worker/security-headers.mjs`, which `tests/website.test.mjs` keeps equal to the `/*` block of `_headers`. `site.config.json` is the one place for the catalogue's address, the Saqr Tech website, the contact email and the operator's name; moving to a custom domain is in [LAUNCH-RUNBOOK.md](LAUNCH-RUNBOOK.md).
 
-For Cloudflare Workers Builds, use the repository root as the project root, `pnpm run build` as the build command, and `pnpm run deploy:worker` as the deploy command. Use Node.js 22.13 or later and pnpm 11.25.0.
+Cloudflare Workers Builds deploys every push to `main` from the repository root: build command `pnpm run build`, deploy command `npx wrangler deploy`. Both `npx wrangler` there and `pnpm run deploy:worker` run the Wrangler version pinned in `devDependencies` ("Workers Builds will use the Wrangler version set in your `package.json`", Cloudflare, Workers Builds configuration, read 15 December 2026: <https://developers.cloudflare.com/workers/ci-cd/builds/configuration/>). Node.js comes from `.node-version` (22), the file both Workers Builds and CI read; before it existed, Workers Builds built on Node.js 24 while CI tested on 22. pnpm is 11.25.0, from `packageManager`.
 
-To build and deploy manually with Wrangler:
+To build and deploy by hand with Wrangler:
 
 ```bash
 pnpm run build
-pnpm dlx wrangler@4.169.1 dev --config wrangler.jsonc
+pnpm exec wrangler dev --config wrangler.jsonc
 pnpm run deploy:worker
 ```
 
 Authenticate Wrangler with the intended Cloudflare account before deploying.
+
+`wrangler.jsonc` turns on Workers Logs (`observability`): each run of `worker/index.js` and any exception it throws, for seven days, under Workers and Pages, `icons`, Observability.
+
+### When a deploy fails
+
+A failed Workers Build changes nothing in production: the last good version keeps serving. The build reports to GitHub as the check run "Workers Builds: icons" on the commit, and `.github/workflows/deploy-failure.yml` opens an issue titled "Deploy failed: Workers Builds: icons" with the commit and the build log (or comments on the one already open). GitHub emails new issues to everyone watching the repository. Fix `main`, then close the issue once a build of `main` succeeds.
+
+### Rollback
+
+Every deploy is a Worker version; Cloudflare keeps the 100 most recent ones to roll back to (Cloudflare, "Rollbacks", read 15 December 2026: <https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/>).
+
+1. Cloudflare dashboard, Workers and Pages, `icons`, Deployments.
+2. On the last good version, the three-dot menu, Rollback. Give a reason. It is live within seconds.
+3. Revert the bad commit on `main` with a pull request; until then the next push to `main` deploys it again.
+
+From a terminal: `pnpm exec wrangler versions list`, then `pnpm exec wrangler rollback <version-id> --message "<reason>"`. A rollback also rolls back `/generated/`, which other sites load: check the CDN files after it.
+
+Gradual deployments (a new version to a share of visitors first) are not used: a split could send one visitor's page and its hashed `/assets/` files from different versions unless version affinity is set up (Cloudflare, "Version affinity", read 15 December 2026: <https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/version-affinity/>), and the Worker script only redirects two pages.
+
+### Monitoring
+
+`.github/workflows/production.yml` runs every day at 05:11 UTC (and on demand from the Actions tab). On the host in `site.config.json` (`iconsOrigin`) it checks both pages, every CDN file with the font's `Access-Control-Allow-Origin: *`, the Content-Security-Policy, the 404, `security.txt` and its `Expires`, and the TLS certificate; on every host in `redirectHosts` it checks that the pages answer and every CDN file still answers 200. It also checks every link in the built catalogue and the READMEs, other sites included. A failure opens or updates the issue "Production check failed".
+
+That is a daily check from one place. An outage between two runs is found by a user first; an uptime monitor that checks every few minutes from several regions closes that gap.
+
+## CI and code scanning
+
+| Workflow | Runs on | What it does |
+| --- | --- | --- |
+| `ci.yml` | Every pull request and push to `main` | Lint, build, tests, an offline check of every link in `website/dist`, the `security.txt` expiry (fails from 30 days before it and when it is more than a year ahead, RFC 9116), and Lighthouse CI on `/` and `/ar/` (`lighthouserc.json`: accessibility, best practices and SEO 95 or more, performance 90 or more, layout shift 0.05 or less) |
+| `codeql.yml` | Pull requests, `main`, weekly | CodeQL `security-extended` queries for JavaScript and TypeScript and for the workflow files. Leave the repository's CodeQL default setup off: the two cannot run together |
+| `scorecard.yml` | `main`, weekly, branch protection changes | OpenSSF Scorecard; results under Security, Code scanning, and on scorecard.dev |
+| `production.yml` | Daily | The live checks above |
+| `deploy-failure.yml` | A Workers Build of `main` fails | Opens the deploy issue above |
+| `publish-npm.yml` | An `icons-v*` tag | Publishes `saqr-icons` (below) |
+
+Every action is pinned to a full commit SHA with its release in a comment (GitHub, "Secure use reference", read 15 December 2026: <https://docs.github.com/en/actions/reference/security/secure-use>). Each workflow grants `contents: read` and gives write access only to the job that needs it. `.github/dependabot.yml` proposes npm (root, website, every package) and GitHub Actions updates every Monday, grouped, once a release is seven days old. `ci.yml` and `scorecard.yml` run on GitHub's own runners (free for a public repository; Scorecard publishes only from them), the rest on Blacksmith.
 
 ## Site address, metadata and link previews
 
@@ -55,15 +92,21 @@ SOCIAL_TOOLS_DIR=/tmp/social-tools node website/scripts/social-images.mjs --gith
 
 `packages/saqr-icons` (the SVG files and an ID to SVG string map) is published by `.github/workflows/publish-npm.yml`. The `@saqr` npm scope belongs to another account, so the package uses the unscoped name `saqr-icons`, which was free on 2026-12-13.
 
-One-time setup:
+The workflow publishes with npm trusted publishing: npm trusts this repository's `publish-npm.yml` in the GitHub environment `npm`, so no npm token is stored, and npm attaches provenance on its own (npm, "Trusted publishing for npm packages", read 15 December 2026: <https://docs.npmjs.com/trusted-publishers/>). It runs on a GitHub-hosted runner because npm accepts trusted publishing and provenance from no other. The `npm` environment holds each run until a maintainer approves it, which is the owner's release approval.
 
-1. Sign in to npm with the account that will own the package and turn on two-factor authentication.
-2. Create a granular access token with read and write access to packages (it can be limited to `saqr-icons` after the first publish), and save it as the repository secret `NPM_TOKEN`.
+One-time setup, in this order:
 
-Each release needs explicit owner approval before the tag is pushed. A configured `NPM_TOKEN` is not approval.
+1. npm: sign in with the account that will own the package and turn on two-factor authentication (Account, Two-Factor Authentication, an authenticator app or a security key).
+2. GitHub, this repository, Settings, Environments, New environment, name `npm`. Tick Required reviewers, add the owner, Save. Under Deployment branches and tags, choose Selected, add the tag rule `icons-v*`.
+3. First publish only (npm lets a trusted publisher be added only to a package that exists): create a granular access token on npm with read and write access to packages, expiring in 7 days, and save it as the repository secret `NPM_TOKEN`. Push the first tag as below and approve the run.
+4. npm, `saqr-icons`, Settings, Trusted publishing, GitHub Actions: organisation `SaqrCorp`, the repository name from `github.com/SaqrCorp/icons.saqrtech.github.io`, workflow `publish-npm.yml`, environment `npm`. Save.
+5. On the same page, Publishing access: "Require two-factor authentication and disallow tokens". Delete the `NPM_TOKEN` secret and the token on npm.
+
+Each release needs explicit owner approval.
 
 1. Get the owner's approval for the version.
 2. Set `version` in `packages/saqr-icons/package.json` and merge it to `main`.
 3. Push a tag `icons-v<version>` on that commit, for example `git tag icons-v1.0.0 && git push origin icons-v1.0.0`.
+4. Approve the waiting run (Actions, the run, Review deployments, `npm`, Approve).
 
-The workflow checks that the tag matches the version, validates the icons, generates the package and runs `npm publish --provenance --access public`. Without `NPM_TOKEN` it prints a notice and publishes nothing. Provenance needs the repository to stay public.
+The workflow checks that the tag matches the version, validates the icons, generates the package and runs `npm publish --provenance --access public`. Provenance needs the repository and the package to stay public.

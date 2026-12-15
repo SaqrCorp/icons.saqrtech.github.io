@@ -1,0 +1,153 @@
+name: Production checks
+
+# Checks the live catalogue and its CDN files once a day and opens an issue
+# when something is wrong, so a problem reaches the maintainers' inbox without
+# anyone looking at a dashboard.
+#
+#   live:  the pages, the CDN stylesheet and fonts (with CORS), security.txt
+#          and the TLS certificate on the catalogue's host, and the CDN files
+#          on every old host, which other sites link to.
+#   links: every link in the built catalogue, other sites included.
+#
+# Not a replacement for an uptime monitor that checks every few minutes from
+# several regions (docs/RELEASES.md, "Monitoring").
+
+on:
+  schedule:
+    - cron: "11 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-checks
+  cancel-in-progress: false
+
+jobs:
+  live:
+    name: Live catalogue
+    runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check pages, CDN files, security.txt and TLS
+        run: |
+          set -u
+          # site.config.json is the one place for the catalogue's addresses.
+          SITE="$(jq -r .iconsOrigin site.config.json)"
+          OLD_HOSTS="$(jq -r '.redirectHosts[]' site.config.json)"
+          echo "Production origin: $SITE"
+          failed=0
+          fail() { echo "::error::$1"; failed=1; }
+          status() { curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1"; }
+
+          cdn="/generated/saqr-icons.css /generated/fonts/saqr-icons.woff2 /generated/fonts/saqr-icons.woff /generated/fonts/saqr-icons.ttf /generated/saqr-sprite.svg /generated/catalogue.json /generated/saqr-icons-all.zip /generated/NOTICE"
+          for path in / /ar/ /robots.txt /sitemap.xml /.well-known/security.txt $cdn; do
+            code="$(status "$SITE$path")"
+            echo "$code $SITE$path"
+            [ "$code" = 200 ] || fail "$SITE$path answered $code, expected 200."
+          done
+
+          code="$(status "$SITE/generated/no-such-file.css")"
+          [ "$code" = 404 ] || fail "A missing file answered $code, expected 404."
+
+          curl -sI --max-time 20 "$SITE/generated/fonts/saqr-icons.woff2" | grep -qi '^access-control-allow-origin: \*' \
+            || fail "The icon font has lost Access-Control-Allow-Origin: * (website/public/_headers); other sites cannot load it."
+          curl -sI --max-time 20 "$SITE/" | grep -qi '^content-security-policy:' \
+            || fail "$SITE/ is missing its Content-Security-Policy (website/public/_headers)."
+
+          expires="$(curl -s --max-time 20 "$SITE/.well-known/security.txt" | sed -n 's/^Expires: *//p')"
+          if [ -z "$expires" ]; then
+            fail "security.txt has no Expires."
+          else
+            days=$(( ( $(date -d "$expires" +%s) - $(date +%s) ) / 86400 ))
+            echo "security.txt expires in $days days."
+            [ "$days" -ge 30 ] || fail "security.txt expires in $days days. Renew Expires in website/vite.config.ts."
+          fi
+
+          host="${SITE#https://}"
+          end="$(echo | openssl s_client -servername "$host" -connect "$host:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)"
+          days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+          echo "TLS certificate for $host expires in $days days."
+          [ "$days" -ge 14 ] || fail "The TLS certificate for $host expires in $days days; Cloudflare renews it about 30 days ahead."
+
+          # Old hosts: the pages move with a 301, the CDN files stay (docs/LAUNCH-RUNBOOK.md, section 4).
+          for old in $OLD_HOSTS; do
+            code="$(status "https://$old/")"
+            echo "$code https://$old/"
+            case "$code" in 200|301) ;; *) fail "https://$old/ answered $code, expected 301 (or 200 before the move)." ;; esac
+            for path in $cdn; do
+              code="$(status "https://$old$path")"
+              [ "$code" = 200 ] || fail "https://$old$path answered $code; other sites link to it, so it must stay 200."
+            done
+          done
+
+          exit "$failed"
+
+  links:
+    name: Links, other sites included
+    runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      # 429 is a host asking to slow down, not a broken link. The READMEs and
+      # policies are checked too: they are what GitHub and npm show.
+      - name: Check links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}/website/dist
+            --index-files index.html
+            --max-retries 3
+            --accept '100..=103,200..=299,429'
+            'website/dist/**/*.html' README.md '.github/*.md' 'packages/*/README.md'
+          jobSummary: true
+
+  report:
+    name: Open an issue
+    needs: [live, links]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the production issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Production check failed"
+          body="The daily production check failed on $(date -u +%Y-%m-%d). What failed and why: $RUN_URL"
+          number="$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

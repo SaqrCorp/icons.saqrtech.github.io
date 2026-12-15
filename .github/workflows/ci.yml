@@ -1,29 +1,46 @@
 name: CI
 
+# The gate for every pull request and every push to main. It does not deploy:
+# Cloudflare Workers Builds builds the catalogue and runs `wrangler deploy` on
+# every push to main (docs/RELEASES.md).
+#
+# Actions are pinned to a full commit SHA with the release in a comment;
+# Dependabot (.github/dependabot.yml) proposes updates.
+
 on:
   pull_request:
-    branches: [main]
   push:
     branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  # A new push to a pull request replaces the run in progress. Runs on main
+  # always finish, so every commit that deploys has a result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   validate-and-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # Version comes from "packageManager" in package.json.
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
+      # .node-version is the file Cloudflare Workers Builds reads too, so the
+      # catalogue is tested on the Node.js it is built with.
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22"
+          node-version-file: .node-version
           cache: "pnpm"
 
       - name: Install dependencies
@@ -38,3 +55,59 @@ jobs:
 
       - name: Run automated tests
         run: pnpm test
+
+      # Every page, script, font and file the catalogue names must exist in
+      # website/dist. Offline: other sites are checked by the scheduled
+      # production check, so a slow external host never fails a pull request.
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --offline --no-progress
+            --root-dir ${{ github.workspace }}/website/dist
+            --index-files index.html
+            'website/dist/**/*.html'
+          jobSummary: true
+
+      # RFC 9116: Expires is required and should be less than a year ahead.
+      # website/vite.config.ts writes it; this fails 30 days before it passes.
+      - name: Check security.txt Expires
+        run: |
+          file=website/dist/.well-known/security.txt
+          expires="$(sed -n 's/^Expires: *//p' "$file")"
+          days=$(( ( $(date -d "$expires" +%s) - $(date +%s) ) / 86400 ))
+          echo "security.txt expires on $expires, in $days days."
+          if [ "$days" -lt 30 ] || [ "$days" -gt 366 ]; then
+            echo "::error file=website/vite.config.ts::security.txt Expires is $days days away. Set it in website/vite.config.ts to a date under a year ahead."
+            exit 1
+          fi
+
+  lighthouse:
+    name: Lighthouse budgets
+    runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the catalogue
+        run: pnpm build
+
+      # Mobile Lighthouse, three runs per page, on the pages lighthouserc.json
+      # lists. Reports stay on the runner.
+      - name: Run Lighthouse CI
+        run: npx --yes @lhci/cli@0.17.0 autorun
