@@ -20,6 +20,7 @@ const HOST_LITERALS = [
   "NOTICE",
   "package.json",
   "packages/core/package.json",
+  "packages/core/README.md",
   "packages/react/package.json",
   "packages/svelte/package.json",
   "packages/saqr-icons/package.json",
@@ -28,6 +29,7 @@ const HOST_LITERALS = [
   "docs/LICENSING.md",
   "docs/RELEASES.md",
   "docs/TRADEMARKS.md",
+  "docs/USAGE.md",
 ];
 
 // Files that give an email as a literal, and the site.config.json key each one follows.
