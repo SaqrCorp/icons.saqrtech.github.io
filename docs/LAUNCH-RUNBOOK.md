@@ -53,7 +53,7 @@ Literals that cannot read it. `tests/site-config.test.mjs` fails until each one 
 
 | Value | Files |
 | --- | --- |
-| Catalogue host | `README.md`, `NOTICE`, `package.json`, `packages/{core,react,svelte,saqr-icons}/package.json` (`homepage`), `packages/saqr-icons/README.md`, `docs/DEPENDENCIES.md`, `docs/LICENSING.md`, `docs/RELEASES.md`, `docs/TRADEMARKS.md`. The HTML pages, `robots.txt`, `sitemap.xml` and `.well-known/security.txt` get it at build time from `website/vite.config.ts` |
+| Catalogue host | `README.md`, `NOTICE`, `package.json`, `packages/{core,react,svelte,saqr-icons}/package.json` (`homepage`), `packages/core/README.md`, `packages/saqr-icons/README.md`, `docs/DEPENDENCIES.md`, `docs/LICENSING.md`, `docs/RELEASES.md`, `docs/TRADEMARKS.md`, `docs/USAGE.md`. The HTML pages, `robots.txt`, `sitemap.xml` and `.well-known/security.txt` get it at build time from `website/vite.config.ts` |
 | Saqr Tech website host | `README.md` (top links) |
 | Contact and security email | `.github/CODE_OF_CONDUCT.md` (`contactEmail`), `.github/SECURITY.md` (`securityEmail`) |
 
