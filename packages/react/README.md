@@ -9,8 +9,8 @@ Tree-shakeable React SVG components for the Saqr Icons collection.
 You need Node 22.13 or newer and pnpm 11 (`corepack enable` gives you the version the repository asks for).
 
 ```bash
-git clone https://github.com/SaqrCorp/icons.saqrtech.github.io.git
-cd icons.saqrtech.github.io
+git clone https://github.com/SaqrCorp/icons.saqrtech.github.io.git saqr-icons
+cd saqr-icons
 pnpm install
 pnpm --filter @saqr-tech/icons-react pack --pack-destination ..
 ```

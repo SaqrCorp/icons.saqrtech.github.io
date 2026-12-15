@@ -9,8 +9,8 @@ The 2,055 SVG files of [Saqr Icons](https://icons.saqrcorp.tech/), published by 
 You need Node 22.13 or newer and pnpm 11 (`corepack enable` gives you the version the repository asks for).
 
 ```bash
-git clone https://github.com/SaqrCorp/icons.saqrtech.github.io.git
-cd icons.saqrtech.github.io
+git clone https://github.com/SaqrCorp/icons.saqrtech.github.io.git saqr-icons
+cd saqr-icons
 pnpm install
 pnpm --filter saqr-icons pack --pack-destination ..
 ```
