@@ -140,6 +140,16 @@ test("website build outputs exist", () => {
       assert.ok(sprite.includes(`id="saqr-${id}"`), `${page} draws ${id} with no symbol`);
     }
   }
+  // The Arabic page's own words, without code, markup and Latin names, carry
+  // Arabic-Indic digits only (owner decision, 15 December 2026).
+  const arPage = fs.readFileSync(path.join(ROOT, "website/dist/ar/index.html"), "utf8");
+  const arText = (arPage.match(/<div id="app">([\s\S]*)<\/body>/)?.[1] ?? "")
+    .replace(/<(pre|code|svg|script|style)\b[\s\S]*?<\/\1>/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\bCC BY \d+(?:\.\d+)?/g, "")
+    .replace(/[A-Za-z][\w.-]*/g, "");
+  assert.ok(arText.includes("٢٬٠٥٥"), "the Arabic page counts the icons in Arabic-Indic digits");
+  assert.deepEqual(arText.match(/[0-9]+/g) ?? [], [], "Western digits in the Arabic page's text");
   const robots = fs.readFileSync(path.join(ROOT, "website/dist/robots.txt"), "utf8");
   assert.match(robots, /^Sitemap: https:\/\/\S+\/sitemap\.xml$/m);
   const sitemap = fs.readFileSync(path.join(ROOT, "website/dist/sitemap.xml"), "utf8");

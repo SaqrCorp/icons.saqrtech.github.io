@@ -64,6 +64,7 @@ export const ar: TranslationKeys = {
   clearFilters: "مسح التصفية",
   closeModal: "إغلاق المعاينة",
   sizeLabel: "الحجم",
+  sizeValue: "{n} بكسل",
   strokeLabel: "السُمك",
   colorLabel: "اللون",
   bgLabel: "الخلفية",

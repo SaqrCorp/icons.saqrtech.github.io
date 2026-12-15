@@ -199,6 +199,12 @@ test("stylesheets keep the focus ring, use logical properties and give Arabic ro
     );
     assert.doesNotMatch(css, /text-align:\s*(left|right)/, `${file} aligns physically`);
   }
+  for (const file of STYLESHEETS) {
+    // Owner decision, 15 December 2026: focus rings are 2 px everywhere.
+    for (const [declaration] of read(file).matchAll(/outline(?:-width)?:[^;]*/g)) {
+      assert.match(declaration, /^outline: 2px solid /, `${file}: ${declaration}`);
+    }
+  }
   const app = read("website/src/styles/app.css");
   assert.match(app, /:focus-visible \{\s*outline: 2px solid/);
   assert.match(app, /@media \(pointer: coarse\)/, "phone targets reach 44 px");
@@ -214,4 +220,48 @@ test("the search shortcut reads the physical key and can be turned off", () => {
   assert.match(main, /e\.code === "Slash"/);
   assert.match(main, /state\.shortcutOn/);
   assert.match(read("website/src/shell.ts"), /id="shortcut-toggle"/);
+});
+
+/**
+ * Western digits left in Arabic text once code-like parts are taken out:
+ * placeholders, Latin words that hold a digit (WOFF2) and licence versions
+ * (CC BY 4.0). Owner decision, 15 December 2026: Arabic text uses Arabic-Indic
+ * digits; code, addresses and version numbers keep Western ones.
+ */
+function westernDigits(text) {
+  return (
+    text
+      .replace(/\{\w+\}/g, "")
+      .replace(/\bCC BY \d+(?:\.\d+)?/g, "")
+      .replace(/[A-Za-z][\w.-]*/g, "")
+      .match(/[0-9]+/g) ?? []
+  );
+}
+
+test("Arabic strings use Arabic-Indic digits", async () => {
+  const { ar } = await loadTs("website/src/i18n/ar.ts");
+  for (const [key, value] of Object.entries(ar)) {
+    assert.deepEqual(westernDigits(value), [], `ar.${key} has Western digits: ${value}`);
+  }
+  const notFound = read("website/404.html");
+  const arabicBlock = notFound.slice(notFound.indexOf('lang="ar" dir="rtl"'));
+  const text = arabicBlock.replace(/<[^>]*>/g, " ");
+  assert.deepEqual(westernDigits(text), [], "the Arabic half of 404.html");
+});
+
+// Owner decision, 15 December 2026: trackers are «المتتبعات» and to block is
+// «يحظر» (محظور، حظر) in every product, never «أدوات التتبع» or «يحجب».
+const GLOSSARY_AVOID = [/أدوات التتب/, /حجب|محجوب/];
+
+test("Arabic copy follows the shared glossary", () => {
+  for (const file of [
+    "website/src/i18n/ar.ts",
+    "website/src/i18n/categories.ts",
+    "website/ar/index.html",
+    "website/404.html",
+  ]) {
+    for (const pattern of GLOSSARY_AVOID) {
+      assert.doesNotMatch(read(file), pattern, `${file} matches ${pattern}`);
+    }
+  }
 });

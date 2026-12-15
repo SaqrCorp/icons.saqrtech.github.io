@@ -41,8 +41,13 @@ export function dictionary(lang: Lang): TranslationKeys {
   return lang === "ar" ? ar : en;
 }
 
-export function formatNumber(value: number, lang: Lang): string {
-  return value.toLocaleString(lang === "ar" ? "ar-EG" : "en-US");
+/**
+ * A number as the page's language writes it: Arabic-Indic digits with «٬» and
+ * «٫» on the Arabic page (owner decision, 15 December 2026), Western on the
+ * English one. Code, addresses and version numbers keep Western digits.
+ */
+export function formatNumber(value: number, lang: Lang, grouping = true): string {
+  return value.toLocaleString(lang === "ar" ? "ar-EG" : "en-US", { useGrouping: grouping });
 }
 
 function lockup(width: number, height: number): string {
@@ -348,7 +353,7 @@ function renderFooter(ctx: ShellContext, dict: TranslationKeys): string {
   const site = `${SAQR_TECH_ORIGIN}/${ctx.lang}`;
   const community = `${COMMUNITY_ORIGIN}/${ctx.lang}`;
   const copyright = dict.copyright
-    .replace("{year}", String(new Date().getFullYear()))
+    .replace("{year}", formatNumber(new Date().getFullYear(), ctx.lang, false))
     .replace("{operator}", OPERATOR[ctx.lang]);
   const [shortcutBefore = "", shortcutAfter = ""] = dict.shortcutToggle.split("{key}");
   return `

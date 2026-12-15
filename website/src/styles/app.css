@@ -1361,6 +1361,11 @@ html[lang="ar"] .hero-fact dd {
   font-weight: 500;
 }
 
+/* Arabic-Indic digits and «بكسل» read in Cairo, not a Latin monospace. */
+html[lang="ar"] .control-row strong {
+  font-family: var(--font-ar);
+}
+
 .control-row input[type="range"] {
   inline-size: 100%;
   block-size: 1.5rem;

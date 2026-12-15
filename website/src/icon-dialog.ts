@@ -2,9 +2,18 @@ import { type CatalogueIcon, type PreviewBg, type SnippetKind, state } from "./a
 import { ICONS_ORIGIN } from "./constants.js";
 import { categoryName } from "./i18n/categories.js";
 import type { TranslationKeys } from "./i18n/en.js";
+import { formatNumber } from "./shell.js";
 import { buildSvgMarkup, escapeHtml, icon as spriteIcon, syncUrl } from "./utils.js";
 
 type TranslationGetter = () => TranslationKeys;
+
+function sizeText(dict: TranslationKeys): string {
+  return dict.sizeValue.replace("{n}", formatNumber(state.previewSize, state.lang));
+}
+
+function strokeText(): string {
+  return formatNumber(state.previewStroke, state.lang);
+}
 
 let statusTimer = 0;
 
@@ -74,7 +83,7 @@ function isPreviewBg(value: string | undefined): value is PreviewBg {
   return value === "light" || value === "dark" || value === "gold";
 }
 
-function updateModalOutput(root: HTMLElement, icon: CatalogueIcon): void {
+function updateModalOutput(root: HTMLElement, icon: CatalogueIcon, dict: TranslationKeys): void {
   const svgCode = buildSvgMarkup(icon, state.previewSize, state.previewStroke, state.previewColor);
   const preview = root.querySelector<HTMLElement>("#preview-box");
   if (preview) preview.innerHTML = svgCode;
@@ -83,10 +92,10 @@ function updateModalOutput(root: HTMLElement, icon: CatalogueIcon): void {
   if (svgSource) svgSource.textContent = svgCode;
 
   const sizeValue = root.querySelector<HTMLElement>("#size-val");
-  if (sizeValue) sizeValue.textContent = `${state.previewSize}px`;
+  if (sizeValue) sizeValue.textContent = sizeText(dict);
 
   const strokeValue = root.querySelector<HTMLElement>("#stroke-val");
-  if (strokeValue) strokeValue.textContent = String(state.previewStroke);
+  if (strokeValue) strokeValue.textContent = strokeText();
 
   const usageSource = root.querySelector<HTMLElement>("#usage-source");
   const snippets = getUsageSnippets(icon);
@@ -144,11 +153,11 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
         </div>
         <div class="controls-grid">
           <label class="control-row">
-            <span>${escapeHtml(dict.sizeLabel)}: <strong id="size-val">${state.previewSize}px</strong></span>
+            <span>${escapeHtml(dict.sizeLabel)}: <strong id="size-val">${escapeHtml(sizeText(dict))}</strong></span>
             <input type="range" id="ctrl-size" min="16" max="96" step="4" value="${state.previewSize}" />
           </label>
           <label class="control-row">
-            <span>${escapeHtml(dict.strokeLabel)}: <strong id="stroke-val">${state.previewStroke}</strong></span>
+            <span>${escapeHtml(dict.strokeLabel)}: <strong id="stroke-val">${escapeHtml(strokeText())}</strong></span>
             <input type="range" id="ctrl-stroke" min="1" max="3" step="0.25" value="${state.previewStroke}" />
           </label>
           <label class="control-row">
@@ -217,15 +226,15 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
 
   backdrop.querySelector<HTMLInputElement>("#ctrl-size")?.addEventListener("input", (event) => {
     state.previewSize = Number((event.target as HTMLInputElement).value);
-    updateModalOutput(root, icon);
+    updateModalOutput(root, icon, dict);
   });
   backdrop.querySelector<HTMLInputElement>("#ctrl-stroke")?.addEventListener("input", (event) => {
     state.previewStroke = Number((event.target as HTMLInputElement).value);
-    updateModalOutput(root, icon);
+    updateModalOutput(root, icon, dict);
   });
   backdrop.querySelector<HTMLInputElement>("#ctrl-color")?.addEventListener("input", (event) => {
     state.previewColor = (event.target as HTMLInputElement).value;
-    updateModalOutput(root, icon);
+    updateModalOutput(root, icon, dict);
   });
   const previewBox = backdrop.querySelector<HTMLElement>("#preview-box");
   for (const bgButton of backdrop.querySelectorAll<HTMLButtonElement>(".bg-opt")) {
