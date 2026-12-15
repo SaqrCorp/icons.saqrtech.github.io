@@ -2,8 +2,15 @@ name: Publish saqr-icons to npm
 
 # Publishes packages/saqr-icons when a tag icons-v<version> is pushed, for
 # example icons-v1.0.0. The tag must match the version in its package.json.
-# Without the NPM_TOKEN secret the job only prints a notice and publishes
-# nothing; no other step runs.
+#
+# Authentication is npm trusted publishing: npm trusts this workflow file in
+# this repository, in the `npm` environment, and accepts a short-lived token
+# from GitHub's OIDC provider, so no npm token is stored anywhere. npm adds
+# provenance on its own. The `npm` environment waits for a maintainer to
+# approve each run (repository settings), which is the owner's release
+# approval. NPM_TOKEN is used only if it is set, for the very first publish:
+# npm lets a trusted publisher be added only to a package that exists.
+# docs/RELEASES.md has the one-time setup.
 
 on:
   push:
@@ -19,34 +26,38 @@ concurrency:
 
 jobs:
   publish:
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    # npm accepts trusted publishing and provenance only from GitHub-hosted
+    # runners, so this job cannot run on a Blacksmith runner.
+    runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/saqr-icons
     permissions:
       contents: read
-      # npm provenance signs the package with this workflow's OIDC identity.
       id-token: write
-    env:
-      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
     steps:
-      - name: Skip without NPM_TOKEN
-        if: env.HAS_NPM_TOKEN != 'true'
-        run: echo "::notice::NPM_TOKEN is not set, so nothing was published. Add the secret and push the tag again."
-
       - name: Checkout repository
-        if: env.HAS_NPM_TOKEN == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
+      # Trusted publishing needs npm 11.5.1 or later; Node.js 24 ships npm 11.
       - name: Setup Node.js
-        if: env.HAS_NPM_TOKEN == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22"
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
 
+      - name: Check npm supports trusted publishing
+        run: |
+          npm_version="$(npm --version)"
+          if [ "$(printf '%s\n' 11.5.1 "$npm_version" | sort -V | head -1)" != 11.5.1 ]; then
+            echo "::error::npm $npm_version is too old for trusted publishing (11.5.1 or later)."
+            exit 1
+          fi
+
       - name: Check the tag matches the package version
-        if: env.HAS_NPM_TOKEN == 'true'
         run: |
           tag_version="${GITHUB_REF_NAME#icons-v}"
           pkg_version="$(node -p "require('./packages/saqr-icons/package.json').version")"
@@ -57,16 +68,14 @@ jobs:
 
       # Both scripts use Node's standard library only, so no install is needed.
       - name: Validate icons
-        if: env.HAS_NPM_TOKEN == 'true'
         run: node scripts/validation/validate-icons.mjs
 
       - name: Generate the package
-        if: env.HAS_NPM_TOKEN == 'true'
         run: node packages/saqr-icons/scripts/generate.mjs
 
       - name: Publish with provenance
-        if: env.HAS_NPM_TOKEN == 'true'
         working-directory: packages/saqr-icons
         run: npm publish --provenance --access public --ignore-scripts
         env:
+          # Empty once trusted publishing is set up and the secret is deleted.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
