@@ -20,4 +20,15 @@ Every production and development dependency in the **Saqr Icons** workspace is d
 | `@fontsource-variable/inter` | `^5.1.1` | `website` runtime | SIL OFL-1.1 | Self-hosts Inter for Latin body text using the Saqr Tech type system |
 | `@fontsource-variable/space-grotesk` | `^5.3.0` | `website` runtime | SIL OFL-1.1 | Self-hosts Space Grotesk for headings to match the Saqr Tech type system |
 | `@fontsource/cairo` | `^5.3.0` | `website` runtime | SIL OFL-1.1 | Self-hosts Cairo for native Arabic typography |
-| `wrangler` | `4.169.1` | Cloudflare Workers deploy-time CLI (`pnpm dlx`) | MIT / Apache-2.0 | Local preview and deployment of catalogue assets from `website/dist` |
+| `wrangler` | `4.173.1` (exact) | Root dev | MIT / Apache-2.0 | Deploys `website/dist` and `worker/index.js`; Workers Builds' `npx wrangler deploy` and `pnpm run deploy:worker` both run this pinned version |
+
+## CI tools
+
+Run by `.github/workflows/`, never installed into `node_modules`. Versions are pinned in the workflow files; Dependabot updates the actions.
+
+| Tool | Version | License | Justification |
+| --- | --- | --- | --- |
+| `@lhci/cli` (Lighthouse CI) | `0.17.0`, through `npx` | Apache-2.0 | Lighthouse scores and layout shift for `/` and `/ar/` on every pull request (`lighthouserc.json`) |
+| `lycheeverse/lychee-action` | `v2.9.0`, by commit SHA | Apache-2.0 / MIT | Link checker: offline in CI, every link in the daily production check |
+| `github/codeql-action` | `v4.39.7`, by commit SHA | MIT | CodeQL code scanning, and the upload of Scorecard results |
+| `ossf/scorecard-action` | `v2.6.0`, by commit SHA | Apache-2.0 | OpenSSF Scorecard supply-chain checks |
