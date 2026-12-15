@@ -1,0 +1,39 @@
+# Weekly update pull requests for the npm packages in pnpm-lock.yaml (the root,
+# the website and every package in the workspace) and the actions in
+# .github/workflows. CI runs on each one; nothing merges by itself.
+# A release must be a week old before it is proposed (cooldown), so a
+# compromised version that is pulled within days never reaches a pull request.
+# Security updates are separate: they follow Dependabot alerts (repository
+# settings) and skip the cooldown.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /website
+      - /packages/*
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Etc/UTC
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      # Patch and minor releases in one pull request; a major gets its own.
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Etc/UTC
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
