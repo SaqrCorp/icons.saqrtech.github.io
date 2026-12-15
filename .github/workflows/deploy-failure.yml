@@ -23,7 +23,7 @@ jobs:
       github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
       github.event.check_run.check_suite.head_branch == 'main' &&
       contains(fromJSON('["failure", "timed_out"]'), github.event.check_run.conclusion)
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       issues: write

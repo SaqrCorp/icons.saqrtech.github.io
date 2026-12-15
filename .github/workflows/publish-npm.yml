@@ -27,8 +27,8 @@ concurrency:
 jobs:
   publish:
     # npm accepts trusted publishing and provenance only from GitHub-hosted
-    # runners, so this job cannot run on a Blacksmith runner.
-    runs-on: ubuntu-latest
+    # runners, so this job must stay on one.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment:
       name: npm
