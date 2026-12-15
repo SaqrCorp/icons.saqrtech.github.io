@@ -1,28 +1,51 @@
 import { type CatalogueIcon, type PreviewBg, type SnippetKind, state } from "./app-state.js";
 import { ICONS_ORIGIN } from "./constants.js";
+import { categoryName } from "./i18n/categories.js";
 import type { TranslationKeys } from "./i18n/en.js";
 import { buildSvgMarkup, escapeHtml, icon as spriteIcon, syncUrl } from "./utils.js";
 
 type TranslationGetter = () => TranslationKeys;
 
+let statusTimer = 0;
+
+/**
+ * Copies text and says so twice: the button reads "Copied" for a moment, and
+ * the dialog's status region, there before any message, tells a screen reader
+ * what was copied without moving focus (WCAG 4.1.3).
+ */
 async function copyText(
   text: string,
   button: HTMLButtonElement,
   dict: TranslationKeys,
-): Promise<void> {
+  copiedMessage: string,
+): Promise<boolean> {
   // Kept on the button, so a second click while "Copied" shows does not make
   // "Copied" the label it returns to.
   const original = button.dataset.label ?? button.textContent ?? "";
   button.dataset.label = original;
+  let copied = true;
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = dict.copied;
   } catch {
-    button.textContent = dict.copyFailed;
+    copied = false;
   }
+  button.textContent = copied ? dict.copied : dict.copyFailed;
   window.setTimeout(() => {
     button.textContent = original;
   }, 1500);
+  const status = document.querySelector<HTMLElement>("#copy-status");
+  if (status) {
+    // Emptied first, so the same message is read again on a second copy.
+    status.textContent = "";
+    window.clearTimeout(statusTimer);
+    window.setTimeout(() => {
+      status.textContent = copied ? copiedMessage : dict.copyFailedHelp;
+    }, 50);
+    statusTimer = window.setTimeout(() => {
+      status.textContent = "";
+    }, 5000);
+  }
+  return copied;
 }
 
 function downloadIconSvg(icon: CatalogueIcon): void {
@@ -94,6 +117,8 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
   state.activeSnippet = activeSnippet;
   const svgCode = buildSvgMarkup(icon, state.previewSize, state.previewStroke, state.previewColor);
   const cpHex = icon.codepoint ? `\\${icon.codepoint.toString(16)}` : "";
+  const category =
+    state.catalogue?.categories.find((item) => item.id === icon.category)?.name ?? icon.category;
 
   backdrop.hidden = false;
   document.body.classList.add("modal-open");
@@ -103,7 +128,7 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
         <div>
           <h2 id="modal-icon-title" class="modal-title">${escapeHtml(icon.name)}</h2>
           <div class="modal-meta">
-            <code>${escapeHtml(icon.id)}</code> · ${escapeHtml(icon.category)} · ${escapeHtml(icon.style)}${cpHex ? ` · <code>${escapeHtml(cpHex)}</code>` : ""}
+            <code>${escapeHtml(icon.id)}</code> · ${escapeHtml(categoryName(icon.category, category, state.lang))} · ${escapeHtml(icon.style)}${cpHex ? ` · <code>${escapeHtml(cpHex)}</code>` : ""}
           </div>
         </div>
         <button type="button" class="modal-close" id="modal-close-btn" aria-label="${escapeHtml(dict.closeModal)}">${spriteIcon("x", 18)}</button>
@@ -142,14 +167,14 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
       </div>
 
       <div class="action-row">
-        <button type="button" class="btn-primary" id="btn-copy-svg" aria-live="polite">${escapeHtml(dict.copySvg)}</button>
+        <button type="button" class="btn-primary" id="btn-copy-svg">${escapeHtml(dict.copySvg)}</button>
         <button type="button" class="btn-secondary" id="btn-download-svg">${escapeHtml(dict.downloadSvg)}</button>
       </div>
 
       <div class="snippet-block">
         <div class="snippet-header">
           <h3 id="snippet-title">${escapeHtml(snippetTitles[activeSnippet])}</h3>
-          <button type="button" class="chip snippet-copy" id="btn-copy-snippet" aria-live="polite">${escapeHtml(dict.copyBtn)}</button>
+          <button type="button" class="chip snippet-copy" id="btn-copy-snippet">${escapeHtml(dict.copyBtn)}</button>
         </div>
         <div class="snippet-tabs" role="tablist" aria-labelledby="snippet-title">
           <button type="button" id="tab-cdn" class="snippet-tab" role="tab" aria-selected="${activeSnippet === "cdn"}" aria-controls="usage-panel" tabindex="${activeSnippet === "cdn" ? "0" : "-1"}" data-snippet="cdn">CDN</button>
@@ -166,13 +191,14 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
         <div class="source-content">
           <div class="snippet-header">
             <span class="source-meta">${escapeHtml(icon.id)}.svg</span>
-            <button type="button" class="chip snippet-copy" id="btn-copy-svg-source" aria-live="polite">${escapeHtml(dict.copyBtn)}</button>
+            <button type="button" class="chip snippet-copy" id="btn-copy-svg-source">${escapeHtml(dict.copyBtn)}</button>
           </div>
           <pre class="code-box"><code id="svg-source-code">${escapeHtml(svgCode)}</code></pre>
         </div>
       </details>
 
       <p class="modal-meta">${escapeHtml(dict.licenseNotice)}</p>
+      <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
     </div>
   `;
 
@@ -220,7 +246,11 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
       state.previewStroke,
       state.previewColor,
     );
-    void copyText(currentSvg, button, dict);
+    void copyText(currentSvg, button, dict, dict.svgCopied).then((copied) => {
+      // The code is then on screen to select by hand.
+      if (!copied)
+        backdrop.querySelector<HTMLDetailsElement>(".source-details")?.setAttribute("open", "");
+    });
   };
   backdrop.querySelector<HTMLButtonElement>("#btn-copy-svg")?.addEventListener("click", (event) => {
     copyCurrentSvg(event.currentTarget as HTMLButtonElement);
@@ -256,9 +286,13 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
     });
     tab.addEventListener("keydown", (event) => {
       const currentIndex = snippetTabs.indexOf(tab);
+      // The arrows follow reading direction: in Arabic, ArrowLeft is the next tab.
+      const rtl = getComputedStyle(tab).direction === "rtl";
+      const forward = rtl ? "ArrowLeft" : "ArrowRight";
+      const back = rtl ? "ArrowRight" : "ArrowLeft";
       let nextIndex = currentIndex;
-      if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % snippetTabs.length;
-      else if (event.key === "ArrowLeft") {
+      if (event.key === forward) nextIndex = (currentIndex + 1) % snippetTabs.length;
+      else if (event.key === back) {
         nextIndex = (currentIndex - 1 + snippetTabs.length) % snippetTabs.length;
       } else if (event.key === "Home") nextIndex = 0;
       else if (event.key === "End") nextIndex = snippetTabs.length - 1;
@@ -272,7 +306,12 @@ export function renderModal(root: HTMLElement, getTranslation: TranslationGetter
   backdrop
     .querySelector<HTMLButtonElement>("#btn-copy-snippet")
     ?.addEventListener("click", (event) => {
-      void copyText(snippets[state.activeSnippet], event.currentTarget as HTMLButtonElement, dict);
+      void copyText(
+        snippets[state.activeSnippet],
+        event.currentTarget as HTMLButtonElement,
+        dict,
+        dict.codeCopied,
+      );
     });
 
   backdrop.querySelector<HTMLElement>(".modal-dialog")?.addEventListener("keydown", (event) => {

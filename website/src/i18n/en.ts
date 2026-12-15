@@ -101,6 +101,12 @@ export interface TranslationKeys {
   productSshield: string;
   copyright: string;
   loadError: string;
+  loadingIcons: string;
+  noScript: string;
+  shortcutToggle: string;
+  svgCopied: string;
+  codeCopied: string;
+  copyFailedHelp: string;
 }
 
 export const en: TranslationKeys = {
@@ -214,4 +220,11 @@ export const en: TranslationKeys = {
   productSshield: "SShield",
   copyright: "© {year} {operator}",
   loadError: "The icon catalogue could not be loaded. Check your connection and reload the page.",
+  loadingIcons: "Loading icons…",
+  noScript:
+    "Search and preview run in JavaScript, which is off in this browser. Every icon is in the ZIP as its own SVG file.",
+  shortcutToggle: "Press {key} to search",
+  svgCopied: "SVG copied to the clipboard.",
+  codeCopied: "Code copied to the clipboard.",
+  copyFailedHelp: "Could not copy. Select the code and copy it by hand.",
 };

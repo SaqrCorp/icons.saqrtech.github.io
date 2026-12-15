@@ -128,6 +128,17 @@ test("website build outputs exist", () => {
   for (const page of ["index.html", "ar/index.html"]) {
     const html = fs.readFileSync(path.join(ROOT, "website/dist", page), "utf8");
     assert.ok(html.includes('<script type="application/ld+json">'), `${page} has no JSON-LD`);
+    // The page reads before and without script: the build writes the shell,
+    // its stylesheet link and the sprite of the icons it draws.
+    assert.match(html, /<link rel="stylesheet"[^>]*href="\/assets\/[^"]+\.css"/, page);
+    for (const part of ['class="skip-link"', 'id="hero-title"', 'class="catalogue-noscript"']) {
+      assert.ok(html.includes(part), `${page} has no ${part} before script runs`);
+    }
+    const sprite = html.match(/<svg id="saqr-sprite"[^>]*>([\s\S]*?)<\/svg><div id="app">/)?.[1];
+    assert.ok(sprite, `${page} has no sprite`);
+    for (const [, id] of html.matchAll(/<use href="#saqr-([a-z0-9-]+)"/g)) {
+      assert.ok(sprite.includes(`id="saqr-${id}"`), `${page} draws ${id} with no symbol`);
+    }
   }
   const robots = fs.readFileSync(path.join(ROOT, "website/dist/robots.txt"), "utf8");
   assert.match(robots, /^Sitemap: https:\/\/\S+\/sitemap\.xml$/m);

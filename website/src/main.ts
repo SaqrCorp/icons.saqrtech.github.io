@@ -4,61 +4,65 @@ import "@fontsource/cairo";
 import "@fontsource/cairo/700.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
-import {
-  type CatalogueData,
-  type CatalogueIcon,
-  type Lang,
-  PAGE_SIZE,
-  state,
-} from "./app-state.js";
-import {
-  COMMUNITY_ORIGIN,
-  ICONS_ORIGIN,
-  OPERATOR,
-  PRODUCTS,
-  REPO_URL,
-  SAQR_TECH_ORIGIN,
-  ogImagePath,
-} from "./constants.js";
-import { ar } from "./i18n/ar.js";
-import { type TranslationKeys, en } from "./i18n/en.js";
+import { type CatalogueData, type CatalogueIcon, PAGE_SIZE, state } from "./app-state.js";
+import { ICONS_ORIGIN, ogImagePath } from "./constants.js";
+import { CATEGORY_NAMES_AR } from "./i18n/categories.js";
+import type { TranslationKeys } from "./i18n/en.js";
 import { closeModal, renderModal } from "./icon-dialog.js";
+import { matchesTerms, normalizeText, queryTerms, searchText } from "./search.js";
+import {
+  type ShellContext,
+  dictionary,
+  formatNumber,
+  homePath,
+  renderShellMarkup,
+} from "./shell.js";
 import { escapeHtml, icon, syncUrl } from "./utils.js";
 
-const ZIP_PATH = "/generated/saqr-icons-all.zip";
-const SPRITE_PATH = "/generated/saqr-sprite.svg";
-
-/** Each language has its own address: English at /, Arabic at /ar/. */
-function homePath(lang: Lang): string {
-  return lang === "ar" ? "/ar/" : "/";
-}
+const SHORTCUT_KEY = "searchShortcut";
 
 function t(): TranslationKeys {
-  return state.lang === "ar" ? ar : en;
+  return dictionary(state.lang);
 }
 
-function formatNumber(value: number): string {
-  return value.toLocaleString(state.lang === "ar" ? "ar-EG" : "en-US");
+/** Per icon: its ID as words, and every name it can be found by. */
+const searchIndex = new Map<string, { id: string; all: string }>();
+
+function indexCatalogue(catalogue: CatalogueData): void {
+  const englishNames = new Map(catalogue.categories.map((c): [string, string] => [c.id, c.name]));
+  for (const ic of catalogue.icons) {
+    searchIndex.set(ic.id, {
+      id: normalizeText(ic.id),
+      all: searchText([
+        ic.id,
+        ic.name,
+        ic.category,
+        englishNames.get(ic.category) ?? "",
+        CATEGORY_NAMES_AR[ic.category] ?? "",
+        ...ic.tags,
+      ]),
+    });
+  }
 }
 
+/** Icons in the category that hold every word of the query; matches on the ID come first. */
 function getFilteredIcons(): CatalogueIcon[] {
   if (!state.catalogue) return [];
-  const q = state.query.trim().toLowerCase();
-  return state.catalogue.icons.filter((ic) => {
-    if (state.category !== "all" && ic.category !== state.category) {
-      return false;
-    }
-    if (!q) return true;
-    return (
-      ic.id.includes(q) ||
-      ic.name.toLowerCase().includes(q) ||
-      ic.category.includes(q) ||
-      ic.tags.some((tag) => tag.includes(q))
-    );
-  });
+  const terms = queryTerms(state.query);
+  const exact = terms.join(" ");
+  const ranked: [number, CatalogueIcon][] = [];
+  for (const ic of state.catalogue.icons) {
+    if (state.category !== "all" && ic.category !== state.category) continue;
+    const entry = searchIndex.get(ic.id);
+    if (!entry || !matchesTerms(entry.all, terms)) continue;
+    const rank = !terms.length ? 0 : entry.id === exact ? 0 : matchesTerms(entry.id, terms) ? 1 : 2;
+    ranked.push([rank, ic]);
+  }
+  return ranked.sort((a, b) => a[0] - b[0]).map(([, ic]) => ic);
 }
 
 function renderGrid(root: HTMLElement): void {
+  if (!state.catalogue) return;
   const dict = t();
   const filtered = getFilteredIcons();
   const visible = filtered.slice(0, state.limit);
@@ -66,8 +70,8 @@ function renderGrid(root: HTMLElement): void {
   const countEl = root.querySelector<HTMLElement>("#results-count");
   if (countEl) {
     countEl.textContent = dict.showingCount
-      .replace("{shown}", formatNumber(visible.length))
-      .replace("{total}", formatNumber(filtered.length));
+      .replace("{shown}", formatNumber(visible.length, state.lang))
+      .replace("{total}", formatNumber(filtered.length, state.lang));
   }
 
   const gridEl = root.querySelector<HTMLElement>("#icon-grid");
@@ -130,7 +134,7 @@ function updateSearchUi(root: HTMLElement): void {
   const clear = root.querySelector<HTMLButtonElement>("#search-clear");
   if (clear) clear.hidden = !hasQuery;
   const kbd = root.querySelector<HTMLElement>(".search-kbd");
-  if (kbd) kbd.hidden = hasQuery;
+  if (kbd) kbd.hidden = hasQuery || !state.shortcutOn;
 }
 
 function setCategory(root: HTMLElement, category: string): void {
@@ -191,355 +195,30 @@ function updateDocumentMetadata(dict: TranslationKeys): void {
   document.querySelector('meta[property="og:url"]')?.setAttribute("content", pageUrl);
 }
 
-function lockup(width: number, height: number): string {
-  return `
-    <img src="/brand/lockup.svg" alt="" width="${width}" height="${height}" class="lockup lockup-light" />
-    <img src="/brand/lockup-reversed.svg" alt="" width="${width}" height="${height}" class="lockup lockup-dark" />
-  `;
+function shellContext(): ShellContext {
+  return {
+    lang: state.lang,
+    total: state.catalogue?.total ?? 0,
+    categories: state.catalogue?.categories ?? [],
+    category: state.category,
+    query: state.query,
+    dark: document.documentElement.classList.contains("dark"),
+    shortcutOn: state.shortcutOn,
+  };
 }
 
-function footerColumn(id: string, title: string, links: [string, string, boolean?][]): string {
-  return `
-    <nav class="footer-col" aria-labelledby="${id}">
-      <h2 id="${id}" class="footer-col-title">${escapeHtml(title)}</h2>
-      <ul>
-        ${links
-          .map(
-            ([href, label, download]) =>
-              `<li><a href="${escapeHtml(href)}"${download ? " download" : ""}>${escapeHtml(label)}</a></li>`,
-          )
-          .join("")}
-      </ul>
-    </nav>
-  `;
-}
-
-function renderHeader(dict: TranslationKeys): string {
-  const otherLang = state.lang === "ar" ? "en" : "ar";
-  return `
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="${homePath(state.lang)}" class="site-logo" aria-label="${escapeHtml(dict.productName)}">${lockup(92, 36)}</a>
-        <nav id="site-nav" class="site-nav" aria-label="${escapeHtml(dict.navLabel)}">
-          <ul class="nav-list">
-            <li><a class="nav-link" href="#catalogue">${escapeHtml(dict.navCatalogue)}</a></li>
-            <li><a class="nav-link" href="#get-started">${escapeHtml(dict.navGetStarted)}</a></li>
-            <li><a class="nav-link" href="${REPO_URL}">${escapeHtml(dict.navGithub)}</a></li>
-            <li><a class="nav-link" href="${SAQR_TECH_ORIGIN}/${state.lang}/">${escapeHtml(dict.navSaqrTech)}</a></li>
-          </ul>
-        </nav>
-        <div class="header-utility">
-          <button type="button" class="utility-btn" data-lang-switch="header" lang="${otherLang}">
-            ${icon("languages", 18)}
-            <span>${escapeHtml(dict.toggleLang)}</span>
-          </button>
-          <button
-            type="button"
-            class="utility-btn theme-btn"
-            id="btn-theme"
-            aria-label="${escapeHtml(dict.toggleTheme)}"
-            aria-pressed="${document.documentElement.classList.contains("dark")}"
-            title="${escapeHtml(dict.toggleTheme)}"
-          >
-            ${icon("moon", 18, "theme-icon icon-moon")}
-            ${icon("sun", 18, "theme-icon icon-sun")}
-          </button>
-          <button
-            type="button"
-            class="utility-btn menu-btn"
-            id="menu-btn"
-            aria-controls="site-nav"
-            aria-expanded="false"
-          >
-            ${icon("menu", 20, "menu-icon-open")}
-            ${icon("x", 20, "menu-icon-close")}
-            <span>${escapeHtml(dict.navMenu)}</span>
-          </button>
-        </div>
-      </div>
-    </header>
-  `;
-}
-
-/** Icons drawn in the hero, straight from the set; two sit on gold tiles, as on the link card. */
-const SHOWCASE_ICONS = [
-  "search",
-  "house",
-  "settings",
-  "bell",
-  "heart",
-  "map-pin",
-  "calendar",
-  "camera",
-  "cloud",
-  "code",
-  "download",
-  "file-text",
-  "folder",
-  "globe",
-  "image",
-  "lock",
-  "mail",
-  "message-circle",
-  "moon",
-  "package",
-  "layers",
-  "star",
-  "user",
-  "sun",
-];
-const SHOWCASE_GOLD = new Set(["map-pin", "folder"]);
-
-function renderHero(dict: TranslationKeys): string {
-  const total = state.catalogue?.total ?? 0;
-  const categories = state.catalogue?.categories.length ?? 0;
-  const facts: [string, string][] = [
-    [dict.factIcons, formatNumber(total)],
-    [dict.factCategories, formatNumber(categories)],
-    [dict.factGrid, dict.factGridValue],
-    [dict.factStroke, dict.factStrokeValue],
-    [dict.factOrigin, dict.factOriginValue],
-    [dict.factLicense, dict.factLicenseValue],
-  ];
-  const showcase = SHOWCASE_ICONS.map(
-    (id) =>
-      `<span class="showcase-tile${SHOWCASE_GOLD.has(id) ? " is-gold" : ""}">${icon(id, 28)}</span>`,
-  ).join("");
-  return `
-    <section class="hero band-ink" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <h1 id="hero-title" class="hero-headline">${escapeHtml(dict.productName)}</h1>
-            <p class="hero-sub">${escapeHtml(dict.heroLine)}</p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="#catalogue">
-                <span>${escapeHtml(dict.browseCatalogue)}</span>
-                ${icon("arrow-right", 18, "arrow")}
-              </a>
-              <a class="btn-secondary" href="${ZIP_PATH}" download>
-                ${icon("download", 18)}
-                <span>${escapeHtml(dict.downloadAll)}</span>
-              </a>
-            </div>
-            <a class="arrow-link hero-source" href="${REPO_URL}" rel="noopener">
-              ${icon("code", 16)}
-              <span>${escapeHtml(dict.heroSource)}</span>
-            </a>
-          </div>
-          <div class="hero-showcase" role="img" aria-label="${escapeHtml(dict.showcaseLabel)}">${showcase}</div>
-        </div>
-        <dl class="hero-facts" aria-label="${escapeHtml(dict.factsLabel)}">
-          ${facts
-            .map(
-              ([label, value]) =>
-                `<div class="hero-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
-            )
-            .join("")}
-        </dl>
-      </div>
-    </section>
-  `;
-}
-
-function renderGetStarted(dict: TranslationKeys): string {
-  const cdnSnippet = `<link rel="stylesheet" href="${ICONS_ORIGIN}/generated/saqr-icons.css">\n<i class="saqr-icon saqr-icon-search" aria-hidden="true"></i>`;
-  const zipSnippet = `curl -L "${ICONS_ORIGIN}/generated/saqr-icons-all.zip" -o saqr-icons-all.zip`;
-  const spriteSnippet = `<svg width="24" height="24" aria-hidden="true">\n  <use href="/saqr-sprite.svg#saqr-search"></use>\n</svg>`;
-  return `
-    <section class="section" id="get-started" aria-labelledby="start-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">${escapeHtml(dict.startEyebrow)}</p>
-            <h2 id="start-title" class="section-title">${escapeHtml(dict.startTitle)}</h2>
-            <p class="section-lead">${escapeHtml(dict.startLead)}</p>
-          </div>
-        </div>
-        <div class="tile-grid">
-          <article class="tile">
-            <span class="tile-icon">${icon("code", 24)}</span>
-            <h3 class="tile-title">${escapeHtml(dict.cdnTitle)}</h3>
-            <p class="tile-text">${escapeHtml(dict.cdnDesc)}</p>
-            <pre class="code-box"><code>${escapeHtml(cdnSnippet)}</code></pre>
-          </article>
-          <article class="tile">
-            <span class="tile-icon">${icon("file-archive", 24)}</span>
-            <h3 class="tile-title">${escapeHtml(dict.zipTitle)}</h3>
-            <p class="tile-text">${escapeHtml(dict.zipDesc)}</p>
-            <pre class="code-box"><code>${escapeHtml(zipSnippet)}</code></pre>
-            <a class="arrow-link" href="${ZIP_PATH}" download>
-              ${escapeHtml(dict.zipLink)} ${icon("arrow-right", 16, "arrow")}
-            </a>
-          </article>
-          <article class="tile">
-            <span class="tile-icon">${icon("layers", 24)}</span>
-            <h3 class="tile-title">${escapeHtml(dict.spriteTitle)}</h3>
-            <p class="tile-text">${escapeHtml(dict.spriteDesc)}</p>
-            <pre class="code-box"><code>${escapeHtml(spriteSnippet)}</code></pre>
-            <a class="arrow-link" href="${SPRITE_PATH}" download>
-              ${escapeHtml(dict.spriteLink)} ${icon("arrow-right", 16, "arrow")}
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function renderCatalogue(dict: TranslationKeys): string {
-  const categoryOptions = [
-    { id: "all", name: dict.allCategories, count: state.catalogue?.total ?? 0 },
-    ...(state.catalogue?.categories ?? []),
-  ];
-  return `
-    <section class="section catalogue" id="catalogue" aria-labelledby="catalogue-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">${escapeHtml(dict.catalogueEyebrow)}</p>
-            <h2 id="catalogue-title" class="section-title">${escapeHtml(dict.catalogueTitle)}</h2>
-            <p class="section-lead">${escapeHtml(dict.catalogueLead)}</p>
-          </div>
-        </div>
-        <div class="catalogue-layout">
-          <nav class="category-nav" aria-labelledby="category-heading">
-            <h3 id="category-heading" class="category-heading">${escapeHtml(dict.categoryLabel)}</h3>
-            <ul class="category-list">
-              ${categoryOptions
-                .map(
-                  (category) => `
-                  <li>
-                    <button
-                      type="button"
-                      class="category-btn"
-                      data-category="${escapeHtml(category.id)}"
-                      aria-pressed="${state.category === category.id}"
-                    >
-                      <span>${escapeHtml(category.name)}</span>
-                      <span class="category-count">${formatNumber(category.count)}</span>
-                    </button>
-                  </li>`,
-                )
-                .join("")}
-            </ul>
-          </nav>
-          <div class="catalogue-main">
-            <div class="toolbar">
-              <div class="search-field">
-                ${icon("search", 18, "search-icon")}
-                <label for="search-input" class="sr-only">${escapeHtml(dict.searchLabel)}</label>
-                <input
-                  id="search-input"
-                  class="search-input"
-                  type="search"
-                  autocomplete="off"
-                  spellcheck="false"
-                  placeholder="${escapeHtml(dict.searchPlaceholder)}"
-                  value="${escapeHtml(state.query)}"
-                />
-                <kbd class="search-kbd" aria-hidden="true">/</kbd>
-                <button type="button" class="search-clear" id="search-clear" aria-label="${escapeHtml(dict.searchClear)}" hidden>
-                  ${icon("x", 16)}
-                </button>
-              </div>
-              <label class="category-select-wrap">
-                <span class="sr-only">${escapeHtml(dict.categoryLabel)}</span>
-                <select id="category-select" class="category-select">
-                  ${categoryOptions
-                    .map(
-                      (category) =>
-                        `<option value="${escapeHtml(category.id)}"${state.category === category.id ? " selected" : ""}>${escapeHtml(category.name)} (${formatNumber(category.count)})</option>`,
-                    )
-                    .join("")}
-                </select>
-              </label>
-            </div>
-            <p class="results-count" id="results-count" aria-live="polite"></p>
-            <div class="icon-grid" id="icon-grid"></div>
-            <div class="empty-state" id="empty-state" hidden>
-              <h3>${escapeHtml(dict.emptyTitle)}</h3>
-              <p>${escapeHtml(dict.emptyDesc)}</p>
-              <button type="button" class="btn-secondary" id="clear-filters-btn">${escapeHtml(dict.clearFilters)}</button>
-            </div>
-            <div class="load-more-wrap">
-              <button type="button" class="btn-secondary" id="load-more-btn" hidden>${escapeHtml(dict.loadMore)}</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-function renderFooter(dict: TranslationKeys): string {
-  const otherLang = state.lang === "ar" ? "en" : "ar";
-  const site = `${SAQR_TECH_ORIGIN}/${state.lang}`;
-  const community = `${COMMUNITY_ORIGIN}/${state.lang}`;
-  const copyright = dict.copyright
-    .replace("{year}", String(new Date().getFullYear()))
-    .replace("{operator}", OPERATOR[state.lang]);
-  return `
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a href="${homePath(state.lang)}" class="footer-logo" aria-label="${escapeHtml(dict.productName)}">${lockup(120, 47)}</a>
-            <p>${escapeHtml(dict.footerDesc)}</p>
-          </div>
-          ${footerColumn("footer-icons", dict.footerIcons, [
-            ["#catalogue", dict.navCatalogue],
-            [ZIP_PATH, dict.linkZip, true],
-            ["/generated/saqr-icons.css", dict.linkStylesheet],
-            [SPRITE_PATH, dict.linkSprite],
-          ])}
-          ${footerColumn("footer-developers", dict.footerDevelopers, [
-            [REPO_URL, dict.linkRepo],
-            [`${REPO_URL}/issues`, dict.linkIssues],
-          ])}
-          ${footerColumn("footer-help", dict.footerHelp, [
-            [`${community}/help/icons`, dict.linkHelpCentre],
-            [`${community}/forum/icons`, dict.linkCommunity],
-            [`${community}/forum/icons?kind=idea`, dict.linkFeedback],
-          ])}
-          ${footerColumn("footer-license", dict.footerLicense, [
-            [`${REPO_URL}/blob/main/LICENSE-CC-BY-4.0`, dict.linkCcBy],
-            [`${REPO_URL}/blob/main/LICENSE-LUCIDE`, dict.linkLucide],
-            [`${REPO_URL}/blob/main/LICENSE-MIT`, dict.linkMit],
-            [`${REPO_URL}/blob/main/NOTICE`, dict.linkNotice],
-          ])}
-          ${footerColumn("footer-products", dict.footerProducts, [
-            [`${PRODUCTS.wasl}/`, dict.productWasl],
-            [`${PRODUCTS.nour}/`, dict.productNour],
-            [`${PRODUCTS.sadim}/`, dict.productSadim],
-            [`${PRODUCTS.sshield}/`, dict.productSshield],
-          ])}
-          ${footerColumn("footer-company", dict.footerCompany, [
-            [`${site}/`, dict.linkSite],
-            [`${site}/research/`, dict.linkResearch],
-            [`${site}/company/contact/`, dict.linkContact],
-          ])}
-        </div>
-        <div class="footer-bottom">
-          <p>${escapeHtml(copyright)}</p>
-          <button type="button" class="footer-lang" data-lang-switch="footer" lang="${otherLang}">
-            ${icon("globe", 16)}
-            <span>${escapeHtml(dict.toggleLang)}</span>
-          </button>
-        </div>
-      </div>
-    </footer>
-  `;
+function rememberLanguage(lang: string): void {
+  try {
+    localStorage.setItem("lang", lang);
+  } catch {
+    // ignore storage errors
+  }
 }
 
 function switchLanguage(root: HTMLElement, origin: string): void {
   const apply = () => {
     state.lang = state.lang === "en" ? "ar" : "en";
-    try {
-      localStorage.setItem("lang", state.lang);
-    } catch {
-      // ignore storage errors
-    }
+    rememberLanguage(state.lang);
     // Move to the language's own address so the page can be linked and shared.
     window.history.replaceState(
       null,
@@ -551,7 +230,7 @@ function switchLanguage(root: HTMLElement, origin: string): void {
     renderModal(root, t);
     if (!state.selectedIcon) {
       root
-        .querySelector<HTMLButtonElement>(`[data-lang-switch="${origin}"]`)
+        .querySelector<HTMLElement>(`[data-lang-switch="${origin}"]`)
         ?.focus({ preventScroll: true });
     }
   };
@@ -567,29 +246,35 @@ function switchLanguage(root: HTMLElement, origin: string): void {
 }
 
 function renderShell(root: HTMLElement): void {
-  const dict = t();
-  updateDocumentMetadata(dict);
+  updateDocumentMetadata(t());
+  root.innerHTML = renderShellMarkup(shellContext());
+  bindShell(root);
+}
 
-  root.innerHTML = `
-    <a class="skip-link" href="#catalogue">${escapeHtml(dict.skipLink)}</a>
-    ${renderHeader(dict)}
-    <main id="main-content">
-      ${renderHero(dict)}
-      ${renderGetStarted(dict)}
-      ${renderCatalogue(dict)}
-    </main>
-    ${renderFooter(dict)}
-    <div class="modal-backdrop" id="icon-modal-backdrop" hidden></div>
-  `;
+/** Wires the shell's controls, whether the build or renderShell wrote it. */
+function bindShell(root: HTMLElement): void {
   updateSearchUi(root);
+  updateCategoryUi(root);
 
-  for (const button of root.querySelectorAll<HTMLButtonElement>("[data-lang-switch]")) {
-    button.addEventListener("click", () => switchLanguage(root, button.dataset.langSwitch ?? ""));
+  for (const link of root.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]")) {
+    link.addEventListener("click", (event) => {
+      rememberLanguage(state.lang === "en" ? "ar" : "en");
+      // Until the catalogue is here, or for a new tab, the link just opens the other page.
+      if (!state.catalogue || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      switchLanguage(root, link.dataset.langSwitch ?? "");
+    });
   }
 
-  root.querySelector<HTMLButtonElement>("#btn-theme")?.addEventListener("click", () => {
+  const themeButton = root.querySelector<HTMLButtonElement>("#btn-theme");
+  themeButton?.setAttribute(
+    "aria-pressed",
+    String(document.documentElement.classList.contains("dark")),
+  );
+  themeButton?.addEventListener("click", () => {
     const isDark = document.documentElement.classList.toggle("dark");
-    root.querySelector("#btn-theme")?.setAttribute("aria-pressed", String(isDark));
+    themeButton.setAttribute("aria-pressed", String(isDark));
     try {
       localStorage.setItem("theme", isDark ? "dark" : "light");
     } catch {
@@ -609,6 +294,7 @@ function renderShell(root: HTMLElement): void {
   }
 
   const searchInput = root.querySelector<HTMLInputElement>("#search-input");
+  if (searchInput && searchInput.value !== state.query) searchInput.value = state.query;
   searchInput?.addEventListener("input", () => setQuery(root, searchInput.value));
   root.querySelector<HTMLButtonElement>("#search-clear")?.addEventListener("click", () => {
     if (searchInput) searchInput.value = "";
@@ -636,11 +322,49 @@ function renderShell(root: HTMLElement): void {
     renderGrid(root);
   });
 
+  const shortcutToggle = root.querySelector<HTMLInputElement>("#shortcut-toggle");
+  if (shortcutToggle) shortcutToggle.checked = state.shortcutOn;
+  shortcutToggle?.addEventListener("change", () => {
+    state.shortcutOn = shortcutToggle.checked;
+    try {
+      localStorage.setItem(SHORTCUT_KEY, state.shortcutOn ? "on" : "off");
+    } catch {
+      // ignore storage errors
+    }
+    updateSearchUi(root);
+  });
+
   root.querySelector<HTMLElement>("#icon-modal-backdrop")?.addEventListener("click", (e) => {
     if (e.target === e.currentTarget) {
       closeModal(root, t);
     }
   });
+}
+
+function readShortcutSetting(): boolean {
+  try {
+    return localStorage.getItem(SHORTCUT_KEY) !== "off";
+  } catch {
+    return true;
+  }
+}
+
+/** Fills the page sprite, which the build seeded with the shell's own icons, with every icon. */
+function fillSprite(catalogue: CatalogueData): void {
+  let sprite: Element | null = document.getElementById("saqr-sprite");
+  if (!sprite) {
+    sprite = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    sprite.id = "saqr-sprite";
+    sprite.setAttribute("aria-hidden", "true");
+    sprite.setAttribute("style", "display:none");
+    document.body.prepend(sprite);
+  }
+  sprite.innerHTML = catalogue.icons
+    .map(
+      (ic) =>
+        `<symbol id="saqr-${ic.id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">${ic.body}</symbol>`,
+    )
+    .join("");
 }
 
 async function init(): Promise<void> {
@@ -653,42 +377,19 @@ async function init(): Promise<void> {
 
   const params = new URLSearchParams(window.location.search);
   state.query = params.get("q") ?? "";
-
-  try {
-    const catalogueRes = await fetch("/generated/catalogue.json");
-    if (!catalogueRes.ok) throw new Error(`HTTP ${catalogueRes.status}`);
-    state.catalogue = (await catalogueRes.json()) as CatalogueData;
-  } catch {
-    updateDocumentMetadata(t());
-    root.innerHTML = `<p class="load-error" role="alert">${escapeHtml(t().loadError)}</p>`;
-    return;
-  }
-
+  state.shortcutOn = readShortcutSetting();
   const requestedCategory = params.get("cat");
-  state.category =
-    state.catalogue.categories.find((category) => category.id === requestedCategory)?.id ?? "all";
-
-  // The catalogue already carries every icon body, so build the <use> sprite
-  // from it instead of downloading the same markup a second time.
-  const sprite = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  sprite.setAttribute("aria-hidden", "true");
-  sprite.style.display = "none";
-  sprite.innerHTML = state.catalogue.icons
-    .map(
-      (ic) =>
-        `<symbol id="saqr-${ic.id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">${ic.body}</symbol>`,
-    )
-    .join("");
-  document.body.prepend(sprite);
-
-  const initialIconId = params.get("icon");
-  if (initialIconId) {
-    state.selectedIcon = state.catalogue.icons.find((ic) => ic.id === initialIconId) ?? null;
+  if (
+    requestedCategory &&
+    root.querySelector(`.category-btn[data-category="${CSS.escape(requestedCategory)}"]`)
+  ) {
+    state.category = requestedCategory;
   }
 
-  renderShell(root);
-  renderGrid(root);
-  renderModal(root, t);
+  // The build writes the shell into the page, so it is already on screen;
+  // only bind it. A page without it (an old cached copy) gets it rendered here.
+  if (!root.querySelector(".site-header")) root.innerHTML = renderShellMarkup(shellContext());
+  bindShell(root);
 
   window.matchMedia("(min-width: 60rem)").addEventListener("change", (event) => {
     if (event.matches) setMenuOpen(root, false);
@@ -712,13 +413,39 @@ async function init(): Promise<void> {
     const typing =
       target instanceof HTMLElement &&
       (target.isContentEditable || ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName));
-    if (e.key === "/" && !typing && !state.selectedIcon && !e.metaKey && !e.ctrlKey) {
-      const search = root.querySelector<HTMLInputElement>("#search-input");
-      if (!search) return;
-      e.preventDefault();
-      search.focus();
-    }
+    // The physical key, so "/" works on an Arabic layout, where that key types "ظ".
+    const slash = e.code === "Slash" || e.key === "/";
+    if (!slash || !state.shortcutOn || typing || state.selectedIcon) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const search = root.querySelector<HTMLInputElement>("#search-input");
+    if (!search) return;
+    e.preventDefault();
+    search.focus();
   });
+
+  try {
+    const catalogueRes = await fetch("/generated/catalogue.json");
+    if (!catalogueRes.ok) throw new Error(`HTTP ${catalogueRes.status}`);
+    state.catalogue = (await catalogueRes.json()) as CatalogueData;
+  } catch {
+    const countEl = root.querySelector<HTMLElement>("#results-count");
+    if (countEl) {
+      countEl.textContent = t().loadError;
+      countEl.classList.add("load-error");
+    }
+    return;
+  }
+
+  indexCatalogue(state.catalogue);
+  fillSprite(state.catalogue);
+
+  const initialIconId = params.get("icon");
+  if (initialIconId) {
+    state.selectedIcon = state.catalogue.icons.find((ic) => ic.id === initialIconId) ?? null;
+  }
+
+  renderGrid(root);
+  renderModal(root, t);
 }
 
 void init();

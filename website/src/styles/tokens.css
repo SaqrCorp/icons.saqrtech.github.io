@@ -26,6 +26,7 @@
   --band-ink-text: #ffffff;
   --band-ink-muted: #aab1bd;
   --band-ink-border: rgba(255, 255, 255, 0.14);
+  --band-ink-line: #7d8390; /* control edges on the band: 4.7:1 light, 4.2:1 dark */
 
   /* ── Text ── */
   --text: #14171d;
@@ -39,6 +40,10 @@
   --fill-2: rgba(20, 23, 29, 0.07);
   --fill-3: rgba(20, 23, 29, 0.1);
   --fill-4: rgba(20, 23, 29, 0.14);
+  /* Edges of fields, chips and outlined buttons: 3:1 or more against every
+     surface (WCAG 1.4.11). 4.6:1 on --bg, 4.2:1 on --bg-muted. The same value
+     as --line-strong on the Saqr Tech site. */
+  --line-strong: #6f7682;
 
   --shadow-float: 0 16px 40px -8px rgba(20, 23, 29, 0.16), 0 2px 6px rgba(20, 23, 29, 0.06);
 
@@ -75,7 +80,8 @@
   --leading-tight: 1.1;
   --leading-snug: 1.3;
   --leading-base: 1.6;
-  --leading-loose: 1.85;
+  --leading-loose: 1.8; /* Arabic body text: 1.7 to 1.8 */
+  --leading-ar-heading: 1.6; /* Arabic headings: at least 1.6 */
 
   /* ── Layout ── one container for header, sections and footer. */
   --max-width: 80rem;
@@ -119,6 +125,7 @@ html.dark {
   --fill-2: rgba(255, 255, 255, 0.08);
   --fill-3: rgba(255, 255, 255, 0.12);
   --fill-4: rgba(255, 255, 255, 0.18);
+  --line-strong: #7d8390; /* 4.7:1 on --bg, 3.8:1 on --bg-muted */
 
   --gold-text: var(--gold);
   --gold-wash: rgba(218, 168, 66, 0.05);

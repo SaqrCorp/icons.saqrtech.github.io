@@ -55,7 +55,7 @@
 .not-found-block:lang(ar) .not-found-title {
   font-family: var(--font-ar);
   letter-spacing: 0;
-  line-height: 1.35;
+  line-height: var(--leading-ar-heading);
 }
 
 .not-found-block:lang(ar) .eyebrow {
@@ -95,6 +95,12 @@
   align-items: center;
   color: var(--text-muted);
   font-size: var(--text-sm);
+}
+
+@media (pointer: coarse) {
+  .not-found-family a {
+    min-block-size: 2.75rem;
+  }
 }
 
 .not-found-family a:hover {

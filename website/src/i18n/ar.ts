@@ -111,4 +111,11 @@ export const ar: TranslationKeys = {
   productSshield: "SShield",
   copyright: "© {year} {operator}",
   loadError: "تعذّر تحميل فهرس الأيقونات. تحقّق من اتصالك ثم أعد تحميل الصفحة.",
+  loadingIcons: "جارٍ تحميل الأيقونات…",
+  noScript:
+    "البحث والمعاينة يعملان بلغة JavaScript، وهي معطّلة في هذا المتصفح. ستجد كل أيقونة ملفَّ SVG مستقلًا داخل ملف ZIP.",
+  shortcutToggle: "اضغط {key} للانتقال إلى البحث",
+  svgCopied: "نُسخ ملف SVG إلى الحافظة.",
+  codeCopied: "نُسخت الشيفرة إلى الحافظة.",
+  copyFailedHelp: "تعذّر النسخ. حدّد الشيفرة وانسخها يدويًا.",
 };

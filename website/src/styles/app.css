@@ -76,7 +76,12 @@ h3 {
 html[lang="ar"] :is(h1, h2, h3) {
   font-family: var(--font-ar);
   letter-spacing: 0;
-  line-height: 1.35;
+  line-height: var(--leading-ar-heading);
+}
+
+/* The other language's link on the English page is Arabic. */
+a[lang="ar"] {
+  font-family: var(--font-ar);
 }
 
 p {
@@ -142,6 +147,28 @@ pre {
 
 .skip-link:focus {
   transform: none;
+}
+
+/* Without script the catalogue cannot search or preview, so it says so and
+   links the ZIP; the header shows its links and hides the controls that need
+   script. theme-init.js marks the page with .js before first paint. */
+.catalogue-noscript {
+  display: none;
+}
+
+html:not(.js) .catalogue-noscript {
+  display: flex;
+  max-inline-size: 40rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+html:not(.js) :is(.catalogue-layout, .theme-btn, .menu-btn, .shortcut-toggle) {
+  display: none;
 }
 
 .arrow {
@@ -274,7 +301,7 @@ html[lang="ar"] .eyebrow {
 }
 
 .btn-secondary {
-  border-color: var(--fill-4);
+  border-color: var(--line-strong);
   background: transparent;
   color: var(--text);
 }
@@ -284,7 +311,7 @@ html[lang="ar"] .eyebrow {
 }
 
 .band-ink .btn-secondary {
-  border-color: var(--band-ink-border);
+  border-color: var(--band-ink-line);
 }
 
 .band-ink .btn-secondary:hover {
@@ -305,7 +332,7 @@ html[lang="ar"] .eyebrow {
   min-block-size: 2.25rem;
   align-items: center;
   padding-inline: var(--space-3);
-  border: 1px solid var(--fill-4);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background: transparent;
   cursor: pointer;
@@ -479,6 +506,32 @@ html.dark .icon-sun {
   .menu-open .nav-link::after {
     display: none;
   }
+
+  /* No menu button without script: the links wrap onto a second row. */
+  html:not(.js) .header-inner {
+    flex-wrap: wrap;
+    column-gap: var(--space-3);
+  }
+
+  html:not(.js) .site-nav {
+    display: block;
+    order: 3;
+    inline-size: 100%;
+  }
+
+  html:not(.js) .nav-list {
+    flex-wrap: wrap;
+  }
+
+  html:not(.js) .nav-link {
+    block-size: auto;
+    min-block-size: 2.75rem;
+    padding-inline: 0 var(--space-4);
+  }
+
+  html:not(.js) .nav-link::after {
+    display: none;
+  }
 }
 
 @media (max-width: 30rem) {
@@ -521,7 +574,7 @@ html.dark .icon-sun {
 
 html[lang="ar"] .hero-headline {
   letter-spacing: 0;
-  line-height: 1.3;
+  line-height: var(--leading-ar-heading);
 }
 
 .hero-sub {
@@ -533,7 +586,7 @@ html[lang="ar"] .hero-headline {
 }
 
 html[lang="ar"] .hero-sub {
-  line-height: var(--leading-base);
+  line-height: 1.7;
 }
 
 .hero-actions {
@@ -629,6 +682,7 @@ html[lang="ar"] .hero-sub {
 html[lang="ar"] .hero-fact dd {
   font-family: var(--font-ar);
   letter-spacing: 0;
+  line-height: var(--leading-ar-heading);
 }
 
 /* ── Get started tiles ── */
@@ -762,8 +816,13 @@ html[lang="ar"] .hero-fact dd {
   color: var(--text);
 }
 
+/* The list scrolls, so the ring sits inside the button, where it is not clipped. */
+.category-btn:focus-visible {
+  outline-offset: -2px;
+}
+
 .category-btn[aria-pressed="true"] {
-  border-inline-start-color: var(--gold);
+  border-inline-start-color: var(--gold-text);
   background: var(--fill-1);
   color: var(--text);
   font-weight: 600;
@@ -806,7 +865,7 @@ html[lang="ar"] .hero-fact dd {
 .category-select {
   inline-size: 100%;
   min-block-size: 2.75rem;
-  border: 1px solid var(--fill-4);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--text);
@@ -828,7 +887,7 @@ html[lang="ar"] .hero-fact dd {
 
 .search-input:hover,
 .category-select:hover {
-  border-color: var(--text-muted);
+  border-color: var(--text);
 }
 
 .search-input:focus,
@@ -887,6 +946,21 @@ html[lang="ar"] .hero-fact dd {
   color: var(--text-muted);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
+}
+
+.results-count.load-error {
+  color: var(--text);
+}
+
+/* Focus never lands under the sticky header and search bar (WCAG 2.4.11). */
+.catalogue-main :is(.icon-card, .btn-secondary) {
+  scroll-margin-block: calc(var(--toolbar-height) + var(--space-4)) var(--space-4);
+}
+
+@media (max-width: 40rem) {
+  .catalogue-main :is(.icon-card, .btn-secondary) {
+    scroll-margin-block-start: calc(2 * var(--toolbar-height));
+  }
 }
 
 .icon-grid {
@@ -958,14 +1032,6 @@ html[lang="ar"] .hero-fact dd {
   display: flex;
   justify-content: center;
   margin-block-start: var(--space-8);
-}
-
-.load-error {
-  max-inline-size: 40rem;
-  margin: var(--space-20) auto;
-  padding-inline: var(--gutter);
-  color: var(--text-muted);
-  text-align: center;
 }
 
 @media (max-width: 30rem) {
@@ -1055,6 +1121,39 @@ html[lang="ar"] .hero-fact dd {
   border-block-start: 1px solid var(--border);
   color: var(--text-muted);
   font-size: var(--text-sm);
+}
+
+.footer-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.shortcut-toggle {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.shortcut-toggle input {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin: 0;
+  accent-color: var(--gold-text);
+}
+
+.shortcut-toggle kbd {
+  display: inline-grid;
+  min-inline-size: 1.5rem;
+  margin-inline: 0.25em;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: var(--text-xs);
 }
 
 .footer-lang {
@@ -1264,14 +1363,16 @@ html[lang="ar"] .hero-fact dd {
 
 .control-row input[type="range"] {
   inline-size: 100%;
-  accent-color: var(--gold-deep);
+  block-size: 1.5rem;
+  margin: 0;
+  accent-color: var(--gold-text);
 }
 
 .color-input {
   inline-size: 2.75rem;
   block-size: 2.25rem;
   padding: 2px;
-  border: 1px solid var(--fill-4);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background: var(--bg);
   cursor: pointer;
@@ -1284,7 +1385,7 @@ html[lang="ar"] .hero-fact dd {
 }
 
 .bg-opt[aria-pressed="true"] {
-  border-color: var(--gold);
+  border-color: var(--gold-text);
   background: var(--gold-wash);
 }
 
@@ -1350,8 +1451,13 @@ html[lang="ar"] .hero-fact dd {
   color: var(--text);
 }
 
+/* The tab row scrolls sideways, so the ring sits inside the tab. */
+.snippet-tab:focus-visible {
+  outline-offset: -2px;
+}
+
 .snippet-tab[aria-selected="true"] {
-  border-block-end-color: var(--gold);
+  border-block-end-color: var(--gold-text);
 }
 
 .snippet-panel {
@@ -1432,6 +1538,34 @@ html[lang="ar"] .hero-fact dd {
 
   .action-row > * {
     flex: 1 1 auto;
+  }
+}
+
+/* Phone targets reach 44 px (WCAG 2.5.8, Apple 44 pt). */
+@media (pointer: coarse) {
+  .chip,
+  .category-btn,
+  .arrow-link,
+  .footer-col a,
+  .control-row input[type="range"] {
+    min-block-size: 2.75rem;
+  }
+
+  .site-logo,
+  .footer-col a {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    align-items: center;
+  }
+
+  .search-clear {
+    inset-inline-end: 0;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
+  .color-input {
+    block-size: 2.75rem;
   }
 }
 
