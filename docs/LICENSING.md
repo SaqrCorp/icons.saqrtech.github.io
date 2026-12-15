@@ -20,5 +20,5 @@ Saqr Icons is not one licence. Each icon file carries the licence of the work it
 
 For websites, apps, or documentation:
 
-> Icons provided by Saqr Icons (https://icons.sqr.workers.dev/), based on Lucide (https://lucide.dev/) and Feather (https://feathericons.com/).<br>
+> Icons provided by Saqr Icons (https://icons.saqrcorp.tech/), based on Lucide (https://lucide.dev/) and Feather (https://feathericons.com/).<br>
 > Licensed under [ISC](https://github.com/lucide-icons/lucide/blob/main/LICENSE), MIT and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

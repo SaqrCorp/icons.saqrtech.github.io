@@ -14,7 +14,7 @@ pnpm test
 
 ## Cloudflare Workers Deployment
 
-The catalogue is served at `https://icons.sqr.workers.dev/` by a Cloudflare Worker using the built files in `website/dist` as static assets. The root `wrangler.jsonc` points at that output. Its `name` must stay `icons`, the Worker name in the Cloudflare dashboard: Workers Builds refuses to deploy when the two differ. Unknown paths return `404.html` with a 404 status, so a mistyped font or stylesheet URL fails loudly instead of returning the catalogue page. Response headers (caching, CORS for fonts, security headers) live in `website/public/_headers`.
+The catalogue is served at `https://icons.saqrcorp.tech/` by a Cloudflare Worker using the built files in `website/dist` as static assets. The root `wrangler.jsonc` points at that output. Its `name` must stay `icons`, the Worker name in the Cloudflare dashboard: Workers Builds refuses to deploy when the two differ. Unknown paths return `404.html` with a 404 status, so a mistyped font or stylesheet URL fails loudly instead of returning the catalogue page. Response headers (caching, CORS for fonts, security headers) live in `website/public/_headers`.
 
 The Worker's script, `worker/index.js`, runs only for the pages `/` and `/ar/` (`assets.run_worker_first`). It sends them with a 301 to the catalogue's address when they are requested on a host listed in `redirectHosts` in `site.config.json`; that list is empty, so today it only serves the page. Every other file is a static asset and never runs the script. `site.config.json` is the one place for the catalogue's address, the Saqr Tech website, the contact email and the operator's name; moving to a custom domain is in [LAUNCH-RUNBOOK.md](LAUNCH-RUNBOOK.md).
 

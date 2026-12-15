@@ -1,19 +1,21 @@
-# Launch runbook: moving Saqr Icons to the Saqr Tech domain
+# Launch runbook: moving Saqr Icons to saqrcorp.tech
 
-Saqr Tech has no domain yet. This file is what to do in this repository on the day it has one. `DOMAIN` stands for
-that domain (for example `saqr.example`); the catalogue moves to `icons.DOMAIN`. Nothing here changes until then.
+Saqr Tech's domain is `saqrcorp.tech` (owner decision, 15 December 2026), a zone on the Cloudflare account "kimo",
+the same account as the `icons` Worker. The catalogue moves to `icons.saqrcorp.tech`. Below, `DOMAIN` is
+`saqrcorp.tech`. The pull request `iiGreenFOXYT/move-to-saqrcorp-tech` makes section 2's changes; merge it only after
+step 3 below, once `https://icons.saqrcorp.tech/` answers.
 
 ## 1. Where things are today
 
 | What | Where | Notes |
 | --- | --- | --- |
-| Catalogue and CDN files | Cloudflare Worker `icons`, `https://icons.sqr.workers.dev/` (Saqr Tech's Cloudflare account, workers.dev subdomain `sqr`) | Deployed by Cloudflare Workers Builds on every push to `main` (`docs/RELEASES.md`). `workers_dev: true` in `wrangler.jsonc` |
+| Catalogue and CDN files | Cloudflare Worker `icons`, `https://icons.saqrcorp.tech/` (custom domain) and `https://icons.sqr.workers.dev/` (Saqr Tech's Cloudflare account "kimo", workers.dev subdomain `sqr`) | Deployed by Cloudflare Workers Builds on every push to `main` (`docs/RELEASES.md`). `workers_dev: true` in `wrangler.jsonc` |
 | GitHub Pages | `https://saqrcorp.github.io/icons.saqrtech.github.io/` | Legacy build of `main` at the root: Jekyll renders `README.md` and serves the repository's files at their paths, for example `/icons/outline/search.svg`. No custom domain and no `CNAME` file |
 | Raw files at a commit | `https://raw.githubusercontent.com/SaqrCorp/icons.saqrtech.github.io/<commit>/icons/outline/<id>.svg` | How other projects can fetch icons at a pinned commit. Depends only on the repository's name |
 | npm | Nothing published | `saqr-icons` (unscoped, ready, `.github/workflows/publish-npm.yml`); `@saqr-tech/icons`, `@saqr-tech/icons-react`, `@saqr-tech/icons-svelte` (scope not created) |
-| Saqr Tech website link | `https://saqrtech.sqr.workers.dev/` | Header and footer of the catalogue |
-| Saqr Tech Community links | `https://community.sqr.workers.dev/` (Saqr Tech's Cloudflare account, workers.dev subdomain `sqr`) | The footer's Help column: the set's help articles, forum and ideas |
-| Contact | `saqrcorp@gmail.com` | `.github/SECURITY.md`, `.github/CODE_OF_CONDUCT.md` |
+| Saqr Tech website link | `https://saqrcorp.tech/` | Header and footer of the catalogue |
+| Saqr Tech Community links | `https://community.saqrcorp.tech/` | The footer's Help column: the set's help articles, forum and ideas |
+| Contact | `hello@saqrcorp.tech` (`.github/CODE_OF_CONDUCT.md`), `security@saqrcorp.tech` (`.github/SECURITY.md`, `/.well-known/security.txt`) | Both forward to the owner's Gmail through Cloudflare Email Routing; nothing is sent from them |
 
 What this repository publishes, which other sites, apps and Saqr Tech repositories may link to:
 
@@ -32,15 +34,16 @@ repository cannot see which of the addresses above they use, so every one of the
 
 `site.config.json` at the repository root:
 
-| Key | Today | After the switch |
+| Key | Before | Now |
 | --- | --- | --- |
 | `iconsOrigin` | `https://icons.sqr.workers.dev` | `https://icons.DOMAIN` |
 | `companyOrigin` | `https://saqrtech.sqr.workers.dev` | `https://DOMAIN` |
 | `communityOrigin` | `https://community.sqr.workers.dev` | `https://community.DOMAIN`, once Saqr Tech Community answers there (the footer's Help links: `/{lang}/help/icons`, `/{lang}/forum/icons` and its ideas). Its public address is on the same `sqr` account as the catalogue, so it moves on domain day too; Community's own runbook names the address |
 | `repository` | `https://github.com/SaqrCorp/icons.saqrtech.github.io` | unchanged |
-| `contactEmail` | `saqrcorp@gmail.com` | `hello@DOMAIN` |
+| `contactEmail` | `saqrcorp@gmail.com` | `hello@DOMAIN` (`.github/CODE_OF_CONDUCT.md`) |
+| `securityEmail` | (new) | `security@DOMAIN` (`.github/SECURITY.md`, `/.well-known/security.txt`) |
 | `operator.en`, `operator.ar` | `Saqr Tech`, `صقر تك` | the registered name in English and Arabic, once the company is registered |
-| `products.wasl`, `products.nour`, `products.sadim`, `products.sshield` | each product's address | each product's new address, when it moves |
+| `products.wasl`, `products.nour`, `products.sadim`, `products.sshield` | `wasl.sqr.workers.dev`, `search.nourengine.workers.dev`, `sadimbrowser.sqr.workers.dev`, `secure.sshield.workers.dev` | `wasl.DOMAIN`, `nour.DOMAIN`, `sadim.DOMAIN`, `sshield.DOMAIN` (Nour and SShield through forwarding Workers on "kimo") |
 | `redirectHosts` | `[]` | `["icons.sqr.workers.dev"]` |
 
 The catalogue (`website/src/constants.ts`), the Worker (`worker/index.js`) and the `saqr-icons` package header
@@ -52,7 +55,7 @@ Literals that cannot read it. `tests/site-config.test.mjs` fails until each one 
 | --- | --- |
 | Catalogue host | `README.md`, `NOTICE`, `package.json`, `packages/{core,react,svelte,saqr-icons}/package.json` (`homepage`), `packages/saqr-icons/README.md`, `docs/DEPENDENCIES.md`, `docs/LICENSING.md`, `docs/RELEASES.md`, `docs/TRADEMARKS.md`. The HTML pages, `robots.txt`, `sitemap.xml` and `.well-known/security.txt` get it at build time from `website/vite.config.ts` |
 | Saqr Tech website host | `README.md` (top links) |
-| Contact email | `.github/SECURITY.md`, `.github/CODE_OF_CONDUCT.md` |
+| Contact and security email | `.github/CODE_OF_CONDUCT.md` (`contactEmail`), `.github/SECURITY.md` (`securityEmail`) |
 
 To rewrite the catalogue host in those files (this runbook keeps the old host on purpose):
 
@@ -60,7 +63,8 @@ To rewrite the catalogue host in those files (this runbook keeps the old host on
 rg -l 'icons\.sqr\.workers\.dev' README.md NOTICE package.json packages docs website \
   -g '!LAUNCH-RUNBOOK.md' | xargs sed -i 's#icons\.sqr\.workers\.dev#icons.DOMAIN#g'
 sed -i 's#saqrtech\.sqr\.workers\.dev#DOMAIN#g' README.md
-sed -i 's#saqrcorp@gmail\.com#hello@DOMAIN#g' .github/SECURITY.md .github/CODE_OF_CONDUCT.md
+sed -i 's#saqrcorp@gmail\.com#security@DOMAIN#g' .github/SECURITY.md
+sed -i 's#saqrcorp@gmail\.com#hello@DOMAIN#g' .github/CODE_OF_CONDUCT.md
 ```
 
 Then set `redirectHosts` and the origins in `site.config.json` by hand.
@@ -72,13 +76,17 @@ Then set `redirectHosts` and the origins in `site.config.json` by hand.
    (a) move the Worker to that account (it has no data, so only a redeploy and the Workers Builds connection), or
    (b) a small proxy Worker in the zone's account that forwards to `icons.sqr.workers.dev` (each request then
    counts against both accounts' daily limit), or (c) a second domain on this account (a second registration).
-2. `hello@DOMAIN` forwards to the owner's inbox (Cloudflare Email Routing, set up once for the whole domain).
+2. `hello@DOMAIN` and `security@DOMAIN` forward to the owner's inbox (Cloudflare Email Routing, set up once for the whole domain).
 3. Cloudflare dashboard, Workers and Pages, `icons`, Settings, Domains and Routes, Add, Custom domain:
    `icons.DOMAIN`. Cloudflare creates the DNS record and the certificate. Leave the `workers.dev` route on.
 4. Check `https://icons.DOMAIN/` and `https://icons.DOMAIN/generated/saqr-icons.css` answer 200.
-5. Open one pull request from `iiGreenFOXYT/<slug>` with section 2's changes: `site.config.json` (origins,
-   `contactEmail`, `redirectHosts`) and every literal. CI runs `tests/site-config.test.mjs`. Merge it; Workers
-   Builds deploys.
+5. Merge the pull request from `iiGreenFOXYT/move-to-saqrcorp-tech` (section 2's changes: `site.config.json` and
+   every literal; CI runs `tests/site-config.test.mjs`). Workers Builds deploys. Do not merge it before step 4
+   passes: `redirectHosts` sends the old pages to `icons.DOMAIN` at once.
+   `wrangler.jsonc` gets no `routes`: a custom domain added in the dashboard stays attached through `wrangler deploy`
+   while the file has no `route` or `routes` key, and `workers_dev: true` keeps the old host on (Cloudflare,
+   "Wrangler configuration", Source of truth, and "workers.dev", read 15 December 2026). Adding `routes` would make
+   Wrangler replace the dashboard's routes on each deploy and fail while the zone is pending.
 6. Repository settings, About, Website: `https://icons.DOMAIN/` (`gh repo edit --homepage https://icons.DOMAIN/`).
 7. Google Search Console: add a Domain property for `DOMAIN` (a DNS TXT record, covers `icons.DOMAIN`) and submit
    `https://icons.DOMAIN/sitemap.xml`. Bing Webmaster Tools: import the property from Search Console.
@@ -91,7 +99,7 @@ Then set `redirectHosts` and the origins in `site.config.json` by hand.
 Not used by this repository, so nothing to change: Turnstile, Firebase, OAuth callbacks, CORS allow lists (the
 fonts already allow every origin), payment callbacks, update or crash endpoints, sending email. The CSP in
 `website/public/_headers` names only `'self'`. `/.well-known/security.txt` is written at build time by
-`website/vite.config.ts` from `site.config.json` (`contactEmail`, `iconsOrigin`, `repository`), so it follows the
+`website/vite.config.ts` from `site.config.json` (`securityEmail`, `iconsOrigin`, `repository`), so it follows the
 host on its own; check that it is served, and renew its `Expires` (2027-12-01) before it passes.
 
 ## 4. What keeps the old addresses

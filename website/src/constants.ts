@@ -17,8 +17,8 @@ export const SAQR_TECH_ORIGIN = site.companyOrigin;
  */
 export const COMMUNITY_ORIGIN = site.communityOrigin;
 
-/** The public contact address; security.txt lists it beside GitHub's private reports. */
-export const CONTACT_EMAIL = site.contactEmail;
+/** The security address; security.txt lists it beside GitHub's private reports. */
+export const SECURITY_EMAIL = site.securityEmail;
 
 /** The public source repository. */
 export const REPO_URL = site.repository;

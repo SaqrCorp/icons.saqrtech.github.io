@@ -30,8 +30,11 @@ const HOST_LITERALS = [
   "docs/TRADEMARKS.md",
 ];
 
-// Files that give the contact email as a literal.
-const EMAIL_LITERALS = [".github/SECURITY.md", ".github/CODE_OF_CONDUCT.md"];
+// Files that give an email as a literal, and the site.config.json key each one follows.
+const EMAIL_LITERALS = {
+  ".github/SECURITY.md": "securityEmail",
+  ".github/CODE_OF_CONDUCT.md": "contactEmail",
+};
 
 // A host on a free Cloudflare or GitHub address.
 const FREE_HOST = /\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:workers\.dev|github\.io)\b/gi;
@@ -58,7 +61,9 @@ test("site.config.json has every value", () => {
     assert.ok(site[key].startsWith("https://"), `${key} must be https`);
     assert.equal(site[key], new URL(site[key]).origin, `${key} must be an origin, no path`);
   }
-  assert.match(site.contactEmail, /^[^@\s]+@[^@\s]+\.[^@\s]+$/);
+  for (const key of ["contactEmail", "securityEmail"]) {
+    assert.match(site[key], /^[^@\s]+@[^@\s]+\.[^@\s]+$/, `${key} must be an email`);
+  }
   assert.ok(site.operator.en.trim() && site.operator.ar.trim(), "operator needs en and ar");
   assert.ok(Array.isArray(site.redirectHosts));
   for (const host of site.redirectHosts) {
@@ -80,12 +85,12 @@ test("literal hosts match site.config.json", () => {
   }
 });
 
-test("literal contact emails match site.config.json", () => {
-  for (const file of EMAIL_LITERALS) {
+test("literal emails match site.config.json", () => {
+  for (const [file, key] of Object.entries(EMAIL_LITERALS)) {
     const emails = read(file).match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? [];
-    assert.ok(emails.includes(site.contactEmail), `${file} must give ${site.contactEmail}`);
+    assert.ok(emails.includes(site[key]), `${file} must give ${site[key]}`);
     for (const email of emails) {
-      assert.equal(email, site.contactEmail, `${file} gives ${email}`);
+      assert.equal(email, site[key], `${file} gives ${email}`);
     }
   }
 });
