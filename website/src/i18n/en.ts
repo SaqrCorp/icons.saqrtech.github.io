@@ -148,6 +148,12 @@ export interface TranslationKeys {
   legalSecurityPolicy: string;
   legalContactTitle: string;
   legalContact: string;
+  // Icon dialog: copy the ID, JSX, the font codepoint and the default color.
+  copyId: string;
+  idCopied: string;
+  jsxUsage: string;
+  codepointLabel: string;
+  colorInherit: string;
 }
 
 export const en: TranslationKeys = {
@@ -202,7 +208,7 @@ export const en: TranslationKeys = {
   catalogueEyebrow: "Catalogue",
   catalogueTitle: "Search and preview the set",
   catalogueLead: "Open one. Set its size, stroke and color. Copy the SVG or a usage snippet.",
-  searchPlaceholder: "Search by name, ID or tag",
+  searchPlaceholder: "Search by name, ID or keyword",
   searchLabel: "Search icons",
   searchClear: "Clear search",
   allCategories: "All icons",
@@ -322,4 +328,9 @@ export const en: TranslationKeys = {
   legalSecurityPolicy: "security policy",
   legalContactTitle: "Contact",
   legalContact: "Write to {hello} about anything on this page.",
+  copyId: "Copy ID",
+  idCopied: "Icon ID copied to the clipboard.",
+  jsxUsage: "Inline SVG for JSX",
+  codepointLabel: "Font codepoint",
+  colorInherit: "Text color (currentColor)",
 };

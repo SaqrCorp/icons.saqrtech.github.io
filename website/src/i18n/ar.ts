@@ -52,7 +52,7 @@ export const ar: TranslationKeys = {
   catalogueEyebrow: "الفهرس",
   catalogueTitle: "ابحث في المجموعة واستعرضها",
   catalogueLead: "افتح أيقونة، واضبط حجمها وسُمكها ولونها، ثم انسخ ملف SVG أو مثال الاستخدام.",
-  searchPlaceholder: "ابحث بالاسم أو المعرّف أو الوسم",
+  searchPlaceholder: "ابحث بكلمة إنجليزية أو باسم الفئة",
   searchLabel: "البحث في الأيقونات",
   searchClear: "مسح البحث",
   allCategories: "كل الأيقونات",
@@ -171,4 +171,9 @@ export const ar: TranslationKeys = {
   legalSecurityPolicy: "سياسة الأمان",
   legalContactTitle: "التواصل",
   legalContact: "راسلنا على {hello} في أي أمر يخص هذه الصفحة.",
+  copyId: "نسخ المعرّف",
+  idCopied: "نُسخ معرّف الأيقونة إلى الحافظة.",
+  jsxUsage: "SVG مضمَّن في JSX",
+  codepointLabel: "رمز المحرف في الخط",
+  colorInherit: "لون النص المحيط (currentColor)",
 };

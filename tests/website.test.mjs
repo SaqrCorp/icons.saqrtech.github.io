@@ -46,6 +46,36 @@ test("search forgives case, plurals, separators, Arabic letter forms and digits"
   assert.deepEqual(queryTerms("   "), []);
 });
 
+test("synonyms find icons by what they do, not only by their ID", async () => {
+  const { matchesTerms, queryTerms, searchText } = await loadTs("website/src/search.ts");
+  const { icons: synonyms } = JSON.parse(read("metadata/search-tags.json"));
+  const ids = new Set(icons.map((ic) => ic.id));
+  for (const id of Object.keys(synonyms))
+    assert.ok(ids.has(id), `search-tags.json names ${id}, not an icon`);
+
+  const byId = new Map(icons.map((ic) => [ic.id, ic]));
+  const found = (query) =>
+    icons
+      .filter((ic) =>
+        matchesTerms(
+          searchText([ic.id, ic.name, ...ic.tags, ...(synonyms[ic.id] ?? [])]),
+          queryTerms(query),
+        ),
+      )
+      .map((ic) => ic.id);
+  for (const [query, id] of [
+    ["delete", "trash"],
+    ["bin", "trash"],
+    ["home", "house"],
+    ["gear", "settings"],
+    ["close", "x"],
+    ["magnifying glass", "search"],
+  ]) {
+    assert.ok(byId.has(id), `${id} is an icon`);
+    assert.ok(found(query).includes(id), `"${query}" finds ${id}`);
+  }
+});
+
 test("every category has an Arabic name", async () => {
   const { CATEGORY_NAMES_AR } = await loadTs("website/src/i18n/categories.ts");
   assert.deepEqual(

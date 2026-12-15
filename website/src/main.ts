@@ -32,27 +32,53 @@ function t(): TranslationKeys {
   return dictionary(state.lang);
 }
 
-/** Per icon: its ID as words, and every name it can be found by. */
-const searchIndex = new Map<string, { id: string; all: string }>();
+/**
+ * Per icon: its ID as words, its own names (ID, name, category, tags), and
+ * those plus the synonyms from search-tags.json.
+ */
+const searchIndex = new Map<string, { id: string; own: string; all: string }>();
 
 function indexCatalogue(catalogue: CatalogueData): void {
   const englishNames = new Map(catalogue.categories.map((c): [string, string] => [c.id, c.name]));
   for (const ic of catalogue.icons) {
-    searchIndex.set(ic.id, {
-      id: normalizeText(ic.id),
-      all: searchText([
-        ic.id,
-        ic.name,
-        ic.category,
-        englishNames.get(ic.category) ?? "",
-        CATEGORY_NAMES_AR[ic.category] ?? "",
-        ...ic.tags,
-      ]),
-    });
+    const own = searchText([
+      ic.id,
+      ic.name,
+      ic.category,
+      englishNames.get(ic.category) ?? "",
+      CATEGORY_NAMES_AR[ic.category] ?? "",
+      ...ic.tags,
+    ]);
+    searchIndex.set(ic.id, { id: normalizeText(ic.id), own, all: own });
   }
 }
 
-/** Icons in the category that hold every word of the query; matches on the ID come first. */
+/**
+ * Adds the synonyms from search-tags.json ("delete" finds trash) once the grid
+ * is up. Without them search still matches names and categories.
+ */
+async function loadSearchTags(root: HTMLElement): Promise<void> {
+  let tags: Record<string, string>;
+  try {
+    const res = await fetch("/generated/search-tags.json");
+    if (!res.ok) return;
+    tags = (await res.json()) as Record<string, string>;
+  } catch {
+    return;
+  }
+  for (const [id, words] of Object.entries(tags)) {
+    const entry = searchIndex.get(id);
+    if (entry) entry.all = `${entry.own} ${searchText([words])}`;
+  }
+  if (state.query) renderGrid(root);
+}
+
+/**
+ * Icons in the category that hold every word of the query. The exact ID comes
+ * first, then matches in the ID, then in the icon's own names, in catalogue
+ * order; synonym-only matches come last, shorter IDs first, so "gear" shows
+ * settings before brain-cog.
+ */
 function getFilteredIcons(): CatalogueIcon[] {
   if (!state.catalogue) return [];
   const terms = queryTerms(state.query);
@@ -62,8 +88,19 @@ function getFilteredIcons(): CatalogueIcon[] {
     if (state.category !== "all" && ic.category !== state.category) continue;
     const entry = searchIndex.get(ic.id);
     if (!entry || !matchesTerms(entry.all, terms)) continue;
-    const rank = !terms.length ? 0 : entry.id === exact ? 0 : matchesTerms(entry.id, terms) ? 1 : 2;
-    ranked.push([rank, ic]);
+    if (!terms.length) {
+      ranked.push([0, ic]);
+      continue;
+    }
+    const tier =
+      entry.id === exact
+        ? 0
+        : matchesTerms(entry.id, terms)
+          ? 1
+          : matchesTerms(entry.own, terms)
+            ? 2
+            : 3;
+    ranked.push([tier * 100 + (tier === 3 ? entry.id.split(" ").length : 0), ic]);
   }
   return ranked.sort((a, b) => a[0] - b[0]).map(([, ic]) => ic);
 }
@@ -448,6 +485,7 @@ async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promis
 
   renderGrid(root);
   renderModal(root, t);
+  void loadSearchTags(root);
 }
 
 void init();

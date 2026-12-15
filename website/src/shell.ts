@@ -454,8 +454,8 @@ export function renderShellMarkup(ctx: ShellContext): string {
     ${renderHeader(ctx, dict)}
     <main id="main-content">
       ${renderHero(ctx, dict)}
-      ${renderGetStarted(dict)}
       ${renderCatalogue(ctx, dict)}
+      ${renderGetStarted(dict)}
     </main>
     ${renderFooter(ctx, dict)}
     <div class="modal-backdrop" id="icon-modal-backdrop" hidden></div>
