@@ -92,7 +92,6 @@ export interface TranslationKeys {
   linkSite: string;
   linkResearch: string;
   linkContact: string;
-  linkX: string;
   linkHelpCentre: string;
   linkCommunity: string;
   linkFeedback: string;
@@ -206,7 +205,6 @@ export const en: TranslationKeys = {
   linkSite: "Website",
   linkResearch: "Research",
   linkContact: "Contact",
-  linkX: "X (@SaqrCorp)",
   linkHelpCentre: "Help centre",
   linkCommunity: "Community",
   linkFeedback: "Feedback",

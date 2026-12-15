@@ -32,7 +32,7 @@ Authenticate Wrangler with the intended Cloudflare account before deploying.
 
 ## Site address, metadata and link previews
 
-The site's address, the repository URL, the Saqr Tech site address, the other products' addresses and the X account are written once, in `site.config.json` at the repository root, and read through `website/src/constants.ts`. A small Vite plugin in `website/vite.config.ts` replaces `%ICONS_ORIGIN%`, `%REPO_URL%`, `%SAQR_TECH_ORIGIN%`, `%WASL_ORIGIN%`, `%NOUR_ORIGIN%`, `%SADIM_ORIGIN%`, `%SSHIELD_ORIGIN%` and `%X_URL%` in the HTML pages, adds each indexed page's JSON-LD (`website/src/structured-data.ts`) and writes `robots.txt` and `sitemap.xml`. To move the site to another host, change `site.config.json` only (`docs/LAUNCH-RUNBOOK.md`).
+The site's address, the repository URL, the Saqr Tech site address and the other products' addresses are written once, in `site.config.json` at the repository root, and read through `website/src/constants.ts`. A small Vite plugin in `website/vite.config.ts` replaces `%ICONS_ORIGIN%`, `%REPO_URL%`, `%SAQR_TECH_ORIGIN%`, `%WASL_ORIGIN%`, `%NOUR_ORIGIN%`, `%SADIM_ORIGIN%` and `%SSHIELD_ORIGIN%` in the HTML pages, adds each indexed page's JSON-LD (`website/src/structured-data.ts`) and writes `robots.txt` and `sitemap.xml`. To move the site to another host, change `site.config.json` only (`docs/LAUNCH-RUNBOOK.md`).
 
 Each language has its own title, description, canonical URL, hreflang links and preview card (`website/public/og/saqr-icons-en.png`, `saqr-icons-ar.png`, 1200 × 630). The runtime language switch updates the same tags. The site icons (`favicon.ico`, `apple-touch-icon.png`, `brand/icon-*.png`) and the manifest (`site.webmanifest`) are in `website/public`.
 

@@ -35,9 +35,10 @@ third-party write-ups are marked secondary. Nothing here copies another company'
 4. **One primary action.** Browse the catalogue; downloading the ZIP is the secondary button; the source on
    GitHub is a text link.
 5. **A footer that links the family.** Products (Wasl, Nour, Sadim, SShield) and Saqr Tech (site, research,
-   contact, X), from `site.config.json`, on the catalogue and on the 404 page.
+   contact), from `site.config.json`, on the catalogue and on the 404 page.
 6. **Link cards per language.** Each page has its own title, a description of about 150 to 160 characters,
-   `og:image` at 1200 x 630, `og:image:alt`, `twitter:image:alt` and `twitter:site`.
+   `og:image` at 1200 x 630, `og:image:alt` and `twitter:image:alt`. No `twitter:site`: Saqr Tech has no X
+   account.
 7. **Calm copy.** No lines about languages, process or values; the set and its facts speak. The phrases the
    owner banned on 2026-12-14 are listed in `.github/CONTRIBUTING.md`.
 
