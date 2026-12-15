@@ -14,5 +14,12 @@
   },
   // Pull request previews (npx wrangler preview) need this block; empty,
   // because the site has no variables or storage bindings.
-  "previews": {}
+  "previews": {},
+  // Workers Logs: each run of worker/index.js (the two pages only) and any
+  // exception it throws, kept seven days, in the dashboard under Workers and
+  // Pages, icons, Observability. Free accounts get 0.5 GB of logs a day;
+  // past that, logging pauses until 00:00 UTC and the site is unaffected.
+  "observability": {
+    "enabled": true
+  }
 }
