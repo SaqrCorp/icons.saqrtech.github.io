@@ -76,7 +76,7 @@ function renderGrid(root: HTMLElement): void {
     countEl.textContent =
       filtered.length === 0
         ? query
-          ? dict.emptyQuery.replace("{query}", `\u2068${query}\u2069`)
+          ? dict.emptyQuery.replace("{query}", () => `\u2068${query}\u2069`)
           : dict.emptyTitle
         : dict.showingCount
             .replace("{shown}", formatNumber(visible.length, state.lang))
@@ -432,7 +432,9 @@ async function init(): Promise<void> {
     search.focus();
   });
 
-  root.querySelector<HTMLButtonElement>("#retry-btn")?.addEventListener("click", () => {
+  root.querySelector<HTMLButtonElement>("#retry-btn")?.addEventListener("click", (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    if (btn.getAttribute("aria-disabled") === "true") return;
     void loadCatalogue(root, params);
   });
   await loadCatalogue(root, params);
@@ -446,7 +448,8 @@ async function init(): Promise<void> {
 async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promise<void> {
   const countEl = root.querySelector<HTMLElement>("#results-count");
   const retryEl = root.querySelector<HTMLButtonElement>("#retry-btn");
-  if (retryEl) retryEl.hidden = true;
+  // Stays visible while a retry is pending, so a keyboard user keeps focus on it.
+  retryEl?.setAttribute("aria-disabled", "true");
   if (countEl) {
     countEl.textContent = t().loadingIcons;
     countEl.classList.remove("load-error");
@@ -460,8 +463,15 @@ async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promis
       countEl.textContent = t().loadError;
       countEl.classList.add("load-error");
     }
-    if (retryEl) retryEl.hidden = false;
+    if (retryEl) {
+      retryEl.removeAttribute("aria-disabled");
+      retryEl.hidden = false;
+    }
     return;
+  }
+  if (retryEl) {
+    retryEl.removeAttribute("aria-disabled");
+    retryEl.hidden = true;
   }
 
   indexCatalogue(state.catalogue);
