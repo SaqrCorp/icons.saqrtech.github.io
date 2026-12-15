@@ -102,7 +102,6 @@ export const ar: TranslationKeys = {
   linkSite: "الموقع",
   linkResearch: "الأبحاث",
   linkContact: "تواصل معنا",
-  linkX: "X (@SaqrCorp)",
   linkHelpCentre: "مركز المساعدة",
   linkCommunity: "المجتمع",
   linkFeedback: "اقتراحاتك",

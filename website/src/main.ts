@@ -18,7 +18,6 @@ import {
   PRODUCTS,
   REPO_URL,
   SAQR_TECH_ORIGIN,
-  X_URL,
   ogImagePath,
 } from "./constants.js";
 import { ar } from "./i18n/ar.js";
@@ -519,7 +518,6 @@ function renderFooter(dict: TranslationKeys): string {
             [`${site}/`, dict.linkSite],
             [`${site}/research/`, dict.linkResearch],
             [`${site}/company/contact/`, dict.linkContact],
-            [X_URL, dict.linkX],
           ])}
         </div>
         <div class="footer-bottom">

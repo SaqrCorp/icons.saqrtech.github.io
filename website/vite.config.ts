@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { type Plugin, defineConfig } from "vite";
-import { ICONS_ORIGIN, PRODUCTS, REPO_URL, SAQR_TECH_ORIGIN, X_URL } from "./src/constants.js";
+import { ICONS_ORIGIN, PRODUCTS, REPO_URL, SAQR_TECH_ORIGIN } from "./src/constants.js";
 import { pageUrl, structuredData } from "./src/structured-data.js";
 
 const page = (file: string) => fileURLToPath(new URL(file, import.meta.url));
@@ -13,7 +13,6 @@ const ADDRESSES: Record<string, string> = {
   NOUR_ORIGIN: PRODUCTS.nour,
   SADIM_ORIGIN: PRODUCTS.sadim,
   SSHIELD_ORIGIN: PRODUCTS.sshield,
-  X_URL,
 };
 
 function withAddresses(text: string): string {

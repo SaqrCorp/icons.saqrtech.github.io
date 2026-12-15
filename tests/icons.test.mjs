@@ -189,6 +189,9 @@ test("link preview cards, site icons and page metadata", () => {
     for (const key of ["og:image:alt", "twitter:image:alt", "og:title", "og:description"]) {
       assert.ok(meta(key), `${file} has no ${key}`);
     }
+    // Saqr Tech has no X account: no twitter:site or twitter:creator.
+    assert.equal(meta("twitter:site"), undefined, file);
+    assert.equal(meta("twitter:creator"), undefined, file);
     // Hosts come only from src/constants.ts.
     assert.ok(!html.includes("sqr.workers.dev"), `${file} writes a host`);
   }
