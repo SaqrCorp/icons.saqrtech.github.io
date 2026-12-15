@@ -1,6 +1,9 @@
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { type Plugin, defineConfig } from "vite";
+import type { CatalogueCategory, Lang } from "./src/app-state.js";
 import { ICONS_ORIGIN, PRODUCTS, REPO_URL, SAQR_TECH_ORIGIN } from "./src/constants.js";
+import { renderShellMarkup } from "./src/shell.js";
 import { pageUrl, structuredData } from "./src/structured-data.js";
 
 const page = (file: string) => fileURLToPath(new URL(file, import.meta.url));
@@ -19,6 +22,36 @@ function withAddresses(text: string): string {
   return text.replace(/%([A-Z_]+)%/g, (match, key) => ADDRESSES[key] ?? match);
 }
 
+const fromRoot = (file: string) => fileURLToPath(new URL(`../${file}`, import.meta.url));
+const readJson = <T>(file: string): T => JSON.parse(fs.readFileSync(fromRoot(file), "utf8")) as T;
+
+/**
+ * The page as it reads before script runs: the shell from src/shell.ts with the
+ * counts from metadata/, and a sprite holding only the icons it draws. main.ts
+ * binds to it and fills the sprite with every icon once the catalogue loads.
+ */
+function staticShell(lang: Lang): string {
+  const categories = readJson<CatalogueCategory[]>("metadata/categories.json");
+  const total = readJson<unknown[]>("metadata/icons.json").length;
+  const markup = renderShellMarkup({
+    lang,
+    total,
+    categories,
+    category: "all",
+    query: "",
+    dark: false,
+    shortcutOn: true,
+  });
+  const ids = new Set(Array.from(markup.matchAll(/href="#saqr-([a-z0-9-]+)"/g), (m) => m[1]));
+  const symbols = Array.from(ids, (id) => {
+    const svg = fs.readFileSync(fromRoot(`icons/outline/${id}.svg`), "utf8");
+    const body = svg.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i)?.[1]?.trim() ?? "";
+    return `<symbol id="saqr-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter">${body}</symbol>`;
+  }).join("");
+  const sprite = `<svg id="saqr-sprite" aria-hidden="true" style="display:none">${symbols}</svg>`;
+  return `${sprite}<div id="app">${markup}</div>`;
+}
+
 function sitemap(): string {
   const alternates = [
     `    <xhtml:link rel="alternate" hreflang="en" href="${pageUrl("en")}" />`,
@@ -32,9 +65,9 @@ function sitemap(): string {
 }
 
 /**
- * Writes the addresses from src/constants.ts into the pages, adds each
- * indexed page's JSON-LD, and emits robots.txt and sitemap.xml, so the host
- * is written in one place.
+ * Writes the addresses from src/constants.ts into the pages, the static shell
+ * into each catalogue page, adds each indexed page's JSON-LD, and emits
+ * robots.txt and sitemap.xml, so the host is written in one place.
  */
 function siteMetadata(): Plugin {
   return {
@@ -47,7 +80,7 @@ function siteMetadata(): Plugin {
         if (ctx.filename.endsWith("404.html")) return out;
         const lang = /<html[^>]*\blang="ar"/.test(out) ? "ar" : "en";
         return {
-          html: out,
+          html: out.replace('<div id="app"></div>', () => staticShell(lang)),
           tags: [
             {
               tag: "script",

@@ -1,0 +1,217 @@
+// The catalogue site's shared Saqr Tech rules that a file can prove: search
+// that forgives, Arabic names for every category, one icon count everywhere,
+// copy without dashes or banned phrases, and stylesheets with 3:1 control
+// edges, a focus ring that is never removed and logical properties only.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import ts from "typescript";
+
+const ROOT = path.resolve(".");
+const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
+
+/** Loads a website module that has no imports, compiled from TypeScript. */
+async function loadTs(file) {
+  const { outputText } = ts.transpileModule(read(file), {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  });
+  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
+}
+
+const icons = JSON.parse(read("metadata/icons.json"));
+const categories = JSON.parse(read("metadata/categories.json"));
+
+test("search forgives case, plurals, separators, Arabic letter forms and digits", async () => {
+  const { matchesTerms, queryTerms, searchText } = await loadTs("website/src/search.ts");
+  const find = (query, ...parts) => matchesTerms(searchText(parts), queryTerms(query));
+
+  assert.ok(find("ARROW Down", "arrow-down"));
+  assert.ok(find("arrow_down", "arrow-down"));
+  assert.ok(find("down arrow", "arrow-down"), "word order does not matter");
+  assert.ok(find("batteries", "battery-full"));
+  assert.ok(find("boxes", "box"));
+  assert.ok(find("arrows", "arrow-up"));
+  assert.ok(!find("status", "stat"), "words ending in -us keep their s");
+  assert.ok(!find("arrow left", "arrow-right"), "every word must match");
+
+  // Arabic: hamza on alef, shadda and other marks, taa marbuta, alef maqsura.
+  assert.ok(find("الاسهم", "الأسهم"));
+  assert.ok(find("التنقل", "التنقّل"));
+  assert.ok(find("الصحه", "الصحة والطب"));
+  assert.ok(find("مستشفى", "مستشفي"));
+  // Arabic-Indic and Eastern Arabic-Indic digits.
+  assert.ok(find("dice ٣", "dice-3"));
+  assert.ok(find("dice ۳", "dice-3"));
+  assert.deepEqual(queryTerms("   "), []);
+});
+
+test("every category has an Arabic name", async () => {
+  const { CATEGORY_NAMES_AR } = await loadTs("website/src/i18n/categories.ts");
+  assert.deepEqual(
+    Object.keys(CATEGORY_NAMES_AR).sort(),
+    categories.map((category) => category.id).sort(),
+  );
+  for (const [id, name] of Object.entries(CATEGORY_NAMES_AR)) {
+    assert.match(name, /^[\u0600-\u06ff ]+$/, `${id} is not written in Arabic`);
+  }
+});
+
+// Files that state the icon or category count in words.
+const COUNT_FILES = [
+  "README.md",
+  "package.json",
+  "website/index.html",
+  "website/ar/index.html",
+  "website/src/i18n/en.ts",
+  "website/src/i18n/ar.ts",
+  ...fs
+    .readdirSync(path.join(ROOT, "packages"))
+    .flatMap((pkg) => [`packages/${pkg}/package.json`, `packages/${pkg}/README.md`])
+    .filter((file) => fs.existsSync(path.join(ROOT, file))),
+];
+
+test("one icon count and one category count on every page and package", () => {
+  const total = icons.length;
+  const western = total.toLocaleString("en-US");
+  const arabic = total.toLocaleString("ar-EG");
+  const categoryCount = categories.length;
+  const arabicCategories = categoryCount.toLocaleString("ar-EG");
+  for (const file of COUNT_FILES) {
+    const text = read(file);
+    for (const value of text.match(/\b\d{1,2},\d{3}\b/g) ?? []) {
+      assert.equal(value, western, `${file} gives ${value} icons; metadata has ${western}`);
+    }
+    for (const value of text.match(/[٠-٩]{1,2}٬[٠-٩]{3}/g) ?? []) {
+      assert.equal(value, arabic, `${file} gives ${value} icons; metadata has ${arabic}`);
+    }
+    for (const [, value] of text.matchAll(/\b(\d+) categories/g)) {
+      assert.equal(Number(value), categoryCount, `${file} gives ${value} categories`);
+    }
+    for (const [, value] of text.matchAll(/([٠-٩]+) تصنيف/g)) {
+      assert.equal(value, arabicCategories, `${file} gives ${value} categories`);
+    }
+  }
+});
+
+// Copy a visitor reads: the string catalogues, the pages and the READMEs.
+const COPY_FILES = [
+  "website/src/i18n/en.ts",
+  "website/src/i18n/ar.ts",
+  "website/src/i18n/categories.ts",
+  "website/index.html",
+  "website/ar/index.html",
+  "website/404.html",
+  ...COUNT_FILES.filter((file) => file.endsWith(".md")),
+];
+
+// .github/CONTRIBUTING.md, "Phrases we never write".
+const BANNED = [
+  /\bseamless(ly)?\b/i,
+  /\bempower/i,
+  /\bunlock/i,
+  /\belevate/i,
+  /\b(designed to|built for|crafted for)\b/i,
+  /\bwhether you('re| are)\b/i,
+  /\bat its core\b/i,
+  /\bnot just\b/i,
+  /\bmore than just\b/i,
+  /\byour \w+, your way\b/i,
+  /\b(save time|work smarter|boost productivity|peace of mind|effortless|everything you need|all in one place|like never before)\b/i,
+  /\b(meet|introducing|welcome to) \p{Lu}/u,
+  /\bin today's world\b/i,
+  /\b(powerful|cutting-edge|robust|intuitive|supercharge|harness|leverage|streamline|journey|dive in|next level|game-changing)\b/i,
+  /بسلاسة|يمكّنك|أطلق العنان|ارتقِ ب|مصمَّم ل|صُمِّم خصيصًا|سواء كنت|في جوهره|ليس مجرد|بطريقتك|تجربة فريدة|بكل سهولة|كل ما تحتاجه|عالم من|اكتشف/,
+];
+
+test("copy has no em or en dash and no banned phrase", () => {
+  for (const file of COPY_FILES) {
+    const text = read(file);
+    assert.doesNotMatch(text, /[\u2013\u2014]/, `${file} has an em or en dash`);
+    for (const pattern of BANNED) {
+      assert.doesNotMatch(text, pattern, `${file} matches ${pattern}`);
+    }
+  }
+});
+
+/** Hex values of each custom property in a rule block. */
+function tokens(css, selector) {
+  const block = css.match(new RegExp(`${selector}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+  return Object.fromEntries(
+    Array.from(block.matchAll(/(--[\w-]+):\s*(#[0-9a-f]{6})/gi), ([, k, v]) => [k, v]),
+  );
+}
+
+function contrast(a, b) {
+  const lum = (hex) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const STYLESHEETS = ["website/src/styles/app.css", "website/src/styles/not-found.css"];
+
+test("control edges are 3:1 against every surface, light and dark", () => {
+  const css = read("website/src/styles/tokens.css");
+  const light = tokens(css, ":root");
+  const dark = { ...light, ...tokens(css, "html\\.dark") };
+  for (const [theme, t] of [
+    ["light", light],
+    ["dark", dark],
+  ]) {
+    for (const surface of ["--bg", "--bg-elev", "--bg-muted"]) {
+      const ratio = contrast(t["--line-strong"], t[surface]);
+      assert.ok(ratio >= 3, `${theme} --line-strong on ${surface} is ${ratio.toFixed(2)}:1`);
+    }
+    const band = contrast(t["--band-ink-line"], t["--band-ink"]);
+    assert.ok(band >= 3, `${theme} --band-ink-line on the band is ${band.toFixed(2)}:1`);
+  }
+
+  // Fields, chips and outlined buttons draw their edge with those tokens.
+  const app = read("website/src/styles/app.css");
+  for (const selector of ["btn-secondary", "chip", "color-input"]) {
+    const rules = Array.from(app.matchAll(new RegExp(`^\\.${selector} \\{([^}]*)\\}`, "gm")));
+    assert.ok(
+      rules.some(([, body]) => /border(-color)?: (1px solid )?var\(--line-strong\)/.test(body)),
+      `.${selector} has no --line-strong edge`,
+    );
+  }
+  assert.match(
+    app,
+    /\.search-input,\s*\.category-select \{[^}]*border: 1px solid var\(--line-strong\)/,
+  );
+  assert.match(app, /\.band-ink \.btn-secondary \{\s*border-color: var\(--band-ink-line\)/);
+});
+
+test("stylesheets keep the focus ring, use logical properties and give Arabic room", () => {
+  for (const file of STYLESHEETS) {
+    const css = read(file);
+    assert.doesNotMatch(css, /outline:\s*(none|0)\b/, `${file} removes the focus ring`);
+    assert.doesNotMatch(
+      css,
+      /(?:^|[\s;{])(?:left|right|(?:margin|padding|border)-(?:left|right)|top|bottom)\s*:/m,
+      `${file} uses a physical property`,
+    );
+    assert.doesNotMatch(css, /text-align:\s*(left|right)/, `${file} aligns physically`);
+  }
+  const app = read("website/src/styles/app.css");
+  assert.match(app, /:focus-visible \{\s*outline: 2px solid/);
+  assert.match(app, /@media \(pointer: coarse\)/, "phone targets reach 44 px");
+
+  const t = read("website/src/styles/tokens.css");
+  const value = (name) => Number(t.match(new RegExp(`${name}:\\s*([\\d.]+)`))?.[1]);
+  assert.ok(value("--leading-loose") >= 1.7 && value("--leading-loose") <= 1.8);
+  assert.ok(value("--leading-ar-heading") >= 1.6);
+});
+
+test("the search shortcut reads the physical key and can be turned off", () => {
+  const main = read("website/src/main.ts");
+  assert.match(main, /e\.code === "Slash"/);
+  assert.match(main, /state\.shortcutOn/);
+  assert.match(read("website/src/shell.ts"), /id="shortcut-toggle"/);
+});

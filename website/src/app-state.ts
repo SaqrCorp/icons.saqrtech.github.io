@@ -40,4 +40,6 @@ export const state = {
   activeSnippet: "cdn" as SnippetKind,
   catalogue: null as CatalogueData | null,
   lastFocused: null as HTMLElement | null,
+  /** Whether "/" moves focus to search; a setting in the footer turns it off (WCAG 2.1.4). */
+  shortcutOn: true,
 };
