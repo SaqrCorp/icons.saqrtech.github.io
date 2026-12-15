@@ -8,6 +8,13 @@ import { type CatalogueData, type CatalogueIcon, PAGE_SIZE, state } from "./app-
 import { ICONS_ORIGIN, ogImagePath } from "./constants.js";
 import { CATEGORY_NAMES_AR } from "./i18n/categories.js";
 import type { TranslationKeys } from "./i18n/en.js";
+import {
+  bindMenu,
+  bindThemeButton,
+  closeMenuOnEscape,
+  rememberLanguage,
+  setMenuOpen,
+} from "./chrome.js";
 import { closeModal, renderModal } from "./icon-dialog.js";
 import { matchesTerms, normalizeText, queryTerms, searchText } from "./search.js";
 import {
@@ -162,14 +169,6 @@ function setQuery(root: HTMLElement, query: string): void {
   renderGrid(root);
 }
 
-function setMenuOpen(root: HTMLElement, open: boolean): void {
-  const header = root.querySelector<HTMLElement>(".site-header");
-  const button = root.querySelector<HTMLButtonElement>("#menu-btn");
-  if (!header || !button) return;
-  header.classList.toggle("menu-open", open);
-  button.setAttribute("aria-expanded", String(open));
-}
-
 function updateDocumentMetadata(dict: TranslationKeys): void {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
@@ -214,14 +213,6 @@ function shellContext(): ShellContext {
     dark: document.documentElement.classList.contains("dark"),
     shortcutOn: state.shortcutOn,
   };
-}
-
-function rememberLanguage(lang: string): void {
-  try {
-    localStorage.setItem("lang", lang);
-  } catch {
-    // ignore storage errors
-  }
 }
 
 function switchLanguage(root: HTMLElement, origin: string): void {
@@ -276,31 +267,8 @@ function bindShell(root: HTMLElement): void {
     });
   }
 
-  const themeButton = root.querySelector<HTMLButtonElement>("#btn-theme");
-  themeButton?.setAttribute(
-    "aria-pressed",
-    String(document.documentElement.classList.contains("dark")),
-  );
-  themeButton?.addEventListener("click", () => {
-    const isDark = document.documentElement.classList.toggle("dark");
-    themeButton.setAttribute("aria-pressed", String(isDark));
-    try {
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    } catch {
-      // ignore storage errors
-    }
-    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-      meta.setAttribute("content", isDark ? "#14171d" : "#ffffff");
-    }
-  });
-
-  const menuButton = root.querySelector<HTMLButtonElement>("#menu-btn");
-  menuButton?.addEventListener("click", () => {
-    setMenuOpen(root, menuButton.getAttribute("aria-expanded") !== "true");
-  });
-  for (const link of root.querySelectorAll<HTMLAnchorElement>(".nav-link")) {
-    link.addEventListener("click", () => setMenuOpen(root, false));
-  }
+  bindThemeButton(root);
+  bindMenu(root);
 
   const searchInput = root.querySelector<HTMLInputElement>("#search-input");
   if (searchInput && searchInput.value !== state.query) searchInput.value = state.query;
@@ -410,11 +378,7 @@ async function init(): Promise<void> {
         closeModal(root, t);
         return;
       }
-      const menuButton = root.querySelector<HTMLButtonElement>("#menu-btn");
-      if (menuButton?.getAttribute("aria-expanded") === "true") {
-        setMenuOpen(root, false);
-        menuButton.focus();
-      }
+      closeMenuOnEscape(root);
       return;
     }
 

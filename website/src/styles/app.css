@@ -565,6 +565,18 @@ html.dark .icon-sun {
   gap: var(--space-12);
 }
 
+/* The endorsement over the product name, as the Saqr Tech products carry it. */
+.hero-by a {
+  display: inline-flex;
+  min-block-size: 1.5rem;
+  align-items: center;
+}
+
+.hero-by a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .hero-headline {
   max-inline-size: 14ch;
   font-size: var(--text-5xl);
@@ -1083,12 +1095,46 @@ html[lang="ar"] .hero-fact dd {
 
 @media (min-width: 64rem) {
   .footer-grid {
-    grid-template-columns: minmax(0, 2fr) repeat(6, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
   }
 
   .footer-brand {
     grid-column: auto;
   }
+}
+
+.footer-contact {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-email {
+  display: inline-flex;
+  min-block-size: 1.5rem;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.footer-email:hover {
+  color: var(--gold-text);
+}
+
+/* A release status beside a product name, as on the Saqr Tech site. */
+.footer-badge {
+  margin-inline-start: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
 }
 
 .footer-col-title {
@@ -1592,5 +1638,132 @@ html[lang="ar"] .control-row strong {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ── Legal page ── */
+
+.legal-layout {
+  display: grid;
+  gap: var(--space-10) var(--space-16);
+}
+
+.legal-updated {
+  margin-block-start: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.legal-toc-title {
+  margin-block-end: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.legal-toc ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-toc a {
+  display: inline-flex;
+  min-block-size: 1.5rem;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.legal-toc a:hover {
+  color: var(--text);
+}
+
+.legal-body {
+  display: grid;
+  max-inline-size: 44rem;
+  gap: var(--space-12);
+}
+
+.legal-body section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.legal-body h2 {
+  font-size: var(--text-2xl);
+}
+
+.legal-body h3 {
+  margin-block-start: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.legal-body p {
+  color: var(--text-muted);
+}
+
+.legal-body a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-body a:hover {
+  color: var(--gold-text);
+}
+
+.legal-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.legal-table :is(th, td) {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.legal-table thead th {
+  background: var(--bg-muted);
+  font-weight: 600;
+}
+
+.legal-table tbody th {
+  inline-size: 55%;
+  font-weight: 500;
+}
+
+.legal-credit {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border-inline-start: 2px solid var(--gold);
+  background: var(--bg-elev);
+  overflow-wrap: anywhere;
+}
+
+.legal-body .legal-credit p {
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 60rem) {
+  .legal-layout {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+
+  .legal-head {
+    grid-column: 1 / -1;
+  }
+
+  .legal-toc {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-8));
+    align-self: start;
   }
 }

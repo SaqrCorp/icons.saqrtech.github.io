@@ -122,7 +122,7 @@ For an icon-only button, put the label on the button (`aria-label="Search"`). Fo
 icons/outline/    Canonical SVG sources, one file per icon (the source of truth)
 metadata/         Icon records, categories, tags and font codepoints
 packages/         @saqr-tech/icons (core), icons-react, icons-svelte and saqr-icons (SVG strings)
-website/          The catalogue at icons.saqrcorp.tech (Vite, TypeScript)
+website/          The catalogue at icons.saqrcorp.tech and its legal page, /legal/ (Vite, TypeScript)
 worker/           The Worker script that serves the catalogue's two pages
 site.config.json  The one place for the catalogue's address, the contact email, the operator's name and the Saqr Tech product links
 scripts/          Validation, SVG optimization, font and archive builds
@@ -174,4 +174,4 @@ When you redistribute the icons, keep `LICENSE-LUCIDE` and `NOTICE` with them an
 
 > Icons by [Saqr Icons](https://icons.saqrcorp.tech/), based on [Lucide](https://lucide.dev/) and [Feather](https://feathericons.com/). Licensed under ISC, MIT and CC BY 4.0.
 
-More in [NOTICE](NOTICE) and [docs/LICENSING.md](docs/LICENSING.md).
+More in [NOTICE](NOTICE), [docs/LICENSING.md](docs/LICENSING.md) and on the catalogue's [legal page](https://icons.saqrcorp.tech/legal/).

@@ -121,9 +121,16 @@ test("website build outputs exist", () => {
 
   // The Vite plugin writes the addresses from src/constants.ts, the JSON-LD,
   // robots.txt and sitemap.xml.
-  for (const page of ["index.html", "ar/index.html", "404.html"]) {
+  for (const page of ["index.html", "ar/index.html", "404.html", "legal/index.html", "ar/legal/index.html"]) {
     const html = fs.readFileSync(path.join(ROOT, "website/dist", page), "utf8");
     assert.ok(!/%[A-Z_]+%/.test(html), `${page} has an address placeholder left`);
+  }
+  // The legal page reads without script: the build writes its text and footer.
+  for (const page of ["legal/index.html", "ar/legal/index.html"]) {
+    const html = fs.readFileSync(path.join(ROOT, "website/dist", page), "utf8");
+    for (const part of ['id="license"', 'id="privacy"', 'id="trademarks"', 'id="security"']) {
+      assert.ok(html.includes(part), `${page} has no ${part}`);
+    }
   }
   for (const page of ["index.html", "ar/index.html"]) {
     const html = fs.readFileSync(path.join(ROOT, "website/dist", page), "utf8");
@@ -153,8 +160,9 @@ test("website build outputs exist", () => {
   const robots = fs.readFileSync(path.join(ROOT, "website/dist/robots.txt"), "utf8");
   assert.match(robots, /^Sitemap: https:\/\/\S+\/sitemap\.xml$/m);
   const sitemap = fs.readFileSync(path.join(ROOT, "website/dist/sitemap.xml"), "utf8");
-  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 2);
-  assert.equal((sitemap.match(/hreflang="ar"/g) ?? []).length, 2);
+  // The catalogue and the legal page, each in English and Arabic.
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 4);
+  assert.equal((sitemap.match(/hreflang="ar"/g) ?? []).length, 4);
 });
 
 /** Width, height and whether a PNG can be transparent, from its header. */
@@ -197,6 +205,8 @@ test("link preview cards, site icons and page metadata", () => {
   const pages = [
     ["website/index.html", "en", "en_US", "ar_AR"],
     ["website/ar/index.html", "ar", "ar_AR", "en_US"],
+    ["website/legal/index.html", "en", "en_US", "ar_AR"],
+    ["website/ar/legal/index.html", "ar", "ar_AR", "en_US"],
   ];
   for (const [file, lang, locale, alternate] of pages) {
     const html = fs.readFileSync(path.join(ROOT, file), "utf8");

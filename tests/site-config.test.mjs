@@ -102,6 +102,8 @@ test("no file claims a registered company", () => {
     "LICENSE-MIT",
     "website/index.html",
     "website/ar/index.html",
+    "website/legal/index.html",
+    "website/ar/legal/index.html",
     "website/404.html",
     ...textFiles("docs"),
     ...textFiles(".github"),
