@@ -2,12 +2,23 @@
 
 Tree-shakeable Svelte components for the Saqr Icons collection.
 
-> This package is prepared for public npm distribution but has not been published yet.
+> Not on npm yet, so `npm install @saqr-tech/icons-svelte` fails. Build the package from the repository and install the file, as below.
 
 ## Install
 
+You need Node 22.13 or newer and pnpm 11 (`corepack enable` gives you the version the repository asks for).
+
 ```bash
-npm install @saqr-tech/icons-svelte
+git clone https://github.com/SaqrCorp/icons.saqrtech.github.io.git saqr-icons
+cd saqr-icons
+pnpm install
+pnpm --filter @saqr-tech/icons-svelte pack --pack-destination ..
+```
+
+That writes `saqr-tech-icons-svelte-1.0.0.tgz` next to the clone. Install it in your project by its path:
+
+```bash
+npm install ../saqr-tech-icons-svelte-1.0.0.tgz
 ```
 
 Svelte 4 or newer is required.

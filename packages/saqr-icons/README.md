@@ -2,12 +2,23 @@
 
 The 2,055 SVG files of [Saqr Icons](https://icons.saqrcorp.tech/), published by Saqr Tech, with an ESM module that maps each icon ID to its SVG markup. No framework and no dependencies.
 
-> This package is ready to publish but is not on npm yet.
+> Not on npm yet, so `npm install saqr-icons` fails. Build the package from the repository and install the file, as below.
 
 ## Install
 
+You need Node 22.13 or newer and pnpm 11 (`corepack enable` gives you the version the repository asks for).
+
 ```bash
-npm install saqr-icons
+git clone https://github.com/SaqrCorp/icons.saqrtech.github.io.git saqr-icons
+cd saqr-icons
+pnpm install
+pnpm --filter saqr-icons pack --pack-destination ..
+```
+
+That writes `saqr-icons-1.0.0.tgz` next to the clone. Install it in your project by its path:
+
+```bash
+npm install ../saqr-icons-1.0.0.tgz
 ```
 
 ## Use

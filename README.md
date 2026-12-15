@@ -81,7 +81,7 @@ An icon loaded through `<img>` does not inherit `currentColor`. Inline the SVG m
 
 ### Packages
 
-`packages/` holds React and Svelte components and `saqr-icons`, a map from icon ID to SVG markup. None of them is on npm. Their APIs are in [docs/USAGE.md](docs/USAGE.md) and [packages/saqr-icons/README.md](packages/saqr-icons/README.md).
+`packages/` holds `@saqr-tech/icons` (SVG files, metadata and an SVG renderer), React and Svelte components, and `saqr-icons`, a map from icon ID to SVG markup. None of them is on npm. Each README says how to build its tarball with `pnpm --filter <name> pack` and install that file: [core](packages/core/README.md), [React](packages/react/README.md), [Svelte](packages/svelte/README.md), [saqr-icons](packages/saqr-icons/README.md). [docs/USAGE.md](docs/USAGE.md) has examples.
 
 ## Use offline
 
