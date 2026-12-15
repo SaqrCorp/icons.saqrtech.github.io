@@ -52,7 +52,9 @@ export interface TranslationKeys {
   showingCount: string;
   loadMore: string;
   emptyTitle: string;
+  emptyQuery: string;
   emptyDesc: string;
+  askForIcon: string;
   clearFilters: string;
   closeModal: string;
   sizeLabel: string;
@@ -102,6 +104,7 @@ export interface TranslationKeys {
   productSshield: string;
   copyright: string;
   loadError: string;
+  retry: string;
   loadingIcons: string;
   noScript: string;
   shortcutToggle: string;
@@ -170,7 +173,9 @@ export const en: TranslationKeys = {
   showingCount: "Showing {shown} of {total} icons",
   loadMore: "Load more icons",
   emptyTitle: "No icons match your filter",
+  emptyQuery: "No icons match “{query}”",
   emptyDesc: "Try a different keyword or reset the category filter.",
+  askForIcon: "Ask for an icon",
   clearFilters: "Clear filters",
   closeModal: "Close preview",
   sizeLabel: "Size",
@@ -221,7 +226,8 @@ export const en: TranslationKeys = {
   productSadim: "Sadim",
   productSshield: "SShield",
   copyright: "© {year} {operator}",
-  loadError: "The icon catalogue could not be loaded. Check your connection and reload the page.",
+  loadError: "The icon catalogue could not be loaded. Check your connection and try again.",
+  retry: "Try again",
   loadingIcons: "Loading icons…",
   noScript:
     "Search and preview run in JavaScript, which is off in this browser. Every icon is in the ZIP as its own SVG file.",

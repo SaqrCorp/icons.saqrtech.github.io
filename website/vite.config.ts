@@ -2,7 +2,13 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { type Plugin, defineConfig } from "vite";
 import type { CatalogueCategory, Lang } from "./src/app-state.js";
-import { ICONS_ORIGIN, PRODUCTS, REPO_URL, SAQR_TECH_ORIGIN } from "./src/constants.js";
+import {
+  CONTACT_EMAIL,
+  ICONS_ORIGIN,
+  PRODUCTS,
+  REPO_URL,
+  SAQR_TECH_ORIGIN,
+} from "./src/constants.js";
 import { renderShellMarkup } from "./src/shell.js";
 import { pageUrl, structuredData } from "./src/structured-data.js";
 
@@ -99,6 +105,54 @@ function siteMetadata(): Plugin {
         source: `User-agent: *\nAllow: /\n\nSitemap: ${ICONS_ORIGIN}/sitemap.xml\n`,
       });
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap() });
+      this.emitFile({ type: "asset", fileName: ".well-known/security.txt", source: securityTxt() });
+    },
+  };
+}
+
+/**
+ * RFC 9116 security contact: private reports go through GitHub, as
+ * .github/SECURITY.md says, or by email. Renew Expires before it passes.
+ */
+function securityTxt(): string {
+  return [
+    `Contact: ${REPO_URL}/security/advisories/new`,
+    `Contact: mailto:${CONTACT_EMAIL}`,
+    "Expires: 2027-12-01T00:00:00.000Z",
+    "Preferred-Languages: en, ar",
+    `Canonical: ${ICONS_ORIGIN}/.well-known/security.txt`,
+    `Policy: ${REPO_URL}/security/policy`,
+    "",
+  ].join("\n");
+}
+
+/**
+ * The Arabic page preloads the Cairo files its first screen draws with. Late,
+ * they rewrapped the hero title and pushed the icon showcase down (Lighthouse
+ * mobile, 15 December 2026: CLS 0.19). The names are hashed, so they are read
+ * from the bundle.
+ */
+function arabicFontPreload(): Plugin {
+  return {
+    name: "saqr-arabic-font-preload",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        if (!ctx.bundle || !/<html[^>]*\blang="ar"/.test(html)) return html;
+        return Object.keys(ctx.bundle)
+          .filter((file) => /\/cairo-(arabic|latin)-(400|700)-normal-[\w-]+\.woff2$/.test(file))
+          .map((file) => ({
+            tag: "link",
+            attrs: {
+              rel: "preload",
+              href: `/${file}`,
+              as: "font",
+              type: "font/woff2",
+              crossorigin: true,
+            },
+            injectTo: "head-prepend" as const,
+          }));
+      },
     },
   };
 }
@@ -107,7 +161,7 @@ export default defineConfig({
   // Absolute asset paths: the same files are served at /, /ar/ and, for the
   // 404 page, at whatever address was mistyped.
   base: "/",
-  plugins: [siteMetadata()],
+  plugins: [siteMetadata(), arabicFontPreload()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

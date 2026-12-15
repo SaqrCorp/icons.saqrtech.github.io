@@ -69,9 +69,18 @@ function renderGrid(root: HTMLElement): void {
 
   const countEl = root.querySelector<HTMLElement>("#results-count");
   if (countEl) {
-    countEl.textContent = dict.showingCount
-      .replace("{shown}", formatNumber(visible.length, state.lang))
-      .replace("{total}", formatNumber(filtered.length, state.lang));
+    // With nothing to show, the line says what found nothing; the empty state
+    // under it offers the ways out. The query is isolated (FSI, PDI) so Latin
+    // in an Arabic line, or the reverse, keeps the quotes in place.
+    const query = state.query.trim();
+    countEl.textContent =
+      filtered.length === 0
+        ? query
+          ? dict.emptyQuery.replace("{query}", () => `\u2068${query}\u2069`)
+          : dict.emptyTitle
+        : dict.showingCount
+            .replace("{shown}", formatNumber(visible.length, state.lang))
+            .replace("{total}", formatNumber(filtered.length, state.lang));
   }
 
   const gridEl = root.querySelector<HTMLElement>("#icon-grid");
@@ -423,17 +432,46 @@ async function init(): Promise<void> {
     search.focus();
   });
 
+  root.querySelector<HTMLButtonElement>("#retry-btn")?.addEventListener("click", (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    if (btn.getAttribute("aria-disabled") === "true") return;
+    void loadCatalogue(root, params);
+  });
+  await loadCatalogue(root, params);
+}
+
+/**
+ * Fetches the catalogue and draws the grid. On failure the count line says so
+ * and a retry button appears under it, so a dropped connection costs a click,
+ * not a reload.
+ */
+async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promise<void> {
+  const countEl = root.querySelector<HTMLElement>("#results-count");
+  const retryEl = root.querySelector<HTMLButtonElement>("#retry-btn");
+  // Stays visible while a retry is pending, so a keyboard user keeps focus on it.
+  retryEl?.setAttribute("aria-disabled", "true");
+  if (countEl) {
+    countEl.textContent = t().loadingIcons;
+    countEl.classList.remove("load-error");
+  }
   try {
     const catalogueRes = await fetch("/generated/catalogue.json");
     if (!catalogueRes.ok) throw new Error(`HTTP ${catalogueRes.status}`);
     state.catalogue = (await catalogueRes.json()) as CatalogueData;
   } catch {
-    const countEl = root.querySelector<HTMLElement>("#results-count");
     if (countEl) {
       countEl.textContent = t().loadError;
       countEl.classList.add("load-error");
     }
+    if (retryEl) {
+      retryEl.removeAttribute("aria-disabled");
+      retryEl.hidden = false;
+    }
     return;
+  }
+  if (retryEl) {
+    retryEl.removeAttribute("aria-disabled");
+    retryEl.hidden = true;
   }
 
   indexCatalogue(state.catalogue);
