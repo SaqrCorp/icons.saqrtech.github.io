@@ -8,4 +8,4 @@ None of `LICENSE-CC-BY-4.0` (covering Saqr Tech's modifications to the icon artw
 2. Redistribute modified or unmodified icons under a name or brand presentation that suggests the derivative work is an official Saqr Tech release.
 3. Register domain names, package scopes, or social handles confusingly similar to Saqr Tech marks.
 
-Permitted attribution of the icon collection (for example, *"Icons provided by Saqr Icons (https://icons.sqr.workers.dev/), based on Lucide and Feather, licensed under ISC, MIT and CC BY 4.0"*) does not constitute trademark endorsement.
+Permitted attribution of the icon collection (for example, *"Icons provided by Saqr Icons (https://icons.saqrcorp.tech/), based on Lucide and Feather, licensed under ISC, MIT and CC BY 4.0"*) does not constitute trademark endorsement.

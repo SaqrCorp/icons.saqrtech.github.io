@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://icons.sqr.workers.dev/">
+  <a href="https://icons.saqrcorp.tech/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="website/public/brand/lockup-reversed.svg">
       <img src="website/public/brand/lockup.svg" alt="Saqr Tech" width="180">
@@ -16,9 +16,9 @@
 </p>
 
 <p align="center">
-  <a href="https://icons.sqr.workers.dev/"><strong>Browse the catalogue</strong></a> ·
-  <a href="https://icons.sqr.workers.dev/generated/saqr-icons-all.zip">Download all SVGs</a> ·
-  <a href="https://saqrtech.sqr.workers.dev/">Saqr Tech</a>
+  <a href="https://icons.saqrcorp.tech/"><strong>Browse the catalogue</strong></a> ·
+  <a href="https://icons.saqrcorp.tech/generated/saqr-icons-all.zip">Download all SVGs</a> ·
+  <a href="https://saqrcorp.tech/">Saqr Tech</a>
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@
 | Origin | A restyled derivative of [Lucide](https://lucide.dev/) |
 | License | Icons ISC (Lucide) and MIT (Feather), Saqr Tech changes CC BY 4.0, code MIT ([details](#license)) |
 
-Icon IDs are kebab-case and match the file names, for example `search`, `map-pin` or `file-text`. Find any icon in the [catalogue](https://icons.sqr.workers.dev/), where you can preview its size, stroke and color and copy the SVG or a usage snippet.
+Icon IDs are kebab-case and match the file names, for example `search`, `map-pin` or `file-text`. Find any icon in the [catalogue](https://icons.saqrcorp.tech/), where you can preview its size, stroke and color and copy the SVG or a usage snippet.
 
 ## Quick start
 
@@ -48,7 +48,7 @@ Icon IDs are kebab-case and match the file names, for example `search`, `map-pin
 Add the stylesheet once in your page's `<head>`, then place icons by class. The icon ID follows `saqr-icon-`:
 
 ```html
-<link rel="stylesheet" href="https://icons.sqr.workers.dev/generated/saqr-icons.css">
+<link rel="stylesheet" href="https://icons.saqrcorp.tech/generated/saqr-icons.css">
 
 <i class="saqr-icon saqr-icon-search" aria-hidden="true"></i>
 ```
@@ -60,7 +60,7 @@ The same classes work in React (`className`) and Svelte once the stylesheet is i
 Download the archive and extract it into your app's static assets, for example `public/saqr-icons/`. It holds every icon under `svg/outline/`, the metadata, and the license files.
 
 ```bash
-curl -L "https://icons.sqr.workers.dev/generated/saqr-icons-all.zip" -o saqr-icons-all.zip
+curl -L "https://icons.saqrcorp.tech/generated/saqr-icons-all.zip" -o saqr-icons-all.zip
 ```
 
 ```html
@@ -71,7 +71,7 @@ An icon loaded through `<img>` does not inherit `currentColor`. Inline the SVG m
 
 ### SVG sprite
 
-[saqr-sprite.svg](https://icons.sqr.workers.dev/generated/saqr-sprite.svg) holds every icon as a `<symbol>` with the ID `saqr-<icon-id>`. Browsers only follow `<use>` to a file on the same origin, so serve the sprite from your own site:
+[saqr-sprite.svg](https://icons.saqrcorp.tech/generated/saqr-sprite.svg) holds every icon as a `<symbol>` with the ID `saqr-<icon-id>`. Browsers only follow `<use>` to a file on the same origin, so serve the sprite from your own site:
 
 ```html
 <svg width="24" height="24" aria-hidden="true">
@@ -97,7 +97,7 @@ public/
         └── saqr-icons.ttf
 ```
 
-Files: [saqr-icons.css](https://icons.sqr.workers.dev/generated/saqr-icons.css) · [WOFF2](https://icons.sqr.workers.dev/generated/fonts/saqr-icons.woff2) · [WOFF](https://icons.sqr.workers.dev/generated/fonts/saqr-icons.woff) · [TTF](https://icons.sqr.workers.dev/generated/fonts/saqr-icons.ttf)
+Files: [saqr-icons.css](https://icons.saqrcorp.tech/generated/saqr-icons.css) · [WOFF2](https://icons.saqrcorp.tech/generated/fonts/saqr-icons.woff2) · [WOFF](https://icons.saqrcorp.tech/generated/fonts/saqr-icons.woff) · [TTF](https://icons.saqrcorp.tech/generated/fonts/saqr-icons.ttf)
 
 ```html
 <link rel="stylesheet" href="/generated/saqr-icons.css">
@@ -122,7 +122,7 @@ For an icon-only button, put the label on the button (`aria-label="Search"`). Fo
 icons/outline/    Canonical SVG sources, one file per icon (the source of truth)
 metadata/         Icon records, categories, tags and font codepoints
 packages/         @saqr-tech/icons (core), icons-react, icons-svelte and saqr-icons (SVG strings)
-website/          The catalogue at icons.sqr.workers.dev (Vite, TypeScript)
+website/          The catalogue at icons.saqrcorp.tech (Vite, TypeScript)
 worker/           The Worker script that serves the catalogue's two pages
 site.config.json  The one place for the catalogue's address, the contact email, the operator's name and the Saqr Tech product links
 scripts/          Validation, SVG optimization, font and archive builds
@@ -172,6 +172,6 @@ Report a security problem privately as described in [SECURITY.md](.github/SECURI
 
 When you redistribute the icons, keep `LICENSE-LUCIDE` and `NOTICE` with them and credit both projects, for example:
 
-> Icons by [Saqr Icons](https://icons.sqr.workers.dev/), based on [Lucide](https://lucide.dev/) and [Feather](https://feathericons.com/). Licensed under ISC, MIT and CC BY 4.0.
+> Icons by [Saqr Icons](https://icons.saqrcorp.tech/), based on [Lucide](https://lucide.dev/) and [Feather](https://feathericons.com/). Licensed under ISC, MIT and CC BY 4.0.
 
 More in [NOTICE](NOTICE) and [docs/LICENSING.md](docs/LICENSING.md).

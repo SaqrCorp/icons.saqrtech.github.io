@@ -3,11 +3,11 @@ import { fileURLToPath } from "node:url";
 import { type Plugin, defineConfig } from "vite";
 import type { CatalogueCategory, Lang } from "./src/app-state.js";
 import {
-  CONTACT_EMAIL,
   ICONS_ORIGIN,
   PRODUCTS,
   REPO_URL,
   SAQR_TECH_ORIGIN,
+  SECURITY_EMAIL,
 } from "./src/constants.js";
 import { renderShellMarkup } from "./src/shell.js";
 import { pageUrl, structuredData } from "./src/structured-data.js";
@@ -117,7 +117,7 @@ function siteMetadata(): Plugin {
 function securityTxt(): string {
   return [
     `Contact: ${REPO_URL}/security/advisories/new`,
-    `Contact: mailto:${CONTACT_EMAIL}`,
+    `Contact: mailto:${SECURITY_EMAIL}`,
     "Expires: 2027-12-01T00:00:00.000Z",
     "Preferred-Languages: en, ar",
     `Canonical: ${ICONS_ORIGIN}/.well-known/security.txt`,

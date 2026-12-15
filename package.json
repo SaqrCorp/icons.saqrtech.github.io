@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Source for Saqr Icons, a set of 2,055 interface icons published by Saqr Tech, based on Lucide: SVG files, metadata, packages, icon font and catalogue.",
-  "homepage": "https://icons.sqr.workers.dev/",
+  "homepage": "https://icons.saqrcorp.tech/",
   "repository": {
     "type": "git",
     "url": "https://github.com/SaqrCorp/icons.saqrtech.github.io.git"

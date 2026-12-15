@@ -16,7 +16,7 @@ Report it privately through GitHub:
    ([direct link](https://github.com/SaqrCorp/icons.saqrtech.github.io/security/advisories/new)).
 3. Fill in the advisory form.
 
-If you cannot use GitHub, email **saqrcorp@gmail.com** with "SECURITY" in the
+If you cannot use GitHub, email **security@saqrcorp.tech** with "SECURITY" in the
 subject line.
 
 Include what the problem is and its impact, the affected package version or
