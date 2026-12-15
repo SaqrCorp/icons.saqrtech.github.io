@@ -74,8 +74,10 @@ function downloadIconSvg(icon: CatalogueIcon): void {
 function svgToJsx(svg: string): string {
   return svg
     .replace("<svg ", '<svg aria-hidden="true" ')
-    .replace(/ ((?!aria-|data-)[a-z]+(?:-[a-z]+)+)=/g, (_, name: string) =>
-      ` ${name.replace(/-([a-z])/g, (__, letter: string) => letter.toUpperCase())}=`,
+    .replace(
+      / ((?!aria-|data-)[a-z]+(?:-[a-z]+)+)=/g,
+      (_, name: string) =>
+        ` ${name.replace(/-([a-z])/g, (__, letter: string) => letter.toUpperCase())}=`,
     )
     .replace(/></g, ">\n  <")
     .replace(/\n {2}<\/svg>$/, "\n</svg>");
@@ -111,7 +113,8 @@ function syncColorControl(root: HTMLElement, dict: TranslationKeys): void {
   if (label) label.textContent = state.previewColor || dict.colorInherit;
   const input = root.querySelector<HTMLInputElement>("#ctrl-color");
   const preview = root.querySelector<HTMLElement>("#preview-box");
-  if (input && preview && !state.previewColor) input.value = rgbToHex(getComputedStyle(preview).color);
+  if (input && preview && !state.previewColor)
+    input.value = rgbToHex(getComputedStyle(preview).color);
 }
 
 function isPreviewBg(value: string | undefined): value is PreviewBg {

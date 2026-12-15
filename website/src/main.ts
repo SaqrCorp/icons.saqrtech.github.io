@@ -93,7 +93,13 @@ function getFilteredIcons(): CatalogueIcon[] {
       continue;
     }
     const tier =
-      entry.id === exact ? 0 : matchesTerms(entry.id, terms) ? 1 : matchesTerms(entry.own, terms) ? 2 : 3;
+      entry.id === exact
+        ? 0
+        : matchesTerms(entry.id, terms)
+          ? 1
+          : matchesTerms(entry.own, terms)
+            ? 2
+            : 3;
     ranked.push([tier * 100 + (tier === 3 ? entry.id.split(" ").length : 0), ic]);
   }
   return ranked.sort((a, b) => a[0] - b[0]).map(([, ic]) => ic);

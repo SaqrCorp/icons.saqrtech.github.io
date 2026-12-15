@@ -50,13 +50,17 @@ test("synonyms find icons by what they do, not only by their ID", async () => {
   const { matchesTerms, queryTerms, searchText } = await loadTs("website/src/search.ts");
   const { icons: synonyms } = JSON.parse(read("metadata/search-tags.json"));
   const ids = new Set(icons.map((ic) => ic.id));
-  for (const id of Object.keys(synonyms)) assert.ok(ids.has(id), `search-tags.json names ${id}, not an icon`);
+  for (const id of Object.keys(synonyms))
+    assert.ok(ids.has(id), `search-tags.json names ${id}, not an icon`);
 
   const byId = new Map(icons.map((ic) => [ic.id, ic]));
   const found = (query) =>
     icons
       .filter((ic) =>
-        matchesTerms(searchText([ic.id, ic.name, ...ic.tags, ...(synonyms[ic.id] ?? [])]), queryTerms(query)),
+        matchesTerms(
+          searchText([ic.id, ic.name, ...ic.tags, ...(synonyms[ic.id] ?? [])]),
+          queryTerms(query),
+        ),
       )
       .map((ic) => ic.id);
   for (const [query, id] of [
