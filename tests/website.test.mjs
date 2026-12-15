@@ -265,3 +265,59 @@ test("Arabic copy follows the shared glossary", () => {
     }
   }
 });
+
+/** The _headers file as { pattern: { lower-case name: value } }, comments skipped. */
+function headerRules() {
+  const rules = {};
+  let current;
+  for (const line of read("website/public/_headers").split("\n")) {
+    if (!line.trim() || line.trim().startsWith("#")) continue;
+    if (!/^\s/.test(line)) {
+      current = rules[line.trim()] = {};
+      continue;
+    }
+    const at = line.indexOf(":");
+    current[line.slice(0, at).trim().toLowerCase()] = line.slice(at + 1).trim();
+  }
+  return rules;
+}
+
+// SShield's baseline for Saqr Tech's own sites, checked daily by the watcher
+// in SaqrCorp/SShield-Extended.
+test("every response carries the security baseline, and the Worker's 301 the same headers", async () => {
+  const rules = headerRules();
+  const all = rules["/*"];
+  assert.equal(all["strict-transport-security"], "max-age=31536000; includeSubDomains");
+  assert.equal(all["x-content-type-options"], "nosniff");
+  assert.equal(all["referrer-policy"], "strict-origin-when-cross-origin");
+  assert.equal(all["x-frame-options"], "DENY");
+  assert.equal(all["cross-origin-opener-policy"], "same-origin");
+  for (const feature of ["camera=()", "microphone=()", "geolocation=()"]) {
+    assert.ok(all["permissions-policy"].split(/,\s*/).includes(feature), feature);
+  }
+  for (const directive of [
+    "object-src 'none'",
+    "base-uri ",
+    "form-action ",
+    "frame-ancestors 'none'",
+  ]) {
+    assert.ok(all["content-security-policy"].includes(directive), directive);
+  }
+  // Other sites and apps load /generated/ (the CDN stylesheet, fonts, sprite):
+  // never same-origin there, and nothing on every file.
+  assert.equal(all["cross-origin-resource-policy"], undefined);
+  assert.equal(rules["/generated/*"]["cross-origin-resource-policy"], "cross-origin");
+  assert.equal(rules["/generated/fonts/*"]["access-control-allow-origin"], "*");
+  assert.equal(rules["/assets/*"]["cross-origin-resource-policy"], "same-origin");
+
+  const { SECURITY_HEADERS, movedTo } = await import("../worker/security-headers.mjs");
+  assert.deepEqual(
+    Object.fromEntries(Object.entries(SECURITY_HEADERS).map(([k, v]) => [k.toLowerCase(), v])),
+    all,
+  );
+  const moved = movedTo("https://icons.example/ar/");
+  assert.equal(moved.status, 301);
+  assert.equal(moved.headers.get("location"), "https://icons.example/ar/");
+  for (const [name, value] of Object.entries(all))
+    assert.equal(moved.headers.get(name), value, name);
+});
