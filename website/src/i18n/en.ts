@@ -7,7 +7,6 @@ export interface TranslationKeys {
   navCatalogue: string;
   navGetStarted: string;
   navGithub: string;
-  heroSource: string;
   navSaqrTech: string;
   navMenu: string;
   toggleTheme: string;
@@ -18,7 +17,6 @@ export interface TranslationKeys {
   cardHeadline: string;
   cardLine: string;
   downloadAll: string;
-  browseCatalogue: string;
   factsLabel: string;
   factIcons: string;
   factCategories: string;
@@ -40,7 +38,6 @@ export interface TranslationKeys {
   spriteTitle: string;
   spriteDesc: string;
   spriteLink: string;
-  catalogueEyebrow: string;
   catalogueTitle: string;
   catalogueLead: string;
   searchPlaceholder: string;
@@ -153,6 +150,9 @@ export interface TranslationKeys {
   jsxUsage: string;
   codepointLabel: string;
   colorInherit: string;
+  // The copy button on each tile of the grid; {name} is the icon's name.
+  copySvgOf: string;
+  svgCopiedOf: string;
 }
 
 export const en: TranslationKeys = {
@@ -166,7 +166,6 @@ export const en: TranslationKeys = {
   navCatalogue: "Catalogue",
   navGetStarted: "Get started",
   navGithub: "GitHub",
-  heroSource: "Source on GitHub",
   navSaqrTech: "Saqr Tech",
   navMenu: "Menu",
   toggleTheme: "Toggle color theme",
@@ -179,7 +178,6 @@ export const en: TranslationKeys = {
   cardHeadline: "2,055 open source interface icons.",
   cardLine: "SVG files, an SVG sprite and a CSS icon font.",
   downloadAll: "Download all SVGs",
-  browseCatalogue: "Browse the catalogue",
   factsLabel: "The icon set",
   factIcons: "Icons",
   factCategories: "Categories",
@@ -202,9 +200,9 @@ export const en: TranslationKeys = {
   spriteDesc:
     "Every icon as a <symbol> in one file. Serve it from your own site, then point <use> at the icon's ID.",
   spriteLink: "Download the sprite",
-  catalogueEyebrow: "Catalogue",
   catalogueTitle: "Search and preview the set",
-  catalogueLead: "Open one. Set its size, stroke and color. Copy the SVG or a usage snippet.",
+  catalogueLead:
+    "Copy an icon's SVG with the button on its tile, or open the icon to set its size, stroke and color.",
   searchPlaceholder: "Search by name, ID or keyword",
   searchLabel: "Search icons",
   searchClear: "Clear search",
@@ -329,4 +327,6 @@ export const en: TranslationKeys = {
   jsxUsage: "Inline SVG for JSX",
   codepointLabel: "Font codepoint",
   colorInherit: "Text color (currentColor)",
+  copySvgOf: "Copy the SVG of {name}",
+  svgCopiedOf: "{name} copied as SVG.",
 };

@@ -555,14 +555,10 @@ html.dark .icon-sun {
 
 /* ── Hero ── */
 
+/* Short, so the search sits on the first screen of a phone and a laptop
+   ("Task first", .github/CONTRIBUTING.md). */
 .hero {
-  padding-block: clamp(4rem, 10vw, 7.5rem) 0;
-}
-
-.hero-grid {
-  display: grid;
-  align-items: center;
-  gap: var(--space-12);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
 }
 
 /* The endorsement over the product name, as the Saqr Tech products carry it. */
@@ -590,10 +586,10 @@ html[lang="ar"] .hero-headline {
 }
 
 .hero-sub {
-  max-inline-size: 30rem;
-  margin-block-start: var(--space-5);
+  max-inline-size: 40rem;
+  margin-block-start: var(--space-4);
   color: var(--text-muted);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
   line-height: var(--leading-snug);
 }
 
@@ -604,13 +600,27 @@ html[lang="ar"] .hero-sub {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-block-start: var(--space-10);
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-block-start: var(--space-6);
 }
 
-.hero-source {
-  margin-block-start: var(--space-6);
+.hero-link {
   color: var(--text-muted);
+}
+
+/* ── The set: facts and a sample, after the catalogue ── */
+
+.set-grid {
+  display: grid;
+  align-items: center;
+  gap: var(--space-10) var(--space-12);
+}
+
+@media (min-width: 64rem) {
+  .set-grid {
+    grid-template-columns: 1fr minmax(20rem, 26rem);
+  }
 }
 
 /* A sample of the set itself: real icons from the sprite on hairline tiles. */
@@ -637,18 +647,12 @@ html[lang="ar"] .hero-sub {
   color: var(--on-gold);
 }
 
-@media (min-width: 64rem) {
-  .hero-grid {
-    grid-template-columns: 1fr minmax(20rem, 26rem);
-  }
-}
-
 .hero-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: var(--space-6) var(--space-8);
-  margin: clamp(3rem, 7vw, 5rem) 0 0;
-  padding-block: var(--space-6);
+  margin: var(--space-8) 0 0;
+  padding-block-start: var(--space-6);
   border-block-start: 1px solid var(--border);
 }
 
@@ -658,22 +662,14 @@ html[lang="ar"] .hero-sub {
   gap: var(--space-1);
 }
 
-/* The licence value is the longest; on a phone it takes the full row, and on
-   a wide screen the facts sit in one line, each at its own width. */
+/* The licence value is the longest: two columns, and the full row on a phone. */
+.hero-fact:last-child {
+  grid-column: span 2;
+}
+
 @media (max-width: 40rem) {
   .hero-fact:last-child {
     grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 64rem) {
-  .hero-facts {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .hero-fact dd {
-    white-space: nowrap;
   }
 }
 
@@ -953,8 +949,26 @@ html[lang="ar"] .hero-fact dd {
   cursor: pointer;
 }
 
-.results-count {
+/* The catalogue starts right under the hero. */
+.section.catalogue {
+  padding-block-start: var(--space-4);
+}
+
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-6);
   margin-block: var(--space-2) var(--space-4);
+}
+
+.results-hint {
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}
+
+.results-count {
   color: var(--text-muted);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
@@ -1023,6 +1037,63 @@ html[lang="ar"] .hero-fact dd {
 
 .icon-card:hover .icon-label {
   color: var(--text);
+}
+
+/* "Copied" is a word in the page's language, not an ID. */
+.icon-label.is-copied {
+  color: var(--gold-text);
+  direction: inherit;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+/* Each tile is the icon (opens the dialog) and, in its corner, a button that
+   copies the SVG in one click. It shows on hover and focus with a mouse, and
+   always on a touch screen, which has no hover. */
+.icon-cell {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+}
+
+.tile-copy {
+  position: absolute;
+  inset-block-start: var(--space-1);
+  inset-inline-end: var(--space-1);
+  display: grid;
+  inline-size: 2rem;
+  block-size: 2rem;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition-fast), color var(--transition-fast), border-color
+    var(--transition-fast);
+}
+
+.icon-cell:hover .tile-copy,
+.icon-cell:focus-within .tile-copy,
+.tile-copy.is-copied {
+  opacity: 1;
+}
+
+.tile-copy:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.tile-copy.is-copied {
+  border-color: var(--gold-text);
+  color: var(--gold-text);
+}
+
+@media (hover: none) {
+  .tile-copy {
+    opacity: 1;
+  }
 }
 
 .empty-state {
@@ -1631,6 +1702,15 @@ html[lang="ar"] .control-row strong {
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
     align-items: center;
+  }
+
+  .tile-copy {
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-color: transparent;
+    background: transparent;
   }
 
   .search-clear {

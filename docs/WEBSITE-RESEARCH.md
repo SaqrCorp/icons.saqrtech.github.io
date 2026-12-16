@@ -27,13 +27,16 @@ third-party write-ups are marked secondary. Nothing here copies another company'
 1. **The name is the headline.** The hero reads "Saqr Icons", then one line on what sets it apart from Lucide
    (a 1.75 stroke, square caps, mitered joins) and what a visitor can do (copy one SVG or download them all).
    The count sits in the facts row below.
-2. **The set is the picture.** An icon set has no app screen to show, so the hero draws 24 real icons from the
-   sprite, the same files a visitor downloads, on hairline tiles.
+2. **The set is the picture.** An icon set has no app screen to show, so the page draws 24 real icons from the
+   sprite, the same files a visitor downloads, on hairline tiles. Since 2026-12-16 they sit with the facts after
+   the catalogue, so the search is on the first screen ("Task first", `.github/CONTRIBUTING.md`;
+   `docs/research/2026-12-16-task-first.md`).
 3. **Numbers with a source.** Icon and category counts come from the catalogue the page loads
    (`metadata/icons.json`, `metadata/categories.json`); grid and stroke from the construction rules in
    `.github/CONTRIBUTING.md`; licences from `NOTICE`.
-4. **One primary action.** Browse the catalogue; downloading the ZIP is the secondary button; the source on
-   GitHub is a text link.
+4. **One primary action.** The search, straight under the hero; downloading the ZIP is the one button in the
+   hero, beside the licence. The source on GitHub is in the header and the footer. (Until 2026-12-16 the hero had
+   a "Browse the catalogue" button that scrolled to the search.)
 5. **A footer that links the family.** The Saqr Tech site's footer, column for column: the set's own links,
    then Products (Wasl and Sadim marked Beta, as the site marks them), Company and Legal, with hello@ and
    security@ under the description. Every address comes from `site.config.json`. The 404 page carries a short

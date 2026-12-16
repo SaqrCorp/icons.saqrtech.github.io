@@ -182,7 +182,36 @@ const SHOWCASE_ICONS = [
 ];
 const SHOWCASE_GOLD = new Set(["map-pin", "folder"]);
 
+/**
+ * The first screen does the main task (owner, 2026-12-16, "Task first" in
+ * .github/CONTRIBUTING.md): the name, one line, the licence and the ZIP, then
+ * the search straight under it. The facts and the showcase come after the
+ * catalogue, in renderSet; the source is in the header and the footer.
+ */
 function renderHero(ctx: ShellContext, dict: TranslationKeys): string {
+  return `
+    <section class="hero band-ink" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow hero-by"><a href="${SAQR_TECH_ORIGIN}/${ctx.lang}/">${escapeHtml(dict.heroBy)}</a></p>
+        <h1 id="hero-title" class="hero-headline">${escapeHtml(dict.productName)}</h1>
+        <p class="hero-sub">${escapeHtml(dict.heroLine)}</p>
+        <div class="hero-actions">
+          <a class="btn-secondary" href="${ZIP_PATH}" download>
+            ${icon("download", 18)}
+            <span>${escapeHtml(dict.downloadAll)}</span>
+          </a>
+          <a class="arrow-link hero-link" href="${legalPath(ctx.lang)}#license">
+            ${icon("scale", 16)}
+            <span>${escapeHtml(dict.factLicense)}: <span dir="ltr">${escapeHtml(dict.factLicenseValue)}</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/** The set in numbers and a sample of it, for whoever scrolls past the catalogue. */
+function renderSet(ctx: ShellContext, dict: TranslationKeys): string {
   const facts: [string, string][] = [
     [dict.factIcons, formatNumber(ctx.total, ctx.lang)],
     [dict.factCategories, formatNumber(ctx.categories.length, ctx.lang)],
@@ -196,38 +225,22 @@ function renderHero(ctx: ShellContext, dict: TranslationKeys): string {
       `<span class="showcase-tile${SHOWCASE_GOLD.has(id) ? " is-gold" : ""}">${icon(id, 28)}</span>`,
   ).join("");
   return `
-    <section class="hero band-ink" aria-labelledby="hero-title">
+    <section class="section band-ink set-band" aria-labelledby="set-title">
       <div class="container">
-        <div class="hero-grid">
+        <div class="set-grid">
           <div>
-            <p class="eyebrow hero-by"><a href="${SAQR_TECH_ORIGIN}/${ctx.lang}/">${escapeHtml(dict.heroBy)}</a></p>
-            <h1 id="hero-title" class="hero-headline">${escapeHtml(dict.productName)}</h1>
-            <p class="hero-sub">${escapeHtml(dict.heroLine)}</p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="#catalogue">
-                <span>${escapeHtml(dict.browseCatalogue)}</span>
-                ${icon("arrow-right", 18, "arrow")}
-              </a>
-              <a class="btn-secondary" href="${ZIP_PATH}" download>
-                ${icon("download", 18)}
-                <span>${escapeHtml(dict.downloadAll)}</span>
-              </a>
-            </div>
-            <a class="arrow-link hero-source" href="${REPO_URL}" rel="noopener">
-              ${icon("code", 16)}
-              <span>${escapeHtml(dict.heroSource)}</span>
-            </a>
+            <h2 id="set-title" class="section-title">${escapeHtml(dict.factsLabel)}</h2>
+            <dl class="hero-facts">
+              ${facts
+                .map(
+                  ([label, value]) =>
+                    `<div class="hero-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
+                )
+                .join("")}
+            </dl>
           </div>
           <div class="hero-showcase" role="img" aria-label="${escapeHtml(dict.showcaseLabel)}">${showcase}</div>
         </div>
-        <dl class="hero-facts" aria-label="${escapeHtml(dict.factsLabel)}">
-          ${facts
-            .map(
-              ([label, value]) =>
-                `<div class="hero-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
-            )
-            .join("")}
-        </dl>
       </div>
     </section>
   `;
@@ -288,13 +301,7 @@ function renderCatalogue(ctx: ShellContext, dict: TranslationKeys): string {
   return `
     <section class="section catalogue" id="catalogue" aria-labelledby="catalogue-title">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">${escapeHtml(dict.catalogueEyebrow)}</p>
-            <h2 id="catalogue-title" class="section-title">${escapeHtml(dict.catalogueTitle)}</h2>
-            <p class="section-lead">${escapeHtml(dict.catalogueLead)}</p>
-          </div>
-        </div>
+        <h2 id="catalogue-title" class="sr-only">${escapeHtml(dict.catalogueTitle)}</h2>
         <p class="catalogue-noscript">
           ${escapeHtml(dict.noScript)}
           <a class="arrow-link" href="${ZIP_PATH}" download>${escapeHtml(dict.zipLink)} ${icon("arrow-right", 16, "arrow")}</a>
@@ -352,8 +359,12 @@ function renderCatalogue(ctx: ShellContext, dict: TranslationKeys): string {
                 </select>
               </label>
             </div>
-            <p class="results-count" id="results-count" aria-live="polite">${escapeHtml(dict.loadingIcons)}</p>
+            <div class="results-bar">
+              <p class="results-count" id="results-count" aria-live="polite">${escapeHtml(dict.loadingIcons)}</p>
+              <p class="results-hint">${escapeHtml(dict.catalogueLead)}</p>
+            </div>
             <div class="icon-grid" id="icon-grid"></div>
+            <p class="sr-only" id="grid-status" role="status" aria-live="polite"></p>
             <button type="button" class="btn-secondary retry-btn" id="retry-btn" hidden>${escapeHtml(dict.retry)}</button>
             <div class="empty-state" id="empty-state" hidden>
               <p>${escapeHtml(dict.emptyDesc)}</p>
@@ -454,6 +465,7 @@ export function renderShellMarkup(ctx: ShellContext): string {
     <main id="main-content">
       ${renderHero(ctx, dict)}
       ${renderCatalogue(ctx, dict)}
+      ${renderSet(ctx, dict)}
       ${renderGetStarted(dict)}
     </main>
     ${renderFooter(ctx, dict)}
