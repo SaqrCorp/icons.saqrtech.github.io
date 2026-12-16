@@ -12,7 +12,7 @@ import {
 } from "./src/constants.js";
 import { renderLegalMarkup } from "./src/legal.js";
 import { renderShellMarkup } from "./src/shell.js";
-import { pageUrl, structuredData } from "./src/structured-data.js";
+import { legalStructuredData, pageUrl, structuredData } from "./src/structured-data.js";
 
 const page = (file: string) => fileURLToPath(new URL(file, import.meta.url));
 
@@ -69,6 +69,16 @@ function withSprite(markup: string): string {
   return `${sprite}<div id="app">${markup}</div>`;
 }
 
+/** A JSON-LD script tag for the page's <head>. */
+function jsonLd(data: Record<string, unknown>) {
+  return {
+    tag: "script",
+    attrs: { type: "application/ld+json" },
+    children: JSON.stringify(data).replaceAll("<", "\\u003c"),
+    injectTo: "head" as const,
+  };
+}
+
 function sitemap(): string {
   const pairs = [
     [pageUrl("en"), pageUrl("ar")],
@@ -102,20 +112,16 @@ function siteMetadata(): Plugin {
         // 404.html is served at any mistyped address and is not indexed.
         if (ctx.filename.endsWith("404.html")) return out;
         const lang = /<html[^>]*\blang="ar"/.test(out) ? "ar" : "en";
-        // The legal page: its text from src/legal.ts, no JSON-LD of its own.
+        // The legal page: its text from src/legal.ts, its breadcrumb JSON-LD.
         if (/[\\/]legal[\\/]index\.html$/.test(ctx.filename)) {
-          return out.replace('<div id="app"></div>', () => withSprite(renderLegalMarkup(lang)));
+          return {
+            html: out.replace('<div id="app"></div>', () => withSprite(renderLegalMarkup(lang))),
+            tags: [jsonLd(legalStructuredData(lang))],
+          };
         }
         return {
           html: out.replace('<div id="app"></div>', () => staticShell(lang)),
-          tags: [
-            {
-              tag: "script",
-              attrs: { type: "application/ld+json" },
-              children: JSON.stringify(structuredData(lang)).replaceAll("<", "\\u003c"),
-              injectTo: "head",
-            },
-          ],
+          tags: [jsonLd(structuredData(lang))],
         };
       },
     },

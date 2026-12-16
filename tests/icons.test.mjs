@@ -4,6 +4,7 @@ import path from "node:path";
 import test from "node:test";
 
 const ROOT = path.resolve(".");
+const site = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 
 test("canonical SVGs, metadata, codepoints and categories agree", () => {
   const svgFiles = fs
@@ -138,9 +139,62 @@ test("website build outputs exist", () => {
       assert.ok(html.includes(part), `${page} has no ${part}`);
     }
   }
+  // JSON-LD: the shared Saqr Tech company node on every indexed page, and a
+  // breadcrumb from the catalogue on the legal page.
+  const jsonLd = (page) => {
+    const html = fs.readFileSync(path.join(ROOT, "website/dist", page), "utf8");
+    const body = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(body, `${page} has no JSON-LD`);
+    return JSON.parse(body)["@graph"];
+  };
+  const pages = {
+    "index.html": `${site.iconsOrigin}/`,
+    "ar/index.html": `${site.iconsOrigin}/ar/`,
+    "legal/index.html": `${site.iconsOrigin}/legal/`,
+    "ar/legal/index.html": `${site.iconsOrigin}/ar/legal/`,
+  };
+  for (const page of Object.keys(pages)) {
+    const org = jsonLd(page).find((node) => node["@type"] === "Organization");
+    assert.deepEqual(
+      org,
+      {
+        "@type": "Organization",
+        "@id": `${site.companyOrigin}/#organization`,
+        name: "Saqr Tech",
+        alternateName: "صقر تك",
+        url: `${site.companyOrigin}/`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${site.companyOrigin}/brand/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+        sameAs: ["https://github.com/SaqrCorp"],
+      },
+      `${page} Organization node`,
+    );
+  }
+  for (const [page, home, name] of [
+    ["legal/index.html", pages["index.html"], "Legal"],
+    ["ar/legal/index.html", pages["ar/index.html"], "المعلومات القانونية"],
+  ]) {
+    const graph = jsonLd(page);
+    const crumbs = graph.find((node) => node["@type"] === "BreadcrumbList");
+    assert.ok(crumbs, `${page} has no BreadcrumbList`);
+    assert.deepEqual(
+      crumbs.itemListElement.map((item) => [item.position, item.name, item.item]),
+      [
+        [1, page.startsWith("ar/") ? "أيقونات صقر" : "Saqr Icons", home],
+        [2, name, pages[page]],
+      ],
+      `${page} breadcrumb`,
+    );
+    const webPage = graph.find((node) => node["@type"] === "WebPage");
+    assert.equal(webPage.url, pages[page], `${page} WebPage url`);
+    assert.equal(webPage.breadcrumb["@id"], crumbs["@id"], `${page} WebPage breadcrumb`);
+  }
   for (const page of ["index.html", "ar/index.html"]) {
     const html = fs.readFileSync(path.join(ROOT, "website/dist", page), "utf8");
-    assert.ok(html.includes('<script type="application/ld+json">'), `${page} has no JSON-LD`);
     // The page reads before and without script: the build writes the shell,
     // its stylesheet link and the sprite of the icons it draws.
     assert.match(html, /<link rel="stylesheet"[^>]*href="\/assets\/[^"]+\.css"/, page);
