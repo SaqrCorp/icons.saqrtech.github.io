@@ -127,7 +127,7 @@ worker/           The Worker script that serves the catalogue's two pages
 site.config.json  The one place for the catalogue's address, the contact email, the operator's name and the Saqr Tech product links
 scripts/          Validation, SVG optimization, font and archive builds
 tests/            Node test suite for sources and build outputs
-docs/             Usage, licensing, trademarks, releases, dependencies, the domain launch runbook, handover, website research
+docs/             Usage, licensing, trademarks, releases, dependencies, the domain launch runbook, handover, website research, dated user research (research/)
 .github/          CI workflow, contributing, security and conduct policies, issue and pull request templates, README assets
 ```
 

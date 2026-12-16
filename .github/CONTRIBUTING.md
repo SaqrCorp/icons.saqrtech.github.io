@@ -23,6 +23,23 @@ All icons live in `icons/outline/<id>.svg` and are indexed in `metadata/icons.js
    pnpm test
    ```
 
+## Task first (owner, 16 December 2026)
+
+Karim, in his words: "users usually don't care about content more than getting their stuff done; they don't care
+what you say about your product, they want their stuff done." He made it an important rule for this site and for
+every Saqr Tech product, and asked that what users say about services like this one be applied too
+(`docs/research/2026-12-16-task-first.md`).
+
+- People come to get an icon, not to read about the set. The first screen does the main task: the search sits
+  right under a short hero on a phone (390 x 844) and a laptop (1280 x 800), and takes the typing at once when a
+  mouse is in use.
+- Every change removes steps, never adds them. No account before a result. Limits are shown before the person
+  starts: the licence is in the hero. Once an icon is found, copying its SVG is one click (the button on its tile, or
+  Shift with a click or Enter), and the tile says it was copied.
+- Text on the catalogue is instructions and results, never selling. Facts about the set come after the catalogue.
+- Judge a change by steps and seconds from landing to done, measured at both sizes in both languages, and put the
+  numbers in the pull request.
+
 ## Site copy
 
 Copy on the catalogue (`website/src/i18n/en.ts` and `ar.ts`, the HTML pages, the link cards) is written in English and Arabic, each natively, and both say the same facts.

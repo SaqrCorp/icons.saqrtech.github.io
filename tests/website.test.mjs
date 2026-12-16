@@ -76,6 +76,69 @@ test("synonyms find icons by what they do, not only by their ID", async () => {
   }
 });
 
+test("Arabic words for common icons find them, and every English word finds an icon", async () => {
+  const { expandTerms, foldWords, isExactId, matchesGroups, queryTerms, searchText } =
+    await loadTs("website/src/search.ts");
+  const { SEARCH_WORDS_AR } = await loadTs("website/src/i18n/search-words-ar.ts");
+  const { icons: synonyms } = JSON.parse(read("metadata/search-tags.json"));
+  const words = foldWords(SEARCH_WORDS_AR);
+  const texts = icons.map((ic) => ({
+    id: searchText([ic.id]),
+    all: searchText([ic.id, ic.name, ic.category, ...ic.tags, ...(synonyms[ic.id] ?? [])]),
+    raw: ic.id,
+  }));
+  const found = (query) => {
+    const groups = expandTerms(queryTerms(query), words);
+    return texts.filter((t) => matchesGroups(t.all, groups));
+  };
+
+  for (const key of Object.keys(SEARCH_WORDS_AR)) {
+    assert.match(key, /^[\u0600-\u06ff]+$/, `${key} is one Arabic word`);
+    assert.ok(found(key).length > 0, `«${key}» finds no icon`);
+  }
+  for (const [query, id] of [
+    ["بحث", "search"],
+    ["البحث", "search"],
+    ["مستخدم", "user"],
+    ["سهم يسار", "arrow-left"],
+    ["سهم لليسار", "arrow-left"],
+    ["إعدادات", "settings"],
+    ["حذف", "trash"],
+    ["الاعدادات", "settings"],
+  ]) {
+    const hits = found(query);
+    assert.ok(
+      hits.some((t) => t.raw === id),
+      `«${query}» finds ${id}`,
+    );
+  }
+  const groups = expandTerms(queryTerms("سهم يسار"), words);
+  assert.ok(isExactId("arrow left", groups), "«سهم يسار» ranks arrow-left first");
+  assert.ok(!isExactId("arrow left from line", groups));
+  // A word that is not in the list still matches only itself.
+  assert.deepEqual(expandTerms(["zzz"], words), [["zzz"]]);
+});
+
+test("the search is the first thing after the hero, and a tile copies its SVG in one click", () => {
+  const shell = read("website/src/shell.ts");
+  const order = ["${renderHero(", "${renderCatalogue(", "${renderSet(", "${renderGetStarted("].map(
+    (call) => shell.indexOf(call),
+  );
+  assert.ok(
+    order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])),
+    "hero, catalogue, set, get started",
+  );
+  const hero = shell.slice(
+    shell.indexOf("function renderHero"),
+    shell.indexOf("function renderSet"),
+  );
+  assert.doesNotMatch(hero, /hero-showcase|hero-facts/, "the hero stays short");
+  const main = read("website/src/main.ts");
+  assert.match(main, /class="tile-copy"/);
+  assert.match(main, /event\.shiftKey/);
+  assert.match(main, /\(pointer: fine\)/, "focus moves to search only with a mouse");
+});
+
 test("every category has an Arabic name", async () => {
   const { CATEGORY_NAMES_AR } = await loadTs("website/src/i18n/categories.ts");
   assert.deepEqual(
