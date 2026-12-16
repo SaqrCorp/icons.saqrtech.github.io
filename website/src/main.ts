@@ -552,6 +552,7 @@ async function init(): Promise<void> {
 async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promise<void> {
   const countEl = root.querySelector<HTMLElement>("#results-count");
   const retryEl = root.querySelector<HTMLButtonElement>("#retry-btn");
+  const gridEl = root.querySelector<HTMLElement>("#icon-grid");
   // Stays visible while a retry is pending, so a keyboard user keeps focus on it.
   retryEl?.setAttribute("aria-disabled", "true");
   if (countEl) {
@@ -563,6 +564,7 @@ async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promis
     if (!catalogueRes.ok) throw new Error(`HTTP ${catalogueRes.status}`);
     state.catalogue = (await catalogueRes.json()) as CatalogueData;
   } catch {
+    gridEl?.removeAttribute("aria-busy");
     if (countEl) {
       countEl.textContent = t().loadError;
       countEl.classList.add("load-error");
@@ -587,6 +589,7 @@ async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promis
   }
 
   renderGrid(root);
+  gridEl?.removeAttribute("aria-busy");
   renderModal(root, t);
   void loadSearchTags(root);
 }

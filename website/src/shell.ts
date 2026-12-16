@@ -363,7 +363,7 @@ function renderCatalogue(ctx: ShellContext, dict: TranslationKeys): string {
               <p class="results-count" id="results-count" aria-live="polite">${escapeHtml(dict.loadingIcons)}</p>
               <p class="results-hint">${escapeHtml(dict.catalogueLead)}</p>
             </div>
-            <div class="icon-grid" id="icon-grid"></div>
+            <div class="icon-grid" id="icon-grid" aria-busy="true"></div>
             <p class="sr-only" id="grid-status" role="status" aria-live="polite"></p>
             <button type="button" class="btn-secondary retry-btn" id="retry-btn" hidden>${escapeHtml(dict.retry)}</button>
             <div class="empty-state" id="empty-state" hidden>

@@ -997,6 +997,12 @@ html[lang="ar"] .hero-fact dd {
   background: var(--border);
 }
 
+/* Until the catalogue loads, the grid holds a screen's height, so the band
+   after it does not open on screen and then jump down (Lighthouse CLS). */
+.icon-grid[aria-busy="true"] {
+  min-block-size: 100vh;
+}
+
 .icon-card {
   display: flex;
   min-inline-size: 0;
