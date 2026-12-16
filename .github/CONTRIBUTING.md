@@ -30,6 +30,7 @@ Copy on the catalogue (`website/src/i18n/en.ts` and `ar.ts`, the HTML pages, the
 Owner rule, 2026-12-14: the site lets the set speak for itself.
 
 - No line that sells language support. The pages exist in both languages and never talk about it.
+- Never sell the site by its languages or by being free (owner, 2026-12-16), in English or Arabic: no "bilingual", "in Arabic and English", "free", "free to use", "no cost" or "royalty-free", no «ثنائي اللغة», «بالعربية والإنجليزية», «مجاني» or «بلا مقابل». Say what the set gives instead: the count, the formats, the licence by name, how to copy or install. The legal page may state the licences and what they permit, since that is licence text.
 - No line about how Saqr Tech works, what it learns or what it values.
 - No internal facts: budgets, hosting or free-tier details, the missing domain, planning status, internal versions, notes for contributors or agents.
 - The product name is the headline, one short line says what it does for the person, then named features and real numbers with a source in this repository.
