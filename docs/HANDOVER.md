@@ -78,7 +78,7 @@ Worker (a custom domain needs it), remake the Workers Builds connection (project
 `wrangler.jsonc`, build `pnpm run build`, deploy `npx wrangler deploy`), add the custom domain, then delete the old
 Worker. Its workers.dev host changes with the account, and other sites link the CDN files there: keep the old account's
 Worker serving, or tell them. To another host: `website/dist` is static, but `_headers` is in Cloudflare's format and
-the 301s live in `worker/index.js`. GitHub Pages, raw GitHub links and the npm trusted publisher all depend on the
+the 301s live in `worker/move.mjs`, called from `worker/index.js`. GitHub Pages, raw GitHub links and the npm trusted publisher all depend on the
 repository's name: never rename it. Steps: [MOVE.md](https://github.com/SaqrCorp/SadimBrowser-internal/blob/main/handover/MOVE.md#icons-site).
 
 ## Open risks
