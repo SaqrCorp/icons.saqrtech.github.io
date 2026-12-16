@@ -19,7 +19,7 @@ export const ar: TranslationKeys = {
   productName: "أيقونات صقر",
   heroLine:
     "أيقونات Lucide بخطٍّ سُمكه ١٫٧٥، أطرافه مربّعة وزواياه حادّة. انسخ أيقونة واحدة بصيغة SVG، أو نزّلها كلها.",
-  showcaseLabel: "أربع وعشرون أيقونة من المجموعة، مرسومة على شبكة ٢٤ × ٢٤ بخط سُمكه ١٫٧٥",
+  showcaseLabel: "أربع وعشرون أيقونة من المجموعة",
   // بطاقة معاينة الرابط (scripts/social-images.mjs)، لا الصفحة.
   cardHeadline: "٢٬٠٥٥ أيقونة للواجهات، مفتوحة المصدر.",
   cardLine: "ملفات SVG، وملف SVG مجمّع، وخط أيقونات CSS.",
@@ -38,7 +38,6 @@ export const ar: TranslationKeys = {
   factLicenseValue: "ISC · MIT · CC BY 4.0",
   startEyebrow: "ابدأ",
   startTitle: "ثلاث صيغ",
-  startLead: "تُبنى كل الصيغ من ملفات SVG نفسها، فتظهر الأيقونة بالشكل نفسه في كلٍّ منها.",
   cdnTitle: "ورقة أنماط عبر CDN",
   cdnDesc:
     "أضف ورقة الأنماط مرة واحدة، ثم استدعِ أي أيقونة باسم فئتها. افتح الأيقونة تجد الاسم جاهزًا للنسخ.",
@@ -52,7 +51,7 @@ export const ar: TranslationKeys = {
   catalogueEyebrow: "الفهرس",
   catalogueTitle: "ابحث في المجموعة واستعرضها",
   catalogueLead: "افتح أيقونة، واضبط حجمها وسُمكها ولونها، ثم انسخ ملف SVG أو مثال الاستخدام.",
-  searchPlaceholder: "ابحث بكلمة إنجليزية أو باسم الفئة",
+  searchPlaceholder: "ابحث بكلمة إنجليزية أو باسم التصنيف",
   searchLabel: "البحث في الأيقونات",
   searchClear: "مسح البحث",
   allCategories: "كل الأيقونات",
@@ -84,9 +83,8 @@ export const ar: TranslationKeys = {
   cssFontUsage: "خط الأيقونات CSS (WOFF2)",
   cdnUsage: "ورقة الأنماط وفئة الأيقونة عبر CDN",
   licenseNotice:
-    "الأيقونات مشتقّة من Lucide وتبقى بترخيص ISC، وما أخذه Lucide من Feather يبقى أيضًا بترخيص MIT. تعديلات صقر تك مرخّصة بموجب CC BY 4.0. احتفظ بملفَّي LICENSE-LUCIDE و\u00A0NOTICE مع كل نسخة. الشيفرة البرمجية بترخيص MIT.",
-  footerDesc:
-    "مجموعة أيقونات مفتوحة المصدر من صقر تك، مشتقّة من Lucide. الأيقونات بتراخيص ISC و\u00A0MIT و\u00A0CC BY 4.0.",
+    "الأيقونات مشتقّة من Lucide وتبقى بترخيص ISC، وما أخذه Lucide من Feather يبقى أيضًا بترخيص MIT. تعديلات صقر تك مرخّصة بموجب CC BY 4.0. احتفظ بملفَّي LICENSE-LUCIDE و\u00A0NOTICE مع كل نسخة.",
+  footerDesc: "مجموعة أيقونات مفتوحة المصدر من صقر تك، مشتقّة من Lucide.",
   footerIcons: "أيقونات صقر",
   footerProducts: "المنتجات",
   footerCompany: "الشركة",
