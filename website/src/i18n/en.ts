@@ -32,7 +32,6 @@ export interface TranslationKeys {
   factLicenseValue: string;
   startEyebrow: string;
   startTitle: string;
-  startLead: string;
   cdnTitle: string;
   cdnDesc: string;
   zipTitle: string;
@@ -175,7 +174,7 @@ export const en: TranslationKeys = {
   productName: "Saqr Icons",
   heroLine:
     "Lucide's icons with a 1.75 stroke, square ends and sharp corners. Copy one as SVG or download them all.",
-  showcaseLabel: "Twenty-four icons from the set, drawn on the 24 × 24 grid with a 1.75 stroke",
+  showcaseLabel: "Twenty-four icons from the set",
   // The link preview card (scripts/social-images.mjs), not the page.
   cardHeadline: "2,055 open source interface icons.",
   cardLine: "SVG files, an SVG sprite and a CSS icon font.",
@@ -194,8 +193,6 @@ export const en: TranslationKeys = {
   factLicenseValue: "ISC · MIT · CC BY 4.0",
   startEyebrow: "Get started",
   startTitle: "Three formats",
-  startLead:
-    "Every format is built from the same SVG sources, so an icon renders the same in each.",
   cdnTitle: "CDN stylesheet",
   cdnDesc: "Link one stylesheet. Then place any icon by its class. Open an icon to copy the name.",
   zipTitle: "SVG files",
@@ -234,15 +231,14 @@ export const en: TranslationKeys = {
   copyFailed: "Copy failed",
   downloadSvg: "Download SVG",
   copyBtn: "Copy",
-  svgSource: "SVG Source",
+  svgSource: "SVG source",
   spriteTab: "Sprite",
   spriteUsage: "SVG sprite, served from your site",
-  cssFontUsage: "CSS Icon Font (WOFF2)",
+  cssFontUsage: "CSS icon font (WOFF2)",
   cdnUsage: "CDN stylesheet + icon class",
   licenseNotice:
-    "Derived from Lucide: ISC license, and MIT for the icons Lucide took from Feather. Saqr Tech's changes are CC BY 4.0. Keep LICENSE-LUCIDE and NOTICE with every copy. Code is MIT.",
-  footerDesc:
-    "An open source icon set by Saqr Tech, derived from Lucide. The icons are under the ISC, MIT and CC BY 4.0 licenses.",
+    "Derived from Lucide: ISC license, and MIT for the icons Lucide took from Feather. Saqr Tech's changes are CC BY 4.0. Keep LICENSE-LUCIDE and NOTICE with every copy.",
+  footerDesc: "An open source icon set by Saqr Tech, derived from Lucide.",
   footerIcons: "Saqr Icons",
   footerProducts: "Products",
   footerCompany: "Company",

@@ -244,7 +244,6 @@ function renderGetStarted(dict: TranslationKeys): string {
           <div>
             <p class="eyebrow">${escapeHtml(dict.startEyebrow)}</p>
             <h2 id="start-title" class="section-title">${escapeHtml(dict.startTitle)}</h2>
-            <p class="section-lead">${escapeHtml(dict.startLead)}</p>
           </div>
         </div>
         <div class="tile-grid">
