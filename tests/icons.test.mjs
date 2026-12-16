@@ -223,6 +223,18 @@ test("website build outputs exist", () => {
   // The catalogue and the legal page, each in English and Arabic.
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 4);
   assert.equal((sitemap.match(/hreflang="ar"/g) ?? []).length, 4);
+  // Every URL has a lastmod: a commit date from Git (or the build's start),
+  // a W3C datetime in UTC, never in the future.
+  const entries = Array.from(sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g), (m) => m[1]);
+  assert.equal(entries.length, 4);
+  for (const entry of entries) {
+    const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+    const lastmod = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    assert.match(lastmod ?? "", /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, `${loc} lastmod`);
+    assert.ok(Date.parse(lastmod) <= Date.now(), `${loc} lastmod is in the future`);
+    // Reciprocal alternates: each page lists itself among them.
+    assert.ok(entry.includes(`href="${loc}"`), `${loc} is not among its own alternates`);
+  }
 });
 
 /** Width, height and whether a PNG can be transparent, from its header. */
