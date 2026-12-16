@@ -51,8 +51,8 @@ cannot be replaced: roll forward with a new version, or `npm deprecate` the bad 
 
 Free limits: Workers Free 100,000 requests a day per account, shared with the account's other Workers (static asset
 requests are free; only the four pages run the script); Workers Builds Free 3,000 build minutes a month; GitHub
-Actions free on GitHub's runners for a public repository; Blacksmith 3,000 free minutes a month per organisation;
-GitHub Pages 1 GB and about 100 GB a month; npm free for public packages.
+Actions free on GitHub's runners for a public repository, where every workflow runs (`ubuntu-24.04`; before
+2026-12-15 some ran on Blacksmith); GitHub Pages 1 GB and about 100 GB a month; npm free for public packages.
 
 ## Secrets and variables
 

@@ -27,7 +27,7 @@ concurrency:
 jobs:
   live:
     name: Live catalogue
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Checkout repository
@@ -91,7 +91,7 @@ jobs:
 
   links:
     name: Links, other sites included
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout repository
@@ -132,7 +132,7 @@ jobs:
     name: Open an issue
     needs: [live, links]
     if: failure() && github.event_name == 'schedule'
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       issues: write

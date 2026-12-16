@@ -65,7 +65,7 @@ That is a daily check from one place. An outage between two runs is found by a u
 | `deploy-failure.yml` | A Workers Build of `main` fails | Opens the deploy issue above |
 | `publish-npm.yml` | An `icons-v*` tag | Publishes `saqr-icons` (below) |
 
-Every action is pinned to a full commit SHA with its release in a comment (GitHub, "Secure use reference", read 15 December 2026: <https://docs.github.com/en/actions/reference/security/secure-use>). Each workflow grants `contents: read` and gives write access only to the job that needs it. `.github/dependabot.yml` proposes npm (root, website, every package) and GitHub Actions updates every Monday, grouped, once a release is seven days old. `ci.yml` and `scorecard.yml` run on GitHub's own runners (free for a public repository; Scorecard publishes only from them), the rest on Blacksmith.
+Every action is pinned to a full commit SHA with its release in a comment (GitHub, "Secure use reference", read 15 December 2026: <https://docs.github.com/en/actions/reference/security/secure-use>). Each workflow grants `contents: read` and gives write access only to the job that needs it. `.github/dependabot.yml` proposes npm (root, website, every package) and GitHub Actions updates every Monday, grouped, once a release is seven days old. Every job runs on GitHub's own `ubuntu-24.04` runner, named exactly rather than `ubuntu-latest` so an image change is a reviewed edit (free for a public repository; Scorecard and npm provenance publish only from GitHub-hosted runners). Until 2026-12-15 the Lighthouse, CodeQL, production and deploy-failure jobs ran on Blacksmith.
 
 ## Site address, metadata and link previews
 
