@@ -142,6 +142,9 @@ function renderGrid(root: HTMLElement): void {
   const loadMoreEl = root.querySelector<HTMLButtonElement>("#load-more-btn");
 
   if (!gridEl || !emptyEl || !loadMoreEl) return;
+  // The catalogue is here, so the loading reserve goes. A language switch
+  // rebuilds the grid busy, and only this render clears it.
+  gridEl.removeAttribute("aria-busy");
 
   if (filtered.length === 0) {
     gridEl.innerHTML = "";
@@ -589,7 +592,6 @@ async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promis
   }
 
   renderGrid(root);
-  gridEl?.removeAttribute("aria-busy");
   renderModal(root, t);
   void loadSearchTags(root);
 }
