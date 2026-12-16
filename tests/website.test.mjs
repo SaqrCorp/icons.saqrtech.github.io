@@ -354,3 +354,21 @@ test("every response carries the security baseline, and the Worker's 301 the sam
   for (const [name, value] of Object.entries(all))
     assert.equal(moved.headers.get(name), value, name);
 });
+
+test("the IndexNow key file holds exactly its key, and the ping names the same key", () => {
+  const files = fs
+    .readdirSync(path.join(ROOT, "website/public"))
+    .filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+  assert.equal(files.length, 1, "one IndexNow key file in website/public");
+  const key = files[0].slice(0, -".txt".length);
+  // IndexNow compares the body with the key: no newline, no space.
+  assert.equal(read(`website/public/${files[0]}`), key);
+  const workflow = read(".github/workflows/indexnow.yml");
+  assert.match(workflow, new RegExp(`INDEXNOW_KEY: ${key}\\n`));
+  assert.ok(workflow.includes("https://api.indexnow.org/indexnow"));
+  // After a successful Workers Build of main only, and never failing a run.
+  assert.ok(workflow.includes("github.event.check_run.conclusion == 'success'"));
+  assert.ok(workflow.includes("github.event.check_run.check_suite.head_branch == 'main'"));
+  assert.ok(workflow.includes("continue-on-error: true"));
+  assert.match(workflow, /Google does not use IndexNow/);
+});

@@ -90,6 +90,8 @@ Then set `redirectHosts` and the origins in `site.config.json` by hand.
 6. Repository settings, About, Website: `https://icons.DOMAIN/` (`gh repo edit --homepage https://icons.DOMAIN/`).
 7. Google Search Console: add a Domain property for `DOMAIN` (a DNS TXT record, covers `icons.DOMAIN`) and submit
    `https://icons.DOMAIN/sitemap.xml`. Bing Webmaster Tools: import the property from Search Console.
+   IndexNow needs nothing here: `indexnow.yml` reads the host from `site.config.json`, and the key file in
+   `website/public/` is served on whatever host the site has.
 8. npm, only with the owner's approval for a release: publish `saqr-icons` after step 5, so the published
    `homepage` is the new host (a published version's metadata cannot change). Publishing the `@saqr-tech/*`
    packages first needs the `saqr-tech` npm organization (section 6).
