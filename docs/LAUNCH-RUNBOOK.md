@@ -107,7 +107,7 @@ host on its own; check that it is served, and renew its `Expires` (2027-12-01) b
 | Address | After the switch | For how long |
 | --- | --- | --- |
 | `icons.sqr.workers.dev/generated/*` and every other file | Served as before, no redirect | Indefinitely: pages and apps outside Saqr Tech link the CDN stylesheet and fonts |
-| `icons.sqr.workers.dev/` and `/ar/` | 301 to `icons.DOMAIN` (`worker/index.js`) | Indefinitely |
+| `icons.sqr.workers.dev/` and `/ar/` (and `/legal/`) | 301 to `icons.DOMAIN`, GET and HEAD only, `Cache-Control: public, max-age=3600` (`worker/move.mjs`) | Indefinitely |
 | GitHub Pages `saqrcorp.github.io/icons.saqrtech.github.io/` | Unchanged; keep Pages on | While any project fetches from it |
 | Raw GitHub at a commit | Unchanged | Keep the repository's name: renaming it changes the Pages address |
 
@@ -115,7 +115,7 @@ host on its own; check that it is served, and renew its `Expires` (2027-12-01) b
 
 ```bash
 curl -sI https://icons.DOMAIN/ | head -1                                   # 200
-curl -sI https://icons.sqr.workers.dev/ | grep -i -e '^HTTP' -e '^location'  # 301, location https://icons.DOMAIN/
+curl -sI https://icons.sqr.workers.dev/ | grep -i -e '^HTTP' -e '^location' -e '^cache-control'  # 301, location https://icons.DOMAIN/, max-age=3600
 curl -sI https://icons.sqr.workers.dev/ar/ | grep -i '^location'           # https://icons.DOMAIN/ar/
 curl -sI https://icons.sqr.workers.dev/generated/saqr-icons.css | head -1  # 200, no redirect
 curl -sI https://icons.DOMAIN/generated/fonts/saqr-icons.woff2 | grep -i access-control  # *
@@ -149,5 +149,7 @@ Open the catalogue in English and Arabic and check the footer's links reach `DOM
 ## 8. Rollback
 
 Set `redirectHosts` back to `[]` and merge, or revert step 5's pull request: `icons.sqr.workers.dev` serves the
-pages again at once and the literals return to the old host. Remove the custom domain in the dashboard only if
+pages again, and the literals return to the old host. A browser that already followed the 301 keeps it for up to an
+hour (`MOVED_CACHE`); one that followed it before 16 December 2026, when the 301 had no `Cache-Control`, may keep it
+longer. Remove the custom domain in the dashboard only if
 the domain itself is given up. GitHub Pages and raw GitHub are never touched, so they need no rollback.

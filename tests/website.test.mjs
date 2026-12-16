@@ -353,4 +353,24 @@ test("every response carries the security baseline, and the Worker's 301 the sam
   assert.equal(moved.headers.get("location"), "https://icons.example/ar/");
   for (const [name, value] of Object.entries(all))
     assert.equal(moved.headers.get(name), value, name);
+  assert.equal(moved.headers.get("cache-control"), "public, max-age=3600");
+});
+
+test("only a GET or HEAD on an old host moves, to the same path and query", async () => {
+  const { moveFor } = await import("../worker/move.mjs");
+  const site = { iconsOrigin: "https://icons.example", redirectHosts: ["icons.old.example"] };
+  for (const method of ["GET", "HEAD"]) {
+    const res = moveFor(new Request("https://icons.old.example/ar/?q=search", { method }), site);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), "https://icons.example/ar/?q=search");
+    assert.equal(res.headers.get("cache-control"), "public, max-age=3600");
+  }
+  for (const method of ["POST", "PUT", "DELETE", "OPTIONS"]) {
+    const res = moveFor(new Request("https://icons.old.example/ar/", { method }), site);
+    assert.equal(res, null, method);
+  }
+  assert.equal(moveFor(new Request("https://icons.example/ar/"), site), null);
+  assert.equal(moveFor(new Request("https://preview.icons.workers.dev/ar/"), site), null);
+  const same = { iconsOrigin: "https://icons.example", redirectHosts: ["icons.example"] };
+  assert.equal(moveFor(new Request("https://icons.example/"), same), null);
 });
