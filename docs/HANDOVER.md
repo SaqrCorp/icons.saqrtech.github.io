@@ -38,7 +38,9 @@ pnpm run build && pnpm exec wrangler dev --config wrangler.jsonc   # as deployed
 The Worker has no deploy workflow. Cloudflare Workers Builds is connected to this repository: every push to `main`
 runs `pnpm run build`, then `npx wrangler deploy` (Wrangler pinned in `devDependencies`, Node from `.node-version`).
 A failed build changes nothing live; it shows as the check run "Workers Builds: icons" and `deploy-failure.yml` opens
-an issue. By hand, with Wrangler signed in to the right account: `pnpm run deploy:worker`.
+an issue. By hand, with Wrangler signed in to the right account: `pnpm run deploy:worker`. When that check run
+succeeds, `indexnow.yml` sends the sitemap's URLs to IndexNow (Bing, Yandex, Naver, Seznam; Google does not use it)
+with the public key in `website/public/<key>.txt`; it needs no account or secret and never fails a deploy.
 
 Roll back: Cloudflare dashboard, Workers and Pages, `icons`, Deployments, Rollback on the last good version (the last
 100 are kept), or `pnpm exec wrangler versions list` and `pnpm exec wrangler rollback <version-id> --message
