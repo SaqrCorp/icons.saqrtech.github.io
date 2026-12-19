@@ -14,14 +14,14 @@ from old hosts. No database, no storage binding, no server state. Details: `READ
 
 Accounts and who holds them: [INVENTORY.md](https://github.com/SaqrCorp/SadimBrowser-internal/blob/main/handover/INVENTORY.md#icons-site) and [ACCESS.md](https://github.com/SaqrCorp/SadimBrowser-internal/blob/main/handover/ACCESS.md#icons-site).
 
-| What | Where |
-| --- | --- |
-| Source | GitHub `SaqrCorp/icons.saqrtech.github.io` (public), branch `main` |
+| What              | Where                                                                                                                                                                                                                        |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source            | GitHub `SaqrCorp/icons.saqrtech.github.io` (public), branch `main`                                                                                                                                                           |
 | Catalogue and CDN | Worker `icons` on Saqr Tech's main Cloudflare account (the one with the `saqrcorp.tech` zone): custom domain `icons.saqrcorp.tech`, and `icons.sqr.workers.dev` (on; its pages 301 to the custom domain, its CDN files stay) |
-| Worker config | `wrangler.jsonc`: `ASSETS` binding over `website/dist`, `worker/index.js` for the pages in `run_worker_first`, Workers Logs on |
-| GitHub Pages | Legacy build of `main` at the root: `https://saqrcorp.github.io/icons.saqrtech.github.io/` |
-| npm | `saqr-icons` (unscoped), published by `.github/workflows/publish-npm.yml`; not published yet |
-| Checks | `ci.yml`, `codeql.yml`, `scorecard.yml`, `production.yml` (daily), `deploy-failure.yml` |
+| Worker config     | `wrangler.jsonc`: `ASSETS` binding over `website/dist`, `worker/index.js` for the pages in `run_worker_first`, Workers Logs on                                                                                               |
+| GitHub Pages      | Legacy build of `main` at the root: `https://saqrcorp.github.io/icons.saqrtech.github.io/`                                                                                                                                   |
+| npm               | `saqr-icons` (unscoped), published by `.github/workflows/publish-npm.yml`; not published yet                                                                                                                                 |
+| Checks            | `ci.yml`, `codeql.yml`, `scorecard.yml`, `production.yml` (daily), `deploy-failure.yml`                                                                                                                                      |
 
 ## Run it locally
 
@@ -58,13 +58,13 @@ Actions free on GitHub's runners for a public repository, where every workflow r
 
 ## Secrets and variables
 
-| Name | Kind | What reads it | What breaks |
-| --- | --- | --- | --- |
-| `NPM_TOKEN` | Repository secret; npm granular token, read and write packages, 7 days. First publish only, then deleted | `publish-npm.yml` (`NODE_AUTH_TOKEN`) | Missing before the first publish: npm refuses it. Left in place after: a needless key that can publish |
-| npm trusted publisher | npm package setting (organisation `SaqrCorp`, this repository, `publish-npm.yml`, environment `npm`) | npm, through GitHub's OIDC token (`id-token: write`) | Repository, workflow or environment renamed: publishing fails |
-| Environment `npm` | GitHub environment with required reviewers and the tag rule `icons-v*` | `publish-npm.yml` | Missing: the job runs with no approval. Wrong reviewer: nobody can approve |
-| `GITHUB_TOKEN` | Automatic, per workflow run | `deploy-failure.yml`, `production.yml` (issues) | Nothing to rotate |
-| Workers Builds connection | Cloudflare's GitHub app on `SaqrCorp`, with access to this repository | Workers Builds | Removed or repository not granted: pushes stop deploying, silently |
+| Name                      | Kind                                                                                                     | What reads it                                        | What breaks                                                                                            |
+| ------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `NPM_TOKEN`               | Repository secret; npm granular token, read and write packages, 7 days. First publish only, then deleted | `publish-npm.yml` (`NODE_AUTH_TOKEN`)                | Missing before the first publish: npm refuses it. Left in place after: a needless key that can publish |
+| npm trusted publisher     | npm package setting (organisation `SaqrCorp`, this repository, `publish-npm.yml`, environment `npm`)     | npm, through GitHub's OIDC token (`id-token: write`) | Repository, workflow or environment renamed: publishing fails                                          |
+| Environment `npm`         | GitHub environment with required reviewers and the tag rule `icons-v*`                                   | `publish-npm.yml`                                    | Missing: the job runs with no approval. Wrong reviewer: nobody can approve                             |
+| `GITHUB_TOKEN`            | Automatic, per workflow run                                                                              | `deploy-failure.yml`, `production.yml` (issues)      | Nothing to rotate                                                                                      |
+| Workers Builds connection | Cloudflare's GitHub app on `SaqrCorp`, with access to this repository                                    | Workers Builds                                       | Removed or repository not granted: pushes stop deploying, silently                                     |
 
 The Worker itself has no secrets and no variables. How to make, set, check and remove each:
 [SECRETS.md](https://github.com/SaqrCorp/SadimBrowser-internal/blob/main/handover/SECRETS.md#icons-site).

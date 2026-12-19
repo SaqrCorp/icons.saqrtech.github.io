@@ -42,14 +42,14 @@ third-party write-ups are marked secondary. Nothing here copies another company'
    security@ under the description. Every address comes from `site.config.json`. The 404 page carries a short
    version. Updated 2026-12-15 against the Saqr Tech footer in SaqrCorp/saqrcorp.github.io
    (`src/components/Footer.astro`).
-8. **A legal page of its own.** `/legal/` and `/ar/legal/` sum up the licences with a credit line to copy,
+6. **A legal page of its own.** `/legal/` and `/ar/legal/` sum up the licences with a credit line to copy,
    what the website keeps in the browser, trademarks and security, the way lucide.dev/license states its
    licence on its own site (read 2026-12-15). The Saqr Tech privacy policy covers only the Saqr Tech site,
    so the catalogue cannot link to it as its own.
-6. **Link cards per language.** Each page has its own title, a description of about 150 to 160 characters,
+7. **Link cards per language.** Each page has its own title, a description of about 150 to 160 characters,
    `og:image` at 1200 x 630, `og:image:alt` and `twitter:image:alt`. No `twitter:site`: Saqr Tech has no X
    account.
-7. **Calm copy.** No lines about languages, process or values; the set and its facts speak. The phrases the
+8. **Calm copy.** No lines about languages, process or values; the set and its facts speak. The phrases the
    owner banned on 2026-12-14 are listed in `.github/CONTRIBUTING.md`.
 
 ## What does not fit
