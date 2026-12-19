@@ -11,7 +11,11 @@
     "url": "https://github.com/SaqrCorp/icons.saqrtech.github.io.git",
     "directory": "packages/core"
   },
-  "keywords": ["icons", "svg", "saqr-icons"],
+  "keywords": [
+    "icons",
+    "svg",
+    "saqr-icons"
+  ],
   "publishConfig": {
     "access": "public"
   },

@@ -22,11 +22,11 @@ commit, the steps to reproduce, and anything else that helps.
 
 ## What happens next
 
-| Step | Target |
-|---|---|
-| Acknowledge the report | 3 working days |
-| Confirm or reject the issue, with a planned fix | 14 days |
-| Publish the fix and a GitHub Security Advisory | As soon as the fix ships |
+| Step                                            | Target                   |
+| ----------------------------------------------- | ------------------------ |
+| Acknowledge the report                          | 3 working days           |
+| Confirm or reject the issue, with a planned fix | 14 days                  |
+| Publish the fix and a GitHub Security Advisory  | As soon as the fix ships |
 
 We credit you in the advisory unless you prefer to stay anonymous. Please give
 us a reasonable time to publish a fix before you disclose the issue publicly:

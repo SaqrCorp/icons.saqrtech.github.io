@@ -11,11 +11,11 @@ import type { TranslationKeys } from "./i18n/en.js";
 import { closeModal, renderModal } from "./icon-dialog.js";
 import { matchesTerms, normalizeText, queryTerms, searchText } from "./search.js";
 import {
-  type ShellContext,
   dictionary,
   formatNumber,
   homePath,
   renderShellMarkup,
+  type ShellContext,
 } from "./shell.js";
 import { escapeHtml, icon, syncUrl } from "./utils.js";
 

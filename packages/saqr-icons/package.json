@@ -14,7 +14,12 @@
   "bugs": {
     "url": "https://github.com/SaqrCorp/icons.saqrtech.github.io/issues"
   },
-  "keywords": ["icons", "svg", "saqr-icons", "lucide"],
+  "keywords": [
+    "icons",
+    "svg",
+    "saqr-icons",
+    "lucide"
+  ],
   "publishConfig": {
     "access": "public",
     "provenance": true
@@ -29,7 +34,14 @@
     "./svg/*": "./dist/svg/*",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "LICENSE-CC-BY-4.0", "LICENSE-LUCIDE", "LICENSE-MIT", "NOTICE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE-CC-BY-4.0",
+    "LICENSE-LUCIDE",
+    "LICENSE-MIT",
+    "NOTICE"
+  ],
   "engines": {
     "node": ">=18"
   },

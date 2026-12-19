@@ -16,6 +16,7 @@ All icons live in `icons/outline/<id>.svg` and are indexed in `metadata/icons.js
    - No `<script>`, no `on*` event handlers, no external URLs, no raster `<image>` elements.
 2. Add the matching record to `metadata/icons.json` and assign an unused PUA codepoint (`0xE001+`) in `metadata/codepoints.json` (**never** reassign an existing codepoint).
 3. Run the full verification suite:
+
    ```bash
    pnpm validate
    pnpm lint
@@ -65,12 +66,12 @@ Arabic, the same spirit, written natively, never translated from the English: no
 «تجربة فريدة», «بكل سهولة», «كل ما تحتاجه», «عالم من», «اكتشف», «قوي» as praise, rhetorical questions or three
 adjectives in a row.
 
-| Instead of | Write |
-| --- | --- |
-| "2,055 interface icons on one grid and one stroke, ready for your app." | "Lucide's icons with a 1.75 stroke, square ends and sharp corners. Copy one as SVG or download them all." |
-| "Every icon as a standalone SVG. For design tools, apps and build pipelines." | "Every icon as its own SVG file, in one ZIP with the metadata and license files." |
-| "Saqr Icons: 2,055 interface icons by Saqr Tech..." | "2,055 outline icons in 38 categories, based on Lucide, with a 1.75 stroke and square ends." |
-| «٢٬٠٥٥ أيقونة للواجهات، على شبكةٍ واحدة وخطٍّ واحد، جاهزةٌ لتطبيقك.» | «أيقونات Lucide بخطٍّ سُمكه ١٫٧٥، أطرافه مربّعة وزواياه حادّة.» |
+| Instead of                                                                    | Write                                                                                                     |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| "2,055 interface icons on one grid and one stroke, ready for your app."       | "Lucide's icons with a 1.75 stroke, square ends and sharp corners. Copy one as SVG or download them all." |
+| "Every icon as a standalone SVG. For design tools, apps and build pipelines." | "Every icon as its own SVG file, in one ZIP with the metadata and license files."                         |
+| "Saqr Icons: 2,055 interface icons by Saqr Tech..."                           | "2,055 outline icons in 38 categories, based on Lucide, with a 1.75 stroke and square ends."              |
+| «٢٬٠٥٥ أيقونة للواجهات، على شبكةٍ واحدة وخطٍّ واحد، جاهزةٌ لتطبيقك.»              | «أيقونات Lucide بخطٍّ سُمكه ١٫٧٥، أطرافه مربّعة وزواياه حادّة.»                                                |
 
 ## Owner decisions, 15 December 2026
 

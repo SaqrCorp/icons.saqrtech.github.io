@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { type Plugin, defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import type { CatalogueCategory, Lang } from "./src/app-state.js";
 import {
   ICONS_ORIGIN,

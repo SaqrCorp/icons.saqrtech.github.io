@@ -6,21 +6,21 @@ third-party write-ups are marked secondary. Nothing here copies another company'
 
 ## Sources
 
-| Page | What it does |
-| --- | --- |
-| https://www.apple.com/macbook-air/ | The product name is the only headline; short section names follow, each with a line on what the person gets. The description is one sentence of facts. |
-| https://www.apple.com/safari/ | Name, one line, then named features with a measured claim and a footnote. |
-| https://www.apple.com/newsroom/ | Dated stories with a category and downloadable images; the footer groups links in columns. |
-| https://stripe.com | One sentence on what it is, then sections by job; `twitter:card` is `summary_large_image`. Secondary: https://iter0.com/blog/stripe-homepage-decoded |
-| https://linear.app, https://linear.app/changelog | The product itself is the main picture; the changelog is dated entries with a picture each. Secondary: https://styles.refero.design, https://designmd.cc |
-| https://vercel.com | A short headline, one primary and one secondary button. Secondary: https://designmunk.com, https://hero.gallery |
-| https://www.cloudflare.com, https://blog.cloudflare.com | Proof is a number with its scope; the blog is dated posts; the footer groups links. |
-| https://brave.com, https://brave.com/download/ | One download button for the visitor's platform, the others below it. |
-| https://www.mozilla.org/en-US/firefox/new/ | A headline on what the person gets, one download button, many `hreflang` alternates. |
-| https://proton.me, https://proton.me/mail | A dated count with its scope; footer columns where each product links its siblings. |
-| https://www.anthropic.com, https://openai.com, https://about.google | `twitter:image:alt` set; `about.google` describes the picture in it. |
-| https://about.meta.com | A one-line mission, then products, then news. |
-| https://www.microsoft.com/en-us | Refused automated requests; not read. |
+| Page                                                                | What it does                                                                                                                                             |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| https://www.apple.com/macbook-air/                                  | The product name is the only headline; short section names follow, each with a line on what the person gets. The description is one sentence of facts.   |
+| https://www.apple.com/safari/                                       | Name, one line, then named features with a measured claim and a footnote.                                                                                |
+| https://www.apple.com/newsroom/                                     | Dated stories with a category and downloadable images; the footer groups links in columns.                                                               |
+| https://stripe.com                                                  | One sentence on what it is, then sections by job; `twitter:card` is `summary_large_image`. Secondary: https://iter0.com/blog/stripe-homepage-decoded     |
+| https://linear.app, https://linear.app/changelog                    | The product itself is the main picture; the changelog is dated entries with a picture each. Secondary: https://styles.refero.design, https://designmd.cc |
+| https://vercel.com                                                  | A short headline, one primary and one secondary button. Secondary: https://designmunk.com, https://hero.gallery                                          |
+| https://www.cloudflare.com, https://blog.cloudflare.com             | Proof is a number with its scope; the blog is dated posts; the footer groups links.                                                                      |
+| https://brave.com, https://brave.com/download/                      | One download button for the visitor's platform, the others below it.                                                                                     |
+| https://www.mozilla.org/en-US/firefox/new/                          | A headline on what the person gets, one download button, many `hreflang` alternates.                                                                     |
+| https://proton.me, https://proton.me/mail                           | A dated count with its scope; footer columns where each product links its siblings.                                                                      |
+| https://www.anthropic.com, https://openai.com, https://about.google | `twitter:image:alt` set; `about.google` describes the picture in it.                                                                                     |
+| https://about.meta.com                                              | A one-line mission, then products, then news.                                                                                                            |
+| https://www.microsoft.com/en-us                                     | Refused automated requests; not read.                                                                                                                    |
 
 ## What fits Saqr Icons
 

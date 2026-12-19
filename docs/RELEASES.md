@@ -1,10 +1,12 @@
 # Releases & Publishing
 
 ## Versioning
+
 - All packages (`@saqr-tech/icons`, `@saqr-tech/icons-react`, `@saqr-tech/icons-svelte`) follow Semantic Versioning (`MAJOR.MINOR.PATCH`).
 - Existing PUA codepoints in `metadata/codepoints.json` are immutable across all releases.
 
 ## Pre-Release Verification
+
 ```bash
 pnpm validate
 pnpm lint
@@ -56,14 +58,14 @@ That is a daily check from one place. An outage between two runs is found by a u
 
 ## CI and code scanning
 
-| Workflow | Runs on | What it does |
-| --- | --- | --- |
-| `ci.yml` | Every pull request and push to `main` | Lint, build, tests, an offline check of every link in `website/dist`, the `security.txt` expiry (fails from 30 days before it and when it is more than a year ahead, RFC 9116), and Lighthouse CI on `/` and `/ar/` (`lighthouserc.json`: accessibility, best practices and SEO 95 or more, performance 90 or more, layout shift 0.05 or less) |
-| `codeql.yml` | Pull requests, `main`, weekly | CodeQL `security-extended` queries for JavaScript and TypeScript and for the workflow files. Leave the repository's CodeQL default setup off: the two cannot run together |
-| `scorecard.yml` | `main`, weekly, branch protection changes | OpenSSF Scorecard; results under Security, Code scanning, and on scorecard.dev |
-| `production.yml` | Daily | The live checks above |
-| `deploy-failure.yml` | A Workers Build of `main` fails | Opens the deploy issue above |
-| `publish-npm.yml` | An `icons-v*` tag | Publishes `saqr-icons` (below) |
+| Workflow             | Runs on                                   | What it does                                                                                                                                                                                                                                                                                                                                   |
+| -------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`             | Every pull request and push to `main`     | Lint, build, tests, an offline check of every link in `website/dist`, the `security.txt` expiry (fails from 30 days before it and when it is more than a year ahead, RFC 9116), and Lighthouse CI on `/` and `/ar/` (`lighthouserc.json`: accessibility, best practices and SEO 95 or more, performance 90 or more, layout shift 0.05 or less) |
+| `codeql.yml`         | Pull requests, `main`, weekly             | CodeQL `security-extended` queries for JavaScript and TypeScript and for the workflow files. Leave the repository's CodeQL default setup off: the two cannot run together                                                                                                                                                                      |
+| `scorecard.yml`      | `main`, weekly, branch protection changes | OpenSSF Scorecard; results under Security, Code scanning, and on scorecard.dev                                                                                                                                                                                                                                                                 |
+| `production.yml`     | Daily                                     | The live checks above                                                                                                                                                                                                                                                                                                                          |
+| `deploy-failure.yml` | A Workers Build of `main` fails           | Opens the deploy issue above                                                                                                                                                                                                                                                                                                                   |
+| `publish-npm.yml`    | An `icons-v*` tag                         | Publishes `saqr-icons` (below)                                                                                                                                                                                                                                                                                                                 |
 
 Every action is pinned to a full commit SHA with its release in a comment (GitHub, "Secure use reference", read 15 December 2026: <https://docs.github.com/en/actions/reference/security/secure-use>). Each workflow grants `contents: read` and gives write access only to the job that needs it. `.github/dependabot.yml` proposes npm (root, website, every package) and GitHub Actions updates every Monday, grouped, once a release is seven days old. `ci.yml` and `scorecard.yml` run on GitHub's own runners (free for a public repository; Scorecard publishes only from them), the rest on Blacksmith.
 
