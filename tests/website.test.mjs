@@ -416,6 +416,30 @@ test("every response carries the security baseline, and the Worker's 301 the sam
   assert.equal(moved.headers.get("cache-control"), "public, max-age=3600");
 });
 
+test("a bundle the build does not have answers 404 without the folder's immutable header", async () => {
+  const { STATIC_PREFIX, MISSING_CACHE, missing, missingFile } = await import(
+    "../worker/static-file.mjs"
+  );
+  assert.equal(STATIC_PREFIX, "/assets/");
+  const page = new Response("not found", {
+    status: 404,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=31536000, immutable",
+    },
+  });
+  assert.equal(missing(page), true);
+  assert.equal(missing(new Response("ok", { status: 200 })), false);
+  const answer = missingFile(page);
+  assert.equal(answer.status, 404);
+  assert.equal(answer.headers.get("cache-control"), MISSING_CACHE);
+  assert.equal(await answer.text(), "not found");
+  // The site's own security headers, as on its 301, since _headers never sees this response.
+  const { SECURITY_HEADERS } = await import("../worker/security-headers.mjs");
+  for (const [name, value] of Object.entries(SECURITY_HEADERS))
+    assert.equal(answer.headers.get(name), value, name);
+});
+
 test("only a GET or HEAD on an old host moves, to the same path and query", async () => {
   const { moveFor } = await import("../worker/move.mjs");
   const site = { iconsOrigin: "https://icons.example", redirectHosts: ["icons.old.example"] };
