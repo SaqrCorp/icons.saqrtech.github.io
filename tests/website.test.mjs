@@ -416,6 +416,43 @@ test("every response carries the security baseline, and the Worker's 301 the sam
   assert.equal(moved.headers.get("cache-control"), "public, max-age=3600");
 });
 
+test("a bundle the build does not have answers 404 without the folder's immutable header", async () => {
+  const { STATIC_PREFIX, MISSING_CACHE, missing, missingFile } = await import(
+    "../worker/static-file.mjs"
+  );
+  assert.equal(STATIC_PREFIX, "/assets/");
+  const page = new Response("not found", {
+    status: 404,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=31536000, immutable",
+    },
+  });
+  assert.equal(missing(page), true);
+  assert.equal(missing(new Response("ok", { status: 200 })), false);
+  const answer = missingFile(page);
+  assert.equal(answer.status, 404);
+  assert.equal(answer.headers.get("cache-control"), MISSING_CACHE);
+  assert.equal(await answer.text(), "not found");
+  // The site's own security headers, as on its 301, since _headers never sees this response.
+  const { SECURITY_HEADERS } = await import("../worker/security-headers.mjs");
+  for (const [name, value] of Object.entries(SECURITY_HEADERS))
+    assert.equal(answer.headers.get(name), value, name);
+});
+
+test("a bundle on an old host is served as before, never moved", async () => {
+  const { isStatic } = await import("../worker/static-file.mjs");
+  assert.equal(isStatic(new Request("https://icons.old.example/assets/index-abc.js")), true);
+  assert.equal(isStatic(new Request("https://icons.old.example/ar/")), false);
+  assert.equal(isStatic(new Request("https://icons.example/generated/site.css")), false);
+  // The Worker moves an old host only for a path the static folder does not own, so a file
+  // keeps answering on every host as it did before (worker/index.js).
+  const source = read("worker/index.js");
+  const guard = source.indexOf("if (!staticFile)");
+  const move = source.indexOf("moveFor(request, site)");
+  assert.ok(guard !== -1 && guard < move, "moveFor runs only inside the static-file guard");
+});
+
 test("only a GET or HEAD on an old host moves, to the same path and query", async () => {
   const { moveFor } = await import("../worker/move.mjs");
   const site = { iconsOrigin: "https://icons.example", redirectHosts: ["icons.old.example"] };

@@ -2,15 +2,29 @@
   "name": "icons",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  // Runs only for the pages in run_worker_first, to move them to the custom
-  // domain once site.config.json lists old hosts in redirectHosts. Every other
-  // request is a static asset and never runs the script.
+  // Runs only for the pages and the /assets files in run_worker_first: the pages
+  // move to the custom domain once site.config.json lists old hosts in
+  // redirectHosts, and a missing bundle answers 404 without the folder's immutable
+  // header. Every other request is a static asset and never runs the script.
   "main": "./worker/index.js",
   "assets": {
     "directory": "./website/dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/", "/ar", "/ar/", "/legal", "/legal/", "/ar/legal", "/ar/legal/"]
+    // The pages, and /assets: a bundle the build does not have answers 404 with
+    // the folder's immutable header from _headers, which a browser then keeps for
+    // a year (worker/static-file.mjs). Every other request is a static asset and
+    // never runs the script.
+    "run_worker_first": [
+      "/",
+      "/ar",
+      "/ar/",
+      "/legal",
+      "/legal/",
+      "/ar/legal",
+      "/ar/legal/",
+      "/assets/*"
+    ]
   },
   // Pull request previews (npx wrangler preview) need this block; empty,
   // because the site has no variables or storage bindings.

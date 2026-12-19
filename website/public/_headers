@@ -1,5 +1,6 @@
-# worker/index.js sends the /* headers on its own 301 too (worker/security-headers.mjs,
-# kept equal by tests/website.test.mjs).
+# worker/index.js sends the /* headers on its own 301 and on its 404 for a missing
+# /assets file too (worker/security-headers.mjs, kept equal by tests/website.test.mjs);
+# that 404 carries no immutable header, so a cache does not keep it for a year.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
