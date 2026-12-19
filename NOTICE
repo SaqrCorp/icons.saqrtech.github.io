@@ -6,6 +6,9 @@ Icon Artwork Provenance:
   (https://lucide.dev/): Saqr Icons redraws each one with a 1.75 stroke,
   square line caps, and mitered joins. Some Lucide icons are themselves
   derived from Feather (https://feathericons.com/); LICENSE-LUCIDE lists them.
+- metadata/search-tags.json, the search synonyms ("delete" for trash), is
+  taken from Lucide's tags.json (Lucide 1.92.0) and stays under the ISC
+  License in LICENSE-LUCIDE.
 
 Licensing Scope:
 - Files derived from Lucide remain under the ISC License

@@ -44,3 +44,43 @@ export function searchText(parts: string[]): string {
 export function matchesTerms(text: string, terms: string[]): boolean {
   return terms.every((term) => text.includes(term));
 }
+
+/** Word lists with folded keys and values, ready for expandTerms. */
+export function foldWords(words: Record<string, string[]>): Map<string, string[]> {
+  return new Map(
+    Object.entries(words).map(([key, values]) => [normalizeText(key), values.map(normalizeText)]),
+  );
+}
+
+// Arabic clitics a word may carry: "and the", "with the", "for the", "the", "and".
+const ARABIC_PREFIXES = ["وال", "بال", "فال", "كال", "لل", "ال", "و"];
+
+function lookUp(term: string, words: Map<string, string[]>): string[] {
+  const direct = words.get(term);
+  if (direct) return direct;
+  for (const prefix of ARABIC_PREFIXES) {
+    if (term.startsWith(prefix) && term.length - prefix.length >= 2) {
+      const found = words.get(term.slice(prefix.length));
+      if (found) return found;
+    }
+  }
+  return [];
+}
+
+/**
+ * Each query word with the words it also stands for, so «بحث» finds the icon
+ * named search. A group matches when the text holds any word in it.
+ */
+export function expandTerms(terms: string[], words: Map<string, string[]>): string[][] {
+  return terms.map((term) => [term, ...lookUp(term, words)]);
+}
+
+export function matchesGroups(text: string, groups: string[][]): boolean {
+  return groups.every((group) => group.some((word) => text.includes(word)));
+}
+
+/** True when the ID's words are, in order, one word from each group: "سهم يسار" and arrow-left. */
+export function isExactId(id: string, groups: string[][]): boolean {
+  const words = id.split(" ");
+  return words.length === groups.length && words.every((word, i) => groups[i]?.includes(word));
+}

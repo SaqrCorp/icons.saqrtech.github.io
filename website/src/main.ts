@@ -5,11 +5,27 @@ import "@fontsource/cairo/700.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import { type CatalogueData, type CatalogueIcon, PAGE_SIZE, state } from "./app-state.js";
+import {
+  bindMenu,
+  bindThemeButton,
+  closeMenuOnEscape,
+  rememberLanguage,
+  setMenuOpen,
+} from "./chrome.js";
 import { ICONS_ORIGIN, ogImagePath } from "./constants.js";
 import { CATEGORY_NAMES_AR } from "./i18n/categories.js";
 import type { TranslationKeys } from "./i18n/en.js";
+import { SEARCH_WORDS_AR } from "./i18n/search-words-ar.js";
 import { closeModal, renderModal } from "./icon-dialog.js";
-import { matchesTerms, normalizeText, queryTerms, searchText } from "./search.js";
+import {
+  expandTerms,
+  foldWords,
+  isExactId,
+  matchesGroups,
+  normalizeText,
+  queryTerms,
+  searchText,
+} from "./search.js";
 import {
   dictionary,
   formatNumber,
@@ -17,46 +33,84 @@ import {
   renderShellMarkup,
   type ShellContext,
 } from "./shell.js";
-import { escapeHtml, icon, syncUrl } from "./utils.js";
+import { buildSvgMarkup, escapeHtml, icon, syncUrl } from "./utils.js";
 
 const SHORTCUT_KEY = "searchShortcut";
+
+/** Arabic words for common icons, folded once («بحث» finds search). */
+const ARABIC_WORDS = foldWords(SEARCH_WORDS_AR);
 
 function t(): TranslationKeys {
   return dictionary(state.lang);
 }
 
-/** Per icon: its ID as words, and every name it can be found by. */
-const searchIndex = new Map<string, { id: string; all: string }>();
+/**
+ * Per icon: its ID as words, its own names (ID, name, category, tags), and
+ * those plus the synonyms from search-tags.json.
+ */
+const searchIndex = new Map<string, { id: string; own: string; all: string }>();
 
 function indexCatalogue(catalogue: CatalogueData): void {
   const englishNames = new Map(catalogue.categories.map((c): [string, string] => [c.id, c.name]));
   for (const ic of catalogue.icons) {
-    searchIndex.set(ic.id, {
-      id: normalizeText(ic.id),
-      all: searchText([
-        ic.id,
-        ic.name,
-        ic.category,
-        englishNames.get(ic.category) ?? "",
-        CATEGORY_NAMES_AR[ic.category] ?? "",
-        ...ic.tags,
-      ]),
-    });
+    const own = searchText([
+      ic.id,
+      ic.name,
+      ic.category,
+      englishNames.get(ic.category) ?? "",
+      CATEGORY_NAMES_AR[ic.category] ?? "",
+      ...ic.tags,
+    ]);
+    searchIndex.set(ic.id, { id: normalizeText(ic.id), own, all: own });
   }
 }
 
-/** Icons in the category that hold every word of the query; matches on the ID come first. */
+/**
+ * Adds the synonyms from search-tags.json ("delete" finds trash) once the grid
+ * is up. Without them search still matches names and categories.
+ */
+async function loadSearchTags(root: HTMLElement): Promise<void> {
+  let tags: Record<string, string>;
+  try {
+    const res = await fetch("/generated/search-tags.json");
+    if (!res.ok) return;
+    tags = (await res.json()) as Record<string, string>;
+  } catch {
+    return;
+  }
+  for (const [id, words] of Object.entries(tags)) {
+    const entry = searchIndex.get(id);
+    if (entry) entry.all = `${entry.own} ${searchText([words])}`;
+  }
+  if (state.query) renderGrid(root);
+}
+
+/**
+ * Icons in the category that hold every word of the query. The exact ID comes
+ * first, then matches in the ID, then in the icon's own names, in catalogue
+ * order; synonym-only matches come last, shorter IDs first, so "gear" shows
+ * settings before brain-cog.
+ */
 function getFilteredIcons(): CatalogueIcon[] {
   if (!state.catalogue) return [];
-  const terms = queryTerms(state.query);
-  const exact = terms.join(" ");
+  const groups = expandTerms(queryTerms(state.query), ARABIC_WORDS);
   const ranked: [number, CatalogueIcon][] = [];
   for (const ic of state.catalogue.icons) {
     if (state.category !== "all" && ic.category !== state.category) continue;
     const entry = searchIndex.get(ic.id);
-    if (!entry || !matchesTerms(entry.all, terms)) continue;
-    const rank = !terms.length ? 0 : entry.id === exact ? 0 : matchesTerms(entry.id, terms) ? 1 : 2;
-    ranked.push([rank, ic]);
+    if (!entry || !matchesGroups(entry.all, groups)) continue;
+    if (!groups.length) {
+      ranked.push([0, ic]);
+      continue;
+    }
+    const tier = isExactId(entry.id, groups)
+      ? 0
+      : matchesGroups(entry.id, groups)
+        ? 1
+        : matchesGroups(entry.own, groups)
+          ? 2
+          : 3;
+    ranked.push([tier * 100 + (tier === 3 ? entry.id.split(" ").length : 0), ic]);
   }
   return ranked.sort((a, b) => a[0] - b[0]).map(([, ic]) => ic);
 }
@@ -88,6 +142,9 @@ function renderGrid(root: HTMLElement): void {
   const loadMoreEl = root.querySelector<HTMLButtonElement>("#load-more-btn");
 
   if (!gridEl || !emptyEl || !loadMoreEl) return;
+  // The catalogue is here, so the loading reserve goes. A language switch
+  // rebuilds the grid busy, and only this render clears it.
+  gridEl.removeAttribute("aria-busy");
 
   if (filtered.length === 0) {
     gridEl.innerHTML = "";
@@ -97,37 +154,115 @@ function renderGrid(root: HTMLElement): void {
   }
 
   emptyEl.hidden = true;
+  // The copy button stays out of the Tab order, so a keyboard walks the grid
+  // one stop per icon; Shift+Enter on a tile copies the same SVG.
   gridEl.innerHTML = visible
     .map(
       (ic) => `
-      <button
-        type="button"
-        class="icon-card"
-        data-icon-id="${escapeHtml(ic.id)}"
-        aria-label="${escapeHtml(ic.name)}"
-        aria-haspopup="dialog"
-      >
-        ${icon(ic.id, 28)}
-        <span class="icon-label">${escapeHtml(ic.id)}</span>
-      </button>
+      <div class="icon-cell">
+        <button
+          type="button"
+          class="icon-card"
+          data-icon-id="${escapeHtml(ic.id)}"
+          aria-label="${escapeHtml(ic.name)}"
+          aria-haspopup="dialog"
+        >
+          ${icon(ic.id, 28)}
+          <span class="icon-label">${escapeHtml(ic.id)}</span>
+        </button>
+        <button
+          type="button"
+          class="tile-copy"
+          data-copy-svg="${escapeHtml(ic.id)}"
+          tabindex="-1"
+          aria-label="${escapeHtml(dict.copySvgOf.replace("{name}", () => ic.name))}"
+          title="${escapeHtml(dict.copySvg)}"
+        >${icon("copy", 16)}</button>
+      </div>
     `,
     )
     .join("");
 
   loadMoreEl.hidden = visible.length >= filtered.length;
+}
 
-  for (const btn of gridEl.querySelectorAll<HTMLButtonElement>(".icon-card")) {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.iconId;
-      const found = state.catalogue?.icons.find((ic) => ic.id === id) ?? null;
-      if (found) {
-        state.lastFocused = btn;
-        state.selectedIcon = found;
-        syncUrl();
-        renderModal(root, t);
-      }
-    });
+function iconById(id: string | undefined): CatalogueIcon | null {
+  return state.catalogue?.icons.find((ic) => ic.id === id) ?? null;
+}
+
+function openIcon(root: HTMLElement, found: CatalogueIcon, from: HTMLElement): void {
+  state.lastFocused = from;
+  state.selectedIcon = found;
+  syncUrl();
+  renderModal(root, t);
+}
+
+const copyTimers = new WeakMap<HTMLElement, number>();
+
+/**
+ * Copies an icon's SVG from its tile, with the dialog's current size, stroke
+ * and color, so it matches the dialog's Copy SVG. The tile says "Copied" for a
+ * moment and the status line tells a screen reader. If the browser refuses,
+ * the dialog opens, where the code can be selected by hand.
+ */
+async function copyFromTile(root: HTMLElement, found: CatalogueIcon, cell: HTMLElement) {
+  const dict = t();
+  const svg = buildSvgMarkup(found, state.previewSize, state.previewStroke, state.previewColor);
+  try {
+    await navigator.clipboard.writeText(svg);
+  } catch {
+    const card = cell.querySelector<HTMLElement>(".icon-card") ?? cell;
+    openIcon(root, found, card);
+    root.querySelector<HTMLDetailsElement>(".source-details")?.setAttribute("open", "");
+    return;
   }
+  const label = cell.querySelector<HTMLElement>(".icon-label");
+  const button = cell.querySelector<HTMLElement>(".tile-copy");
+  if (label) {
+    label.textContent = dict.copied;
+    label.classList.add("is-copied");
+  }
+  button?.classList.add("is-copied");
+  if (button) button.innerHTML = icon("check", 16);
+  window.clearTimeout(copyTimers.get(cell));
+  copyTimers.set(
+    cell,
+    window.setTimeout(() => {
+      if (label) {
+        label.textContent = found.id;
+        label.classList.remove("is-copied");
+      }
+      button?.classList.remove("is-copied");
+      if (button) button.innerHTML = icon("copy", 16);
+    }, 1500),
+  );
+  const status = root.querySelector<HTMLElement>("#grid-status");
+  if (status) {
+    // Emptied first, so a second copy of the same icon is read again.
+    status.textContent = "";
+    window.setTimeout(() => {
+      status.textContent = dict.svgCopiedOf.replace("{name}", () => `\u2068${found.name}\u2069`);
+    }, 50);
+  }
+}
+
+/** One listener for every tile: open the dialog, or copy with the corner button or Shift. */
+function bindGrid(root: HTMLElement): void {
+  const gridEl = root.querySelector<HTMLElement>("#icon-grid");
+  gridEl?.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const cell = target?.closest<HTMLElement>(".icon-cell");
+    const copyBtn = target?.closest<HTMLElement>(".tile-copy");
+    const card = target?.closest<HTMLElement>(".icon-card");
+    if (!cell) return;
+    if (copyBtn || (card && event.shiftKey)) {
+      const found = iconById(copyBtn?.dataset.copySvg ?? card?.dataset.iconId);
+      if (found) void copyFromTile(root, found, cell);
+      return;
+    }
+    const found = card ? iconById(card.dataset.iconId) : null;
+    if (card && found) openIcon(root, found, card);
+  });
 }
 
 function updateCategoryUi(root: HTMLElement): void {
@@ -160,14 +295,6 @@ function setQuery(root: HTMLElement, query: string): void {
   syncUrl();
   updateSearchUi(root);
   renderGrid(root);
-}
-
-function setMenuOpen(root: HTMLElement, open: boolean): void {
-  const header = root.querySelector<HTMLElement>(".site-header");
-  const button = root.querySelector<HTMLButtonElement>("#menu-btn");
-  if (!header || !button) return;
-  header.classList.toggle("menu-open", open);
-  button.setAttribute("aria-expanded", String(open));
 }
 
 function updateDocumentMetadata(dict: TranslationKeys): void {
@@ -214,14 +341,6 @@ function shellContext(): ShellContext {
     dark: document.documentElement.classList.contains("dark"),
     shortcutOn: state.shortcutOn,
   };
-}
-
-function rememberLanguage(lang: string): void {
-  try {
-    localStorage.setItem("lang", lang);
-  } catch {
-    // ignore storage errors
-  }
 }
 
 function switchLanguage(root: HTMLElement, origin: string): void {
@@ -276,31 +395,9 @@ function bindShell(root: HTMLElement): void {
     });
   }
 
-  const themeButton = root.querySelector<HTMLButtonElement>("#btn-theme");
-  themeButton?.setAttribute(
-    "aria-pressed",
-    String(document.documentElement.classList.contains("dark")),
-  );
-  themeButton?.addEventListener("click", () => {
-    const isDark = document.documentElement.classList.toggle("dark");
-    themeButton.setAttribute("aria-pressed", String(isDark));
-    try {
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    } catch {
-      // ignore storage errors
-    }
-    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-      meta.setAttribute("content", isDark ? "#14171d" : "#ffffff");
-    }
-  });
-
-  const menuButton = root.querySelector<HTMLButtonElement>("#menu-btn");
-  menuButton?.addEventListener("click", () => {
-    setMenuOpen(root, menuButton.getAttribute("aria-expanded") !== "true");
-  });
-  for (const link of root.querySelectorAll<HTMLAnchorElement>(".nav-link")) {
-    link.addEventListener("click", () => setMenuOpen(root, false));
-  }
+  bindThemeButton(root);
+  bindMenu(root);
+  bindGrid(root);
 
   const searchInput = root.querySelector<HTMLInputElement>("#search-input");
   if (searchInput && searchInput.value !== state.query) searchInput.value = state.query;
@@ -348,6 +445,19 @@ function bindShell(root: HTMLElement): void {
       closeModal(root, t);
     }
   });
+}
+
+/**
+ * Task first: with a mouse or trackpad, typing starts the search at once. Not
+ * on a touch screen, where focus opens the keyboard over the page, not when
+ * the address opens an icon or a section, and not if the field is off screen.
+ */
+function focusSearchOnLanding(root: HTMLElement, params: URLSearchParams): void {
+  if (params.get("icon") || window.location.hash) return;
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+  const search = root.querySelector<HTMLInputElement>("#search-input");
+  if (!search || search.getBoundingClientRect().bottom > window.innerHeight) return;
+  search.focus({ preventScroll: true });
 }
 
 function readShortcutSetting(): boolean {
@@ -399,6 +509,7 @@ async function init(): Promise<void> {
   // only bind it. A page without it (an old cached copy) gets it rendered here.
   if (!root.querySelector(".site-header")) root.innerHTML = renderShellMarkup(shellContext());
   bindShell(root);
+  focusSearchOnLanding(root, params);
 
   window.matchMedia("(min-width: 60rem)").addEventListener("change", (event) => {
     if (event.matches) setMenuOpen(root, false);
@@ -410,11 +521,7 @@ async function init(): Promise<void> {
         closeModal(root, t);
         return;
       }
-      const menuButton = root.querySelector<HTMLButtonElement>("#menu-btn");
-      if (menuButton?.getAttribute("aria-expanded") === "true") {
-        setMenuOpen(root, false);
-        menuButton.focus();
-      }
+      closeMenuOnEscape(root);
       return;
     }
 
@@ -448,6 +555,7 @@ async function init(): Promise<void> {
 async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promise<void> {
   const countEl = root.querySelector<HTMLElement>("#results-count");
   const retryEl = root.querySelector<HTMLButtonElement>("#retry-btn");
+  const gridEl = root.querySelector<HTMLElement>("#icon-grid");
   // Stays visible while a retry is pending, so a keyboard user keeps focus on it.
   retryEl?.setAttribute("aria-disabled", "true");
   if (countEl) {
@@ -459,6 +567,7 @@ async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promis
     if (!catalogueRes.ok) throw new Error(`HTTP ${catalogueRes.status}`);
     state.catalogue = (await catalogueRes.json()) as CatalogueData;
   } catch {
+    gridEl?.removeAttribute("aria-busy");
     if (countEl) {
       countEl.textContent = t().loadError;
       countEl.classList.add("load-error");
@@ -484,6 +593,7 @@ async function loadCatalogue(root: HTMLElement, params: URLSearchParams): Promis
 
   renderGrid(root);
   renderModal(root, t);
+  void loadSearchTags(root);
 }
 
 void init();

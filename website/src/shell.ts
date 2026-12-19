@@ -8,11 +8,13 @@
 import type { CatalogueCategory, Lang } from "./app-state.js";
 import {
   COMMUNITY_ORIGIN,
+  CONTACT_EMAIL,
   ICONS_ORIGIN,
   OPERATOR,
   PRODUCTS,
   REPO_URL,
   SAQR_TECH_ORIGIN,
+  SECURITY_EMAIL,
 } from "./constants.js";
 import { ar } from "./i18n/ar.js";
 import { categoryName } from "./i18n/categories.js";
@@ -30,11 +32,18 @@ export interface ShellContext {
   query: string;
   dark: boolean;
   shortcutOn: boolean;
+  /** The catalogue, or the legal page, which has no search or grid. */
+  page?: "home" | "legal";
 }
 
 /** Each language has its own address: English at /, Arabic at /ar/. */
 export function homePath(lang: Lang): string {
   return lang === "ar" ? "/ar/" : "/";
+}
+
+/** The legal page: licences, privacy, trademarks and security, at /legal/ and /ar/legal/. */
+export function legalPath(lang: Lang): string {
+  return `${homePath(lang)}legal/`;
 }
 
 export function dictionary(lang: Lang): TranslationKeys {
@@ -57,15 +66,23 @@ function lockup(width: number, height: number): string {
   `;
 }
 
-function footerColumn(id: string, title: string, links: [string, string, boolean?][]): string {
+interface FooterLink {
+  href: string;
+  label: string;
+  download?: boolean;
+  /** A release status beside the name, as the Saqr Tech site shows it ("Beta"). */
+  badge?: string;
+}
+
+function footerColumn(id: string, title: string, links: FooterLink[]): string {
   return `
     <nav class="footer-col" aria-labelledby="${id}">
       <h2 id="${id}" class="footer-col-title">${escapeHtml(title)}</h2>
       <ul>
         ${links
           .map(
-            ([href, label, download]) =>
-              `<li><a href="${escapeHtml(href)}"${download ? " download" : ""}>${escapeHtml(label)}</a></li>`,
+            ({ href, label, download, badge }) =>
+              `<li><a href="${escapeHtml(href)}"${download ? " download" : ""}>${escapeHtml(label)}${badge ? ` <span class="footer-badge">${escapeHtml(badge)}</span>` : ""}</a></li>`,
           )
           .join("")}
       </ul>
@@ -82,23 +99,26 @@ function languageLink(
 ): string {
   const otherLang = ctx.lang === "ar" ? "en" : "ar";
   const className = where === "header" ? "utility-btn" : "footer-lang";
+  const href = ctx.page === "legal" ? legalPath(otherLang) : homePath(otherLang);
   return `
-    <a class="${className}" href="${homePath(otherLang)}" hreflang="${otherLang}" lang="${otherLang}" data-lang-switch="${where}">
+    <a class="${className}" href="${href}" hreflang="${otherLang}" lang="${otherLang}" data-lang-switch="${where}">
       ${icon(where === "header" ? "languages" : "globe", size)}
       <span>${escapeHtml(dict.toggleLang)}</span>
     </a>
   `;
 }
 
-function renderHeader(ctx: ShellContext, dict: TranslationKeys): string {
+export function renderHeader(ctx: ShellContext, dict: TranslationKeys): string {
+  // On the legal page the section links lead back to the catalogue page.
+  const section = ctx.page === "legal" ? homePath(ctx.lang) : "";
   return `
     <header class="site-header">
       <div class="container header-inner">
         <a href="${homePath(ctx.lang)}" class="site-logo" aria-label="${escapeHtml(dict.productName)}">${lockup(92, 36)}</a>
         <nav id="site-nav" class="site-nav" aria-label="${escapeHtml(dict.navLabel)}">
           <ul class="nav-list">
-            <li><a class="nav-link" href="#catalogue">${escapeHtml(dict.navCatalogue)}</a></li>
-            <li><a class="nav-link" href="#get-started">${escapeHtml(dict.navGetStarted)}</a></li>
+            <li><a class="nav-link" href="${section}#catalogue">${escapeHtml(dict.navCatalogue)}</a></li>
+            <li><a class="nav-link" href="${section}#get-started">${escapeHtml(dict.navGetStarted)}</a></li>
             <li><a class="nav-link" href="${REPO_URL}">${escapeHtml(dict.navGithub)}</a></li>
             <li><a class="nav-link" href="${SAQR_TECH_ORIGIN}/${ctx.lang}/">${escapeHtml(dict.navSaqrTech)}</a></li>
           </ul>
@@ -162,7 +182,36 @@ const SHOWCASE_ICONS = [
 ];
 const SHOWCASE_GOLD = new Set(["map-pin", "folder"]);
 
+/**
+ * The first screen does the main task (owner, 2026-12-16, "Task first" in
+ * .github/CONTRIBUTING.md): the name, one line, the licence and the ZIP, then
+ * the search straight under it. The facts and the showcase come after the
+ * catalogue, in renderSet; the source is in the header and the footer.
+ */
 function renderHero(ctx: ShellContext, dict: TranslationKeys): string {
+  return `
+    <section class="hero band-ink" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow hero-by"><a href="${SAQR_TECH_ORIGIN}/${ctx.lang}/">${escapeHtml(dict.heroBy)}</a></p>
+        <h1 id="hero-title" class="hero-headline">${escapeHtml(dict.productName)}</h1>
+        <p class="hero-sub">${escapeHtml(dict.heroLine)}</p>
+        <div class="hero-actions">
+          <a class="btn-secondary" href="${ZIP_PATH}" download>
+            ${icon("download", 18)}
+            <span>${escapeHtml(dict.downloadAll)}</span>
+          </a>
+          <a class="arrow-link hero-link" href="${legalPath(ctx.lang)}#license">
+            ${icon("scale", 16)}
+            <span>${escapeHtml(dict.factLicense)}: <span dir="ltr">${escapeHtml(dict.factLicenseValue)}</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+/** The set in numbers and a sample of it, for whoever scrolls past the catalogue. */
+function renderSet(ctx: ShellContext, dict: TranslationKeys): string {
   const facts: [string, string][] = [
     [dict.factIcons, formatNumber(ctx.total, ctx.lang)],
     [dict.factCategories, formatNumber(ctx.categories.length, ctx.lang)],
@@ -176,37 +225,22 @@ function renderHero(ctx: ShellContext, dict: TranslationKeys): string {
       `<span class="showcase-tile${SHOWCASE_GOLD.has(id) ? " is-gold" : ""}">${icon(id, 28)}</span>`,
   ).join("");
   return `
-    <section class="hero band-ink" aria-labelledby="hero-title">
+    <section class="section band-ink set-band" aria-labelledby="set-title">
       <div class="container">
-        <div class="hero-grid">
+        <div class="set-grid">
           <div>
-            <h1 id="hero-title" class="hero-headline">${escapeHtml(dict.productName)}</h1>
-            <p class="hero-sub">${escapeHtml(dict.heroLine)}</p>
-            <div class="hero-actions">
-              <a class="btn-primary" href="#catalogue">
-                <span>${escapeHtml(dict.browseCatalogue)}</span>
-                ${icon("arrow-right", 18, "arrow")}
-              </a>
-              <a class="btn-secondary" href="${ZIP_PATH}" download>
-                ${icon("download", 18)}
-                <span>${escapeHtml(dict.downloadAll)}</span>
-              </a>
-            </div>
-            <a class="arrow-link hero-source" href="${REPO_URL}" rel="noopener">
-              ${icon("code", 16)}
-              <span>${escapeHtml(dict.heroSource)}</span>
-            </a>
+            <h2 id="set-title" class="section-title">${escapeHtml(dict.factsLabel)}</h2>
+            <dl class="hero-facts">
+              ${facts
+                .map(
+                  ([label, value]) =>
+                    `<div class="hero-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
+                )
+                .join("")}
+            </dl>
           </div>
           <div class="hero-showcase" role="img" aria-label="${escapeHtml(dict.showcaseLabel)}">${showcase}</div>
         </div>
-        <dl class="hero-facts" aria-label="${escapeHtml(dict.factsLabel)}">
-          ${facts
-            .map(
-              ([label, value]) =>
-                `<div class="hero-fact"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`,
-            )
-            .join("")}
-        </dl>
       </div>
     </section>
   `;
@@ -223,7 +257,6 @@ function renderGetStarted(dict: TranslationKeys): string {
           <div>
             <p class="eyebrow">${escapeHtml(dict.startEyebrow)}</p>
             <h2 id="start-title" class="section-title">${escapeHtml(dict.startTitle)}</h2>
-            <p class="section-lead">${escapeHtml(dict.startLead)}</p>
           </div>
         </div>
         <div class="tile-grid">
@@ -268,13 +301,7 @@ function renderCatalogue(ctx: ShellContext, dict: TranslationKeys): string {
   return `
     <section class="section catalogue" id="catalogue" aria-labelledby="catalogue-title">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">${escapeHtml(dict.catalogueEyebrow)}</p>
-            <h2 id="catalogue-title" class="section-title">${escapeHtml(dict.catalogueTitle)}</h2>
-            <p class="section-lead">${escapeHtml(dict.catalogueLead)}</p>
-          </div>
-        </div>
+        <h2 id="catalogue-title" class="sr-only">${escapeHtml(dict.catalogueTitle)}</h2>
         <p class="catalogue-noscript">
           ${escapeHtml(dict.noScript)}
           <a class="arrow-link" href="${ZIP_PATH}" download>${escapeHtml(dict.zipLink)} ${icon("arrow-right", 16, "arrow")}</a>
@@ -332,8 +359,12 @@ function renderCatalogue(ctx: ShellContext, dict: TranslationKeys): string {
                 </select>
               </label>
             </div>
-            <p class="results-count" id="results-count" aria-live="polite">${escapeHtml(dict.loadingIcons)}</p>
-            <div class="icon-grid" id="icon-grid"></div>
+            <div class="results-bar">
+              <p class="results-count" id="results-count" aria-live="polite">${escapeHtml(dict.loadingIcons)}</p>
+              <p class="results-hint">${escapeHtml(dict.catalogueLead)}</p>
+            </div>
+            <div class="icon-grid" id="icon-grid" aria-busy="true"></div>
+            <p class="sr-only" id="grid-status" role="status" aria-live="polite"></p>
             <button type="button" class="btn-secondary retry-btn" id="retry-btn" hidden>${escapeHtml(dict.retry)}</button>
             <div class="empty-state" id="empty-state" hidden>
               <p>${escapeHtml(dict.emptyDesc)}</p>
@@ -354,13 +385,26 @@ function renderCatalogue(ctx: ShellContext, dict: TranslationKeys): string {
   `;
 }
 
-function renderFooter(ctx: ShellContext, dict: TranslationKeys): string {
+export function renderFooter(ctx: ShellContext, dict: TranslationKeys): string {
   const site = `${SAQR_TECH_ORIGIN}/${ctx.lang}`;
   const community = `${COMMUNITY_ORIGIN}/${ctx.lang}`;
+  const legal = legalPath(ctx.lang);
+  const catalogue = ctx.page === "legal" ? `${homePath(ctx.lang)}#catalogue` : "#catalogue";
   const copyright = dict.copyright
     .replace("{year}", formatNumber(new Date().getFullYear(), ctx.lang, false))
     .replace("{operator}", OPERATOR[ctx.lang]);
   const [shortcutBefore = "", shortcutAfter = ""] = dict.shortcutToggle.split("{key}");
+  // The search shortcut is a setting of the catalogue; the legal page has no search.
+  const shortcut =
+    ctx.page === "legal"
+      ? ""
+      : `
+            <label class="shortcut-toggle">
+              <input type="checkbox" id="shortcut-toggle"${ctx.shortcutOn ? " checked" : ""} />
+              <span>${escapeHtml(shortcutBefore)}<kbd dir="ltr">/</kbd>${escapeHtml(shortcutAfter)}</span>
+            </label>`;
+  // The same columns as the Saqr Tech site's footer (Products, Company,
+  // Legal) after the set's own, and both addresses under the description.
   return `
     <footer class="site-footer">
       <div class="container">
@@ -368,47 +412,42 @@ function renderFooter(ctx: ShellContext, dict: TranslationKeys): string {
           <div class="footer-brand">
             <a href="${homePath(ctx.lang)}" class="footer-logo" aria-label="${escapeHtml(dict.productName)}">${lockup(120, 47)}</a>
             <p>${escapeHtml(dict.footerDesc)}</p>
+            <ul class="footer-contact">
+              <li><a class="footer-email" href="mailto:${CONTACT_EMAIL}">${icon("mail", 16)}<span dir="ltr">${CONTACT_EMAIL}</span></a></li>
+              <li><a class="footer-email" href="mailto:${SECURITY_EMAIL}">${icon("shield", 16)}<span dir="ltr">${SECURITY_EMAIL}</span></a></li>
+            </ul>
           </div>
           ${footerColumn("footer-icons", dict.footerIcons, [
-            ["#catalogue", dict.navCatalogue],
-            [ZIP_PATH, dict.linkZip, true],
-            ["/generated/saqr-icons.css", dict.linkStylesheet],
-            [SPRITE_PATH, dict.linkSprite],
-          ])}
-          ${footerColumn("footer-developers", dict.footerDevelopers, [
-            [REPO_URL, dict.linkRepo],
-            [`${REPO_URL}/issues`, dict.linkIssues],
-          ])}
-          ${footerColumn("footer-help", dict.footerHelp, [
-            [`${community}/help/icons`, dict.linkHelpCentre],
-            [`${community}/forum/icons`, dict.linkCommunity],
-            [`${community}/forum/icons?kind=idea`, dict.linkFeedback],
-          ])}
-          ${footerColumn("footer-license", dict.footerLicense, [
-            [`${REPO_URL}/blob/main/LICENSE-CC-BY-4.0`, dict.linkCcBy],
-            [`${REPO_URL}/blob/main/LICENSE-LUCIDE`, dict.linkLucide],
-            [`${REPO_URL}/blob/main/LICENSE-MIT`, dict.linkMit],
-            [`${REPO_URL}/blob/main/NOTICE`, dict.linkNotice],
+            { href: catalogue, label: dict.navCatalogue },
+            { href: ZIP_PATH, label: dict.linkZip, download: true },
+            { href: REPO_URL, label: dict.linkRepo },
+            { href: `${REPO_URL}/issues`, label: dict.linkIssues },
+            { href: `${community}/forum/icons?kind=idea`, label: dict.askForIcon },
           ])}
           ${footerColumn("footer-products", dict.footerProducts, [
-            [`${PRODUCTS.wasl}/`, dict.productWasl],
-            [`${PRODUCTS.nour}/`, dict.productNour],
-            [`${PRODUCTS.sadim}/`, dict.productSadim],
-            [`${PRODUCTS.sshield}/`, dict.productSshield],
+            { href: `${PRODUCTS.wasl}/`, label: dict.productWasl, badge: dict.badgeBeta },
+            { href: `${PRODUCTS.nour}/`, label: dict.productNour },
+            { href: `${PRODUCTS.sadim}/`, label: dict.productSadim, badge: dict.badgeBeta },
+            { href: `${PRODUCTS.sshield}/`, label: dict.productSshield },
           ])}
           ${footerColumn("footer-company", dict.footerCompany, [
-            [`${site}/`, dict.linkSite],
-            [`${site}/research/`, dict.linkResearch],
-            [`${site}/company/contact/`, dict.linkContact],
+            { href: `${site}/company/`, label: dict.linkAbout },
+            { href: `${site}/research/`, label: dict.linkResearch },
+            { href: `${site}/news/`, label: dict.linkNews },
+            { href: `${site}/company/contact/`, label: dict.linkContact },
+            { href: `${community}/help/icons`, label: dict.linkHelpCentre },
+            { href: `${community}/forum/icons`, label: dict.linkCommunity },
+          ])}
+          ${footerColumn("footer-legal", dict.footerLegal, [
+            { href: `${legal}#license`, label: dict.linkLicense },
+            { href: `${legal}#privacy`, label: dict.linkPrivacy },
+            { href: `${legal}#trademarks`, label: dict.linkTrademarks },
+            { href: `${legal}#security`, label: dict.linkSecurity },
           ])}
         </div>
         <div class="footer-bottom">
           <p>${escapeHtml(copyright)}</p>
-          <div class="footer-settings">
-            <label class="shortcut-toggle">
-              <input type="checkbox" id="shortcut-toggle"${ctx.shortcutOn ? " checked" : ""} />
-              <span>${escapeHtml(shortcutBefore)}<kbd dir="ltr">/</kbd>${escapeHtml(shortcutAfter)}</span>
-            </label>
+          <div class="footer-settings">${shortcut}
             ${languageLink(ctx, dict, "footer", 16)}
           </div>
         </div>
@@ -425,8 +464,9 @@ export function renderShellMarkup(ctx: ShellContext): string {
     ${renderHeader(ctx, dict)}
     <main id="main-content">
       ${renderHero(ctx, dict)}
-      ${renderGetStarted(dict)}
       ${renderCatalogue(ctx, dict)}
+      ${renderSet(ctx, dict)}
+      ${renderGetStarted(dict)}
     </main>
     ${renderFooter(ctx, dict)}
     <div class="modal-backdrop" id="icon-modal-backdrop" hidden></div>

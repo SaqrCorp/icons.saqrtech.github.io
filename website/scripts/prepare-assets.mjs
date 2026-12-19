@@ -50,6 +50,16 @@ const cataloguePayload = {
 };
 fs.writeFileSync(path.join(OUT_DIR, "catalogue.json"), JSON.stringify(cataloguePayload), "utf8");
 
+// Synonyms ("delete" for trash), one string per icon. A separate file the
+// catalogue loads after the grid, so the first paint does not wait on it.
+const searchTagsMeta = JSON.parse(fs.readFileSync(path.join(META_DIR, "search-tags.json"), "utf8"));
+const searchTags = Object.fromEntries(
+  iconsMeta
+    .filter((rec) => searchTagsMeta.icons[rec.id])
+    .map((rec) => [rec.id, searchTagsMeta.icons[rec.id].join(" ")]),
+);
+fs.writeFileSync(path.join(OUT_DIR, "search-tags.json"), JSON.stringify(searchTags), "utf8");
+
 // Copy font assets if generated
 const outFontsDir = path.join(OUT_DIR, "fonts");
 fs.mkdirSync(outFontsDir, { recursive: true });

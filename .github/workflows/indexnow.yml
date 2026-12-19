@@ -1,0 +1,86 @@
+name: IndexNow
+
+# Tells the search engines that read IndexNow (Bing, Yandex, Naver, Seznam and
+# others that share its pings) which catalogue pages to fetch again, once a
+# deploy of main has succeeded. Google does not use IndexNow: it finds changes
+# through sitemap.xml and its lastmod dates.
+#
+# The site does not deploy from GitHub Actions: Cloudflare Workers Builds
+# deploys every push to main and reports it as the check run
+# "Workers Builds: icons" (docs/RELEASES.md). This runs when that check run
+# succeeds, so the ping follows a finished deploy, never a failed one. check_run
+# runs only from the default branch's copy of this file, and never for check
+# runs that GitHub Actions creates, so it cannot trigger itself. Run it by hand
+# from the Actions tab too.
+#
+# IndexNow is free and needs no account or secret. The key is public by design:
+# a search engine checks it against website/public/<key>.txt on the catalogue's
+# host. The ping can never fail a deploy: the deploy is over before this starts,
+# and a ping that does not go through ends as a warning, not a failure.
+
+on:
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    name: Ping IndexNow
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+      github.event.check_run.check_suite.head_branch == 'main' &&
+      github.event.check_run.conclusion == 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Send the sitemap's URLs to IndexNow
+        continue-on-error: true
+        env:
+          # The same key as website/public/<key>.txt (tests/website.test.mjs).
+          INDEXNOW_KEY: 89aa3793ade518fe6711acbe71e29d4e
+        run: |
+          set -u
+          # site.config.json is the one place for the catalogue's address.
+          SITE="$(jq -r .iconsOrigin site.config.json)"
+          HOST="${SITE#https://}"
+          KEY_URL="$SITE/$INDEXNOW_KEY.txt"
+
+          live_key="$(curl -fsS --max-time 20 "$KEY_URL" || true)"
+          if [ "$live_key" != "$INDEXNOW_KEY" ]; then
+            echo "::warning::$KEY_URL does not answer with the key; IndexNow would refuse the ping. Skipped."
+            exit 0
+          fi
+
+          # The URLs the live sitemap lists, so the ping names what was deployed.
+          urls="$(curl -fsS --max-time 20 "$SITE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's/<\/loc>//' || true)"
+          if [ -z "$urls" ]; then
+            echo "::warning::$SITE/sitemap.xml lists no URLs. Skipped."
+            exit 0
+          fi
+          echo "URLs:"
+          echo "$urls"
+
+          body="$(jq -n --arg host "$HOST" --arg key "$INDEXNOW_KEY" --arg keyLocation "$KEY_URL" --arg urls "$urls" \
+            '{host: $host, key: $key, keyLocation: $keyLocation, urlList: ($urls | split("\n") | map(select(length > 0)))}')"
+          code="$(curl -s -o /tmp/indexnow-answer.txt -w '%{http_code}' --max-time 30 \
+            -X POST -H 'Content-Type: application/json; charset=utf-8' \
+            --data "$body" https://api.indexnow.org/indexnow || true)"
+          echo "IndexNow answered ${code:-nothing}."
+          # 200 and 202 both mean the URLs were received.
+          case "$code" in
+            200|202) ;;
+            *) echo "::warning::IndexNow answered ${code:-nothing}: $(head -c 500 /tmp/indexnow-answer.txt 2>/dev/null)" ;;
+          esac

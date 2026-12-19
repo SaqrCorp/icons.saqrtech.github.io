@@ -27,15 +27,25 @@ third-party write-ups are marked secondary. Nothing here copies another company'
 1. **The name is the headline.** The hero reads "Saqr Icons", then one line on what sets it apart from Lucide
    (a 1.75 stroke, square caps, mitered joins) and what a visitor can do (copy one SVG or download them all).
    The count sits in the facts row below.
-2. **The set is the picture.** An icon set has no app screen to show, so the hero draws 24 real icons from the
-   sprite, the same files a visitor downloads, on hairline tiles.
+2. **The set is the picture.** An icon set has no app screen to show, so the page draws 24 real icons from the
+   sprite, the same files a visitor downloads, on hairline tiles. Since 2026-12-16 they sit with the facts after
+   the catalogue, so the search is on the first screen ("Task first", `.github/CONTRIBUTING.md`;
+   `docs/research/2026-12-16-task-first.md`).
 3. **Numbers with a source.** Icon and category counts come from the catalogue the page loads
    (`metadata/icons.json`, `metadata/categories.json`); grid and stroke from the construction rules in
    `.github/CONTRIBUTING.md`; licences from `NOTICE`.
-4. **One primary action.** Browse the catalogue; downloading the ZIP is the secondary button; the source on
-   GitHub is a text link.
-5. **A footer that links the family.** Products (Wasl, Nour, Sadim, SShield) and Saqr Tech (site, research,
-   contact), from `site.config.json`, on the catalogue and on the 404 page.
+4. **One primary action.** The search, straight under the hero; downloading the ZIP is the one button in the
+   hero, beside the licence. The source on GitHub is in the header and the footer. (Until 2026-12-16 the hero had
+   a "Browse the catalogue" button that scrolled to the search.)
+5. **A footer that links the family.** The Saqr Tech site's footer, column for column: the set's own links,
+   then Products (Wasl and Sadim marked Beta, as the site marks them), Company and Legal, with hello@ and
+   security@ under the description. Every address comes from `site.config.json`. The 404 page carries a short
+   version. Updated 2026-12-15 against the Saqr Tech footer in SaqrCorp/saqrcorp.github.io
+   (`src/components/Footer.astro`).
+8. **A legal page of its own.** `/legal/` and `/ar/legal/` sum up the licences with a credit line to copy,
+   what the website keeps in the browser, trademarks and security, the way lucide.dev/license states its
+   licence on its own site (read 2026-12-15). The Saqr Tech privacy policy covers only the Saqr Tech site,
+   so the catalogue cannot link to it as its own.
 6. **Link cards per language.** Each page has its own title, a description of about 150 to 160 characters,
    `og:image` at 1200 x 630, `og:image:alt` and `twitter:image:alt`. No `twitter:site`: Saqr Tech has no X
    account.

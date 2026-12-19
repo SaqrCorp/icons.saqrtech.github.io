@@ -46,6 +46,99 @@ test("search forgives case, plurals, separators, Arabic letter forms and digits"
   assert.deepEqual(queryTerms("   "), []);
 });
 
+test("synonyms find icons by what they do, not only by their ID", async () => {
+  const { matchesTerms, queryTerms, searchText } = await loadTs("website/src/search.ts");
+  const { icons: synonyms } = JSON.parse(read("metadata/search-tags.json"));
+  const ids = new Set(icons.map((ic) => ic.id));
+  for (const id of Object.keys(synonyms))
+    assert.ok(ids.has(id), `search-tags.json names ${id}, not an icon`);
+
+  const byId = new Map(icons.map((ic) => [ic.id, ic]));
+  const found = (query) =>
+    icons
+      .filter((ic) =>
+        matchesTerms(
+          searchText([ic.id, ic.name, ...ic.tags, ...(synonyms[ic.id] ?? [])]),
+          queryTerms(query),
+        ),
+      )
+      .map((ic) => ic.id);
+  for (const [query, id] of [
+    ["delete", "trash"],
+    ["bin", "trash"],
+    ["home", "house"],
+    ["gear", "settings"],
+    ["close", "x"],
+    ["magnifying glass", "search"],
+  ]) {
+    assert.ok(byId.has(id), `${id} is an icon`);
+    assert.ok(found(query).includes(id), `"${query}" finds ${id}`);
+  }
+});
+
+test("Arabic words for common icons find them, and every English word finds an icon", async () => {
+  const { expandTerms, foldWords, isExactId, matchesGroups, queryTerms, searchText } =
+    await loadTs("website/src/search.ts");
+  const { SEARCH_WORDS_AR } = await loadTs("website/src/i18n/search-words-ar.ts");
+  const { icons: synonyms } = JSON.parse(read("metadata/search-tags.json"));
+  const words = foldWords(SEARCH_WORDS_AR);
+  const texts = icons.map((ic) => ({
+    id: searchText([ic.id]),
+    all: searchText([ic.id, ic.name, ic.category, ...ic.tags, ...(synonyms[ic.id] ?? [])]),
+    raw: ic.id,
+  }));
+  const found = (query) => {
+    const groups = expandTerms(queryTerms(query), words);
+    return texts.filter((t) => matchesGroups(t.all, groups));
+  };
+
+  for (const key of Object.keys(SEARCH_WORDS_AR)) {
+    assert.match(key, /^[\u0600-\u06ff]+$/, `${key} is one Arabic word`);
+    assert.ok(found(key).length > 0, `«${key}» finds no icon`);
+  }
+  for (const [query, id] of [
+    ["بحث", "search"],
+    ["البحث", "search"],
+    ["مستخدم", "user"],
+    ["سهم يسار", "arrow-left"],
+    ["سهم لليسار", "arrow-left"],
+    ["إعدادات", "settings"],
+    ["حذف", "trash"],
+    ["الاعدادات", "settings"],
+  ]) {
+    const hits = found(query);
+    assert.ok(
+      hits.some((t) => t.raw === id),
+      `«${query}» finds ${id}`,
+    );
+  }
+  const groups = expandTerms(queryTerms("سهم يسار"), words);
+  assert.ok(isExactId("arrow left", groups), "«سهم يسار» ranks arrow-left first");
+  assert.ok(!isExactId("arrow left from line", groups));
+  // A word that is not in the list still matches only itself.
+  assert.deepEqual(expandTerms(["zzz"], words), [["zzz"]]);
+});
+
+test("the search is the first thing after the hero, and a tile copies its SVG in one click", () => {
+  const shell = read("website/src/shell.ts");
+  const order = ["${renderHero(", "${renderCatalogue(", "${renderSet(", "${renderGetStarted("].map(
+    (call) => shell.indexOf(call),
+  );
+  assert.ok(
+    order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1])),
+    "hero, catalogue, set, get started",
+  );
+  const hero = shell.slice(
+    shell.indexOf("function renderHero"),
+    shell.indexOf("function renderSet"),
+  );
+  assert.doesNotMatch(hero, /hero-showcase|hero-facts/, "the hero stays short");
+  const main = read("website/src/main.ts");
+  assert.match(main, /class="tile-copy"/);
+  assert.match(main, /event\.shiftKey/);
+  assert.match(main, /\(pointer: fine\)/, "focus moves to search only with a mouse");
+});
+
 test("every category has an Arabic name", async () => {
   const { CATEGORY_NAMES_AR } = await loadTs("website/src/i18n/categories.ts");
   assert.deepEqual(
@@ -101,6 +194,8 @@ const COPY_FILES = [
   "website/src/i18n/categories.ts",
   "website/index.html",
   "website/ar/index.html",
+  "website/legal/index.html",
+  "website/ar/legal/index.html",
   "website/404.html",
   ...COUNT_FILES.filter((file) => file.endsWith(".md")),
 ];
@@ -258,6 +353,7 @@ test("Arabic copy follows the shared glossary", () => {
     "website/src/i18n/ar.ts",
     "website/src/i18n/categories.ts",
     "website/ar/index.html",
+    "website/ar/legal/index.html",
     "website/404.html",
   ]) {
     for (const pattern of GLOSSARY_AVOID) {
@@ -320,4 +416,42 @@ test("every response carries the security baseline, and the Worker's 301 the sam
   assert.equal(moved.headers.get("location"), "https://icons.example/ar/");
   for (const [name, value] of Object.entries(all))
     assert.equal(moved.headers.get(name), value, name);
+  assert.equal(moved.headers.get("cache-control"), "public, max-age=3600");
+});
+
+test("only a GET or HEAD on an old host moves, to the same path and query", async () => {
+  const { moveFor } = await import("../worker/move.mjs");
+  const site = { iconsOrigin: "https://icons.example", redirectHosts: ["icons.old.example"] };
+  for (const method of ["GET", "HEAD"]) {
+    const res = moveFor(new Request("https://icons.old.example/ar/?q=search", { method }), site);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), "https://icons.example/ar/?q=search");
+    assert.equal(res.headers.get("cache-control"), "public, max-age=3600");
+  }
+  for (const method of ["POST", "PUT", "DELETE", "OPTIONS"]) {
+    const res = moveFor(new Request("https://icons.old.example/ar/", { method }), site);
+    assert.equal(res, null, method);
+  }
+  assert.equal(moveFor(new Request("https://icons.example/ar/"), site), null);
+  assert.equal(moveFor(new Request("https://preview.icons.workers.dev/ar/"), site), null);
+  const same = { iconsOrigin: "https://icons.example", redirectHosts: ["icons.example"] };
+  assert.equal(moveFor(new Request("https://icons.example/"), same), null);
+});
+
+test("the IndexNow key file holds exactly its key, and the ping names the same key", () => {
+  const files = fs
+    .readdirSync(path.join(ROOT, "website/public"))
+    .filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+  assert.equal(files.length, 1, "one IndexNow key file in website/public");
+  const key = files[0].slice(0, -".txt".length);
+  // IndexNow compares the body with the key: no newline, no space.
+  assert.equal(read(`website/public/${files[0]}`), key);
+  const workflow = read(".github/workflows/indexnow.yml");
+  assert.match(workflow, new RegExp(`INDEXNOW_KEY: ${key}\\n`));
+  assert.ok(workflow.includes("https://api.indexnow.org/indexnow"));
+  // After a successful Workers Build of main only, and never failing a run.
+  assert.ok(workflow.includes("github.event.check_run.conclusion == 'success'"));
+  assert.ok(workflow.includes("github.event.check_run.check_suite.head_branch == 'main'"));
+  assert.ok(workflow.includes("continue-on-error: true"));
+  assert.match(workflow, /Google does not use IndexNow/);
 });

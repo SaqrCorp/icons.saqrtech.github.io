@@ -49,6 +49,6 @@
     "prepack": "pnpm run build"
   },
   "devDependencies": {
-    "svelte": "^5.0.0"
+    "svelte": "^5.60.2"
   }
 }

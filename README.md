@@ -81,7 +81,7 @@ An icon loaded through `<img>` does not inherit `currentColor`. Inline the SVG m
 
 ### Packages
 
-`packages/` holds React and Svelte components and `saqr-icons`, a map from icon ID to SVG markup. None of them is on npm. Their APIs are in [docs/USAGE.md](docs/USAGE.md) and [packages/saqr-icons/README.md](packages/saqr-icons/README.md).
+`packages/` holds `@saqr-tech/icons` (SVG files, metadata and an SVG renderer), React and Svelte components, and `saqr-icons`, a map from icon ID to SVG markup. None of them is on npm. Each README says how to build its tarball with `pnpm --filter <name> pack` and install that file: [core](packages/core/README.md), [React](packages/react/README.md), [Svelte](packages/svelte/README.md), [saqr-icons](packages/saqr-icons/README.md). [docs/USAGE.md](docs/USAGE.md) has examples.
 
 ## Use offline
 
@@ -122,12 +122,12 @@ For an icon-only button, put the label on the button (`aria-label="Search"`). Fo
 icons/outline/    Canonical SVG sources, one file per icon (the source of truth)
 metadata/         Icon records, categories, tags and font codepoints
 packages/         @saqr-tech/icons (core), icons-react, icons-svelte and saqr-icons (SVG strings)
-website/          The catalogue at icons.saqrcorp.tech (Vite, TypeScript)
+website/          The catalogue at icons.saqrcorp.tech and its legal page, /legal/ (Vite, TypeScript)
 worker/           The Worker script that serves the catalogue's two pages
 site.config.json  The one place for the catalogue's address, the contact email, the operator's name and the Saqr Tech product links
 scripts/          Validation, SVG optimization, font and archive builds
 tests/            Node test suite for sources and build outputs
-docs/             Usage, licensing, trademarks, releases, dependencies, the domain launch runbook, website research
+docs/             Usage, licensing, trademarks, releases, dependencies, the domain launch runbook, handover, website research, dated user research (research/)
 .github/          CI workflow, contributing, security and conduct policies, issue and pull request templates, README assets
 ```
 
@@ -174,4 +174,4 @@ When you redistribute the icons, keep `LICENSE-LUCIDE` and `NOTICE` with them an
 
 > Icons by [Saqr Icons](https://icons.saqrcorp.tech/), based on [Lucide](https://lucide.dev/) and [Feather](https://feathericons.com/). Licensed under ISC, MIT and CC BY 4.0.
 
-More in [NOTICE](NOTICE) and [docs/LICENSING.md](docs/LICENSING.md).
+More in [NOTICE](NOTICE), [docs/LICENSING.md](docs/LICENSING.md) and on the catalogue's [legal page](https://icons.saqrcorp.tech/legal/).

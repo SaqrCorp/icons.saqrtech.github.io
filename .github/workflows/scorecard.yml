@@ -20,7 +20,7 @@ jobs:
     name: Scorecard analysis
     # Publishing results requires a GitHub-hosted runner: scorecard.dev
     # verifies the run's identity token, which names the runner environment.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       security-events: write

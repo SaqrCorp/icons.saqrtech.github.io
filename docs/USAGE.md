@@ -1,5 +1,11 @@
 # Usage Guide
 
+None of the Saqr Icons packages is on npm yet, so `npm install` fails for each of them. Each package README says how
+to build its tarball from this repository and install that file:
+[core](../packages/core/README.md), [React](../packages/react/README.md), [Svelte](../packages/svelte/README.md) and
+[saqr-icons](../packages/saqr-icons/README.md). The CSS icon font, the SVG sprite and the ZIP work today from
+https://icons.saqrcorp.tech/.
+
 ## Core (`@saqr-tech/icons`)
 
 ```ts
