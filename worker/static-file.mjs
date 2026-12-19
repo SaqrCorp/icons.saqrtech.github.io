@@ -9,6 +9,11 @@ import { SECURITY_HEADERS } from "./security-headers.mjs";
 /** The folder of hashed bundles, the only one _headers marks immutable. */
 export const STATIC_PREFIX = "/assets/";
 
+/** True for a request the static folder owns: its files are served as before, on every host. */
+export function isStatic(request) {
+  return new URL(request.url).pathname.startsWith(STATIC_PREFIX);
+}
+
 /** A 404 a cache may keep for a moment, not a year. */
 export const MISSING_CACHE = "public, max-age=0, must-revalidate";
 

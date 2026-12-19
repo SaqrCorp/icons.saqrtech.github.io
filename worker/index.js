@@ -10,15 +10,18 @@
 // security-headers.mjs.
 import site from "../site.config.json";
 import { moveFor } from "./move.mjs";
-import { missing, missingFile, STATIC_PREFIX } from "./static-file.mjs";
+import { isStatic, missing, missingFile } from "./static-file.mjs";
 
 export default {
   async fetch(request, env) {
-    const moved = moveFor(request, site);
-    if (moved) return moved;
+    const staticFile = isStatic(request);
+    // A bundle never moves: /assets files are served on every host as before, only the 404 header changes below.
+    if (!staticFile) {
+      const moved = moveFor(request, site);
+      if (moved) return moved;
+    }
     const answer = await env.ASSETS.fetch(request);
     // A bundle the build does not have: a 404, not a 404 under the folder's immutable header (static-file.mjs).
-    const path = new URL(request.url).pathname;
-    return path.startsWith(STATIC_PREFIX) && missing(answer) ? missingFile(answer) : answer;
+    return staticFile && missing(answer) ? missingFile(answer) : answer;
   },
 };
