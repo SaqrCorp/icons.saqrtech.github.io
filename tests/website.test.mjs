@@ -6,17 +6,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import ts from "typescript";
+import { pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(".");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
 /** Loads a website module that has no imports, compiled from TypeScript. */
 async function loadTs(file) {
-  const { outputText } = ts.transpileModule(read(file), {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-  });
-  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
+  return import(pathToFileURL(path.join(ROOT, file)).href);
 }
 
 const icons = JSON.parse(read("metadata/icons.json"));
