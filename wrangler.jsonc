@@ -15,7 +15,16 @@
     // the folder's immutable header from _headers, which a browser then keeps for
     // a year (worker/static-file.mjs). Every other request is a static asset and
     // never runs the script.
-    "run_worker_first": ["/", "/ar", "/ar/", "/legal", "/legal/", "/ar/legal", "/ar/legal/", "/assets/*"]
+    "run_worker_first": [
+      "/",
+      "/ar",
+      "/ar/",
+      "/legal",
+      "/legal/",
+      "/ar/legal",
+      "/ar/legal/",
+      "/assets/*"
+    ]
   },
   // Pull request previews (npx wrangler preview) need this block; empty,
   // because the site has no variables or storage bindings.
