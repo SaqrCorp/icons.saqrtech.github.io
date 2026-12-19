@@ -440,6 +440,19 @@ test("a bundle the build does not have answers 404 without the folder's immutabl
     assert.equal(answer.headers.get(name), value, name);
 });
 
+test("a bundle on an old host is served as before, never moved", async () => {
+  const { isStatic } = await import("../worker/static-file.mjs");
+  assert.equal(isStatic(new Request("https://icons.old.example/assets/index-abc.js")), true);
+  assert.equal(isStatic(new Request("https://icons.old.example/ar/")), false);
+  assert.equal(isStatic(new Request("https://icons.example/generated/site.css")), false);
+  // The Worker moves an old host only for a path the static folder does not own, so a file
+  // keeps answering on every host as it did before (worker/index.js).
+  const source = read("worker/index.js");
+  const guard = source.indexOf("if (!staticFile)");
+  const move = source.indexOf("moveFor(request, site)");
+  assert.ok(guard !== -1 && guard < move, "moveFor runs only inside the static-file guard");
+});
+
 test("only a GET or HEAD on an old host moves, to the same path and query", async () => {
   const { moveFor } = await import("../worker/move.mjs");
   const site = { iconsOrigin: "https://icons.example", redirectHosts: ["icons.old.example"] };
