@@ -4,13 +4,13 @@ Saqr Icons is not one licence. Each icon file carries the licence of the work it
 
 ## License Scope
 
-| Part | License | File |
-| --- | --- | --- |
-| Icon files derived from [Lucide](https://lucide.dev/) (every icon in `icons/**`) | **ISC License**, Copyright (c) 2026 Lucide Icons and Contributors | [LICENSE-LUCIDE](../LICENSE-LUCIDE) |
-| Icon files that Lucide derived from [Feather](https://feathericons.com/) (listed in `LICENSE-LUCIDE`) | **MIT License**, Copyright (c) 2013-present Cole Bemis, in addition to ISC | [LICENSE-LUCIDE](../LICENSE-LUCIDE) |
-| Saqr Tech's own work: its changes to those files (1.75 stroke, square caps, mitered joins) and any icon Saqr Tech draws itself | **Creative Commons Attribution 4.0 International (CC BY 4.0)** | [LICENSE-CC-BY-4.0](../LICENSE-CC-BY-4.0) |
-| Software and tooling (`website/`, `packages/`, `scripts/`) | **MIT License** | [LICENSE-MIT](../LICENSE-MIT) |
-| Saqr Tech names, logos and brand marks | Not licensed | [TRADEMARKS.md](TRADEMARKS.md) |
+| Part                                                                                                                           | License                                                                    | File                                      |
+| ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | ----------------------------------------- |
+| Icon files derived from [Lucide](https://lucide.dev/) (every icon in `icons/**`)                                               | **ISC License**, Copyright (c) 2026 Lucide Icons and Contributors          | [LICENSE-LUCIDE](../LICENSE-LUCIDE)       |
+| Icon files that Lucide derived from [Feather](https://feathericons.com/) (listed in `LICENSE-LUCIDE`)                          | **MIT License**, Copyright (c) 2013-present Cole Bemis, in addition to ISC | [LICENSE-LUCIDE](../LICENSE-LUCIDE)       |
+| Saqr Tech's own work: its changes to those files (1.75 stroke, square caps, mitered joins) and any icon Saqr Tech draws itself | **Creative Commons Attribution 4.0 International (CC BY 4.0)**             | [LICENSE-CC-BY-4.0](../LICENSE-CC-BY-4.0) |
+| Software and tooling (`website/`, `packages/`, `scripts/`)                                                                     | **MIT License**                                                            | [LICENSE-MIT](../LICENSE-MIT)             |
+| Saqr Tech names, logos and brand marks                                                                                         | Not licensed                                                               | [TRADEMARKS.md](TRADEMARKS.md)            |
 
 - CC BY 4.0 covers Saqr Tech's contribution only. It does not replace the ISC or MIT terms of the underlying artwork, and the set as a whole is not CC BY 4.0.
 - Every icon in this release is derived from Lucide. So every icon file is under ISC, the icons from Feather are also under MIT, and Saqr Tech's changes to each are under CC BY 4.0.

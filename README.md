@@ -30,13 +30,13 @@
 
 ## The icon set
 
-| | |
-| --- | --- |
-| Icons | 2,055 in 38 categories |
-| Grid | `viewBox="0 0 24 24"` |
-| Stroke | 1.75, square caps, mitered joins, `currentColor` |
-| Formats | SVG files, ZIP archive, SVG sprite, CSS icon font (WOFF2, WOFF, TTF) |
-| Origin | A restyled derivative of [Lucide](https://lucide.dev/) |
+|         |                                                                                                   |
+| ------- | ------------------------------------------------------------------------------------------------- |
+| Icons   | 2,055 in 38 categories                                                                            |
+| Grid    | `viewBox="0 0 24 24"`                                                                             |
+| Stroke  | 1.75, square caps, mitered joins, `currentColor`                                                  |
+| Formats | SVG files, ZIP archive, SVG sprite, CSS icon font (WOFF2, WOFF, TTF)                              |
+| Origin  | A restyled derivative of [Lucide](https://lucide.dev/)                                            |
 | License | Icons ISC (Lucide) and MIT (Feather), Saqr Tech changes CC BY 4.0, code MIT ([details](#license)) |
 
 Icon IDs are kebab-case and match the file names, for example `search`, `map-pin` or `file-text`. Find any icon in the [catalogue](https://icons.saqrcorp.tech/), where you can preview its size, stroke and color and copy the SVG or a usage snippet.
@@ -143,17 +143,17 @@ pnpm build      # validate icons, then build packages, fonts, archives and the w
 pnpm test
 ```
 
-| Command | What it does |
-| --- | --- |
-| `pnpm validate` | Checks every SVG against the construction rules and the metadata |
-| `pnpm optimize` | Writes SVGO-optimized copies of the icons to `dist/optimized/` |
-| `pnpm build` | Full build: validation, packages, fonts, archives and website |
-| `pnpm build:website` | Fonts, archives and the catalogue only |
-| `pnpm --filter saqr-icons-website dev` | Runs the catalogue locally with Vite |
-| `pnpm lint` | Biome lint and format check |
-| `pnpm typecheck` | TypeScript checks for the packages and the website |
-| `pnpm test` | Node test suite |
-| `pnpm deploy:worker` | Deploys `website/dist` to the Cloudflare Worker |
+| Command                                | What it does                                                     |
+| -------------------------------------- | ---------------------------------------------------------------- |
+| `pnpm validate`                        | Checks every SVG against the construction rules and the metadata |
+| `pnpm optimize`                        | Writes SVGO-optimized copies of the icons to `dist/optimized/`   |
+| `pnpm build`                           | Full build: validation, packages, fonts, archives and website    |
+| `pnpm build:website`                   | Fonts, archives and the catalogue only                           |
+| `pnpm --filter saqr-icons-website dev` | Runs the catalogue locally with Vite                             |
+| `pnpm lint`                            | Biome lint and format check                                      |
+| `pnpm typecheck`                       | TypeScript checks for the packages and the website               |
+| `pnpm test`                            | Node test suite                                                  |
+| `pnpm deploy:worker`                   | Deploys `website/dist` to the Cloudflare Worker                  |
 
 Deployment and versioning are covered in [docs/RELEASES.md](docs/RELEASES.md), and moving to a custom domain in [docs/LAUNCH-RUNBOOK.md](docs/LAUNCH-RUNBOOK.md).
 

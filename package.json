@@ -26,7 +26,7 @@
     "typecheck": "pnpm --filter \"./packages/*\" typecheck && pnpm --filter saqr-icons-website typecheck"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
+    "@biomejs/biome": "^2.6.10",
     "@types/node": "^22.10.0",
     "archiver": "^7.0.1",
     "canvaskit-wasm": "^0.42.0",

@@ -18,7 +18,7 @@ import {
 } from "./constants.js";
 import { ar } from "./i18n/ar.js";
 import { categoryName } from "./i18n/categories.js";
-import { type TranslationKeys, en } from "./i18n/en.js";
+import { en, type TranslationKeys } from "./i18n/en.js";
 import { escapeHtml, icon } from "./utils.js";
 
 export const ZIP_PATH = "/generated/saqr-icons-all.zip";

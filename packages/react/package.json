@@ -11,7 +11,12 @@
     "url": "https://github.com/SaqrCorp/icons.saqrtech.github.io.git",
     "directory": "packages/react"
   },
-  "keywords": ["icons", "svg", "react", "saqr-icons"],
+  "keywords": [
+    "icons",
+    "svg",
+    "react",
+    "saqr-icons"
+  ],
   "publishConfig": {
     "access": "public"
   },
@@ -27,7 +32,14 @@
       "import": "./dist/generated/icons/*.js"
     }
   },
-  "files": ["dist", "README.md", "LICENSE-MIT", "LICENSE-CC-BY-4.0", "LICENSE-LUCIDE", "NOTICE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE-MIT",
+    "LICENSE-CC-BY-4.0",
+    "LICENSE-LUCIDE",
+    "NOTICE"
+  ],
   "peerDependencies": {
     "react": ">=18.0.0"
   },

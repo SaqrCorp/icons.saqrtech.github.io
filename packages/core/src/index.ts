@@ -1,13 +1,13 @@
 import { iconRegistry } from "./generated/registry.js";
 import type { IconDefinition, IconRenderOptions } from "./types.js";
 
+export { iconRegistry } from "./generated/registry.js";
 export type {
   CategoryRecord,
   IconDefinition,
   IconMetadataRecord,
   IconRenderOptions,
 } from "./types.js";
-export { iconRegistry } from "./generated/registry.js";
 
 function escapeAttr(value: string): string {
   return value

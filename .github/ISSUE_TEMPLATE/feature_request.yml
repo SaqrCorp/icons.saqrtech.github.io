@@ -1,6 +1,6 @@
 name: Feature request
 description: Ask for a new icon or a change to an existing one, the packages or the catalogue.
-title: 'feat: '
+title: "feat: "
 labels: [enhancement, triage]
 body:
   - type: markdown

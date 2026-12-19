@@ -8,7 +8,7 @@
  * Saqr Tech has no social accounts.
  */
 import type { Lang } from "./app-state.js";
-import { ICONS_ORIGIN, REPO_URL, SAQR_TECH_ORIGIN, ogImagePath } from "./constants.js";
+import { ICONS_ORIGIN, ogImagePath, REPO_URL, SAQR_TECH_ORIGIN } from "./constants.js";
 import { ar } from "./i18n/ar.js";
 import { en } from "./i18n/en.js";
 

@@ -7,25 +7,25 @@ step 3 below, once `https://icons.saqrcorp.tech/` answers.
 
 ## 1. Where things are today
 
-| What | Where | Notes |
-| --- | --- | --- |
-| Catalogue and CDN files | Cloudflare Worker `icons`, `https://icons.saqrcorp.tech/` (custom domain) and `https://icons.sqr.workers.dev/` (Saqr Tech's Cloudflare account "kimo", workers.dev subdomain `sqr`) | Deployed by Cloudflare Workers Builds on every push to `main` (`docs/RELEASES.md`). `workers_dev: true` in `wrangler.jsonc` |
-| GitHub Pages | `https://saqrcorp.github.io/icons.saqrtech.github.io/` | Legacy build of `main` at the root: Jekyll renders `README.md` and serves the repository's files at their paths, for example `/icons/outline/search.svg`. No custom domain and no `CNAME` file |
-| Raw files at a commit | `https://raw.githubusercontent.com/SaqrCorp/icons.saqrtech.github.io/<commit>/icons/outline/<id>.svg` | How other projects can fetch icons at a pinned commit. Depends only on the repository's name |
-| npm | Nothing published | `saqr-icons` (unscoped, ready, `.github/workflows/publish-npm.yml`); `@saqr-tech/icons`, `@saqr-tech/icons-react`, `@saqr-tech/icons-svelte` (scope not created) |
-| Saqr Tech website link | `https://saqrcorp.tech/` | Header and footer of the catalogue |
-| Saqr Tech Community links | `https://community.saqrcorp.tech/` | The footer's Help column: the set's help articles, forum and ideas |
-| Contact | `hello@saqrcorp.tech` (`.github/CODE_OF_CONDUCT.md`), `security@saqrcorp.tech` (`.github/SECURITY.md`, `/.well-known/security.txt`) | Both forward to the owner's Gmail through Cloudflare Email Routing; nothing is sent from them |
+| What                      | Where                                                                                                                                                                               | Notes                                                                                                                                                                                          |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalogue and CDN files   | Cloudflare Worker `icons`, `https://icons.saqrcorp.tech/` (custom domain) and `https://icons.sqr.workers.dev/` (Saqr Tech's Cloudflare account "kimo", workers.dev subdomain `sqr`) | Deployed by Cloudflare Workers Builds on every push to `main` (`docs/RELEASES.md`). `workers_dev: true` in `wrangler.jsonc`                                                                    |
+| GitHub Pages              | `https://saqrcorp.github.io/icons.saqrtech.github.io/`                                                                                                                              | Legacy build of `main` at the root: Jekyll renders `README.md` and serves the repository's files at their paths, for example `/icons/outline/search.svg`. No custom domain and no `CNAME` file |
+| Raw files at a commit     | `https://raw.githubusercontent.com/SaqrCorp/icons.saqrtech.github.io/<commit>/icons/outline/<id>.svg`                                                                               | How other projects can fetch icons at a pinned commit. Depends only on the repository's name                                                                                                   |
+| npm                       | Nothing published                                                                                                                                                                   | `saqr-icons` (unscoped, ready, `.github/workflows/publish-npm.yml`); `@saqr-tech/icons`, `@saqr-tech/icons-react`, `@saqr-tech/icons-svelte` (scope not created)                               |
+| Saqr Tech website link    | `https://saqrcorp.tech/`                                                                                                                                                            | Header and footer of the catalogue                                                                                                                                                             |
+| Saqr Tech Community links | `https://community.saqrcorp.tech/`                                                                                                                                                  | The footer's Help column: the set's help articles, forum and ideas                                                                                                                             |
+| Contact                   | `hello@saqrcorp.tech` (`.github/CODE_OF_CONDUCT.md`), `security@saqrcorp.tech` (`.github/SECURITY.md`, `/.well-known/security.txt`)                                                 | Both forward to the owner's Gmail through Cloudflare Email Routing; nothing is sent from them                                                                                                  |
 
 What this repository publishes, which other sites, apps and Saqr Tech repositories may link to:
 
-| Path on the catalogue host | What |
-| --- | --- |
-| `/`, `/ar/` | The catalogue pages |
-| `/generated/saqr-icons.css`, `/generated/fonts/saqr-icons.{woff2,woff,ttf}` | The CDN stylesheet and icon font (fonts carry `Access-Control-Allow-Origin: *`) |
-| `/generated/saqr-sprite.svg`, `/generated/catalogue.json`, `/generated/saqr-icons-all.zip` | Sprite, catalogue data, every SVG in one archive |
-| `/generated/LICENSE-LUCIDE`, `/generated/LICENSE-CC-BY-4.0`, `/generated/NOTICE` | The notices that travel with the CDN files |
-| Repository paths `icons/outline/<id>.svg`, `metadata/*.json` | On GitHub Pages and raw GitHub, at any commit |
+| Path on the catalogue host                                                                 | What                                                                            |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `/`, `/ar/`                                                                                | The catalogue pages                                                             |
+| `/generated/saqr-icons.css`, `/generated/fonts/saqr-icons.{woff2,woff,ttf}`                | The CDN stylesheet and icon font (fonts carry `Access-Control-Allow-Origin: *`) |
+| `/generated/saqr-sprite.svg`, `/generated/catalogue.json`, `/generated/saqr-icons-all.zip` | Sprite, catalogue data, every SVG in one archive                                |
+| `/generated/LICENSE-LUCIDE`, `/generated/LICENSE-CC-BY-4.0`, `/generated/NOTICE`           | The notices that travel with the CDN files                                      |
+| Repository paths `icons/outline/<id>.svg`, `metadata/*.json`                               | On GitHub Pages and raw GitHub, at any commit                                   |
 
 Sadim's `scripts/sync-icons.mjs` and the Wasl and Nour icon sync scripts fetch icons at a pinned commit. This
 repository cannot see which of the addresses above they use, so every one of them keeps working after the switch.
@@ -34,28 +34,28 @@ repository cannot see which of the addresses above they use, so every one of the
 
 `site.config.json` at the repository root:
 
-| Key | Before | Now |
-| --- | --- | --- |
-| `iconsOrigin` | `https://icons.sqr.workers.dev` | `https://icons.DOMAIN` |
-| `companyOrigin` | `https://saqrtech.sqr.workers.dev` | `https://DOMAIN` |
-| `communityOrigin` | `https://community.sqr.workers.dev` | `https://community.DOMAIN`, once Saqr Tech Community answers there (the footer's Help links: `/{lang}/help/icons`, `/{lang}/forum/icons` and its ideas). Its public address is on the same `sqr` account as the catalogue, so it moves on domain day too; Community's own runbook names the address |
-| `repository` | `https://github.com/SaqrCorp/icons.saqrtech.github.io` | unchanged |
-| `contactEmail` | `saqrcorp@gmail.com` | `hello@DOMAIN` (`.github/CODE_OF_CONDUCT.md`) |
-| `securityEmail` | (new) | `security@DOMAIN` (`.github/SECURITY.md`, `/.well-known/security.txt`) |
-| `operator.en`, `operator.ar` | `Saqr Tech`, `صقر تك` | the registered name in English and Arabic, once the company is registered |
-| `products.wasl`, `products.nour`, `products.sadim`, `products.sshield` | `wasl.sqr.workers.dev`, `search.nourengine.workers.dev`, `sadimbrowser.sqr.workers.dev`, `secure.sshield.workers.dev` | `wasl.DOMAIN`, `nour.DOMAIN`, `sadim.DOMAIN`, `sshield.DOMAIN` (Nour and SShield through forwarding Workers on "kimo") |
-| `redirectHosts` | `[]` | `["icons.sqr.workers.dev"]` |
+| Key                                                                    | Before                                                                                                                | Now                                                                                                                                                                                                                                                                                                 |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `iconsOrigin`                                                          | `https://icons.sqr.workers.dev`                                                                                       | `https://icons.DOMAIN`                                                                                                                                                                                                                                                                              |
+| `companyOrigin`                                                        | `https://saqrtech.sqr.workers.dev`                                                                                    | `https://DOMAIN`                                                                                                                                                                                                                                                                                    |
+| `communityOrigin`                                                      | `https://community.sqr.workers.dev`                                                                                   | `https://community.DOMAIN`, once Saqr Tech Community answers there (the footer's Help links: `/{lang}/help/icons`, `/{lang}/forum/icons` and its ideas). Its public address is on the same `sqr` account as the catalogue, so it moves on domain day too; Community's own runbook names the address |
+| `repository`                                                           | `https://github.com/SaqrCorp/icons.saqrtech.github.io`                                                                | unchanged                                                                                                                                                                                                                                                                                           |
+| `contactEmail`                                                         | `saqrcorp@gmail.com`                                                                                                  | `hello@DOMAIN` (`.github/CODE_OF_CONDUCT.md`)                                                                                                                                                                                                                                                       |
+| `securityEmail`                                                        | (new)                                                                                                                 | `security@DOMAIN` (`.github/SECURITY.md`, `/.well-known/security.txt`)                                                                                                                                                                                                                              |
+| `operator.en`, `operator.ar`                                           | `Saqr Tech`, `صقر تك`                                                                                                 | the registered name in English and Arabic, once the company is registered                                                                                                                                                                                                                           |
+| `products.wasl`, `products.nour`, `products.sadim`, `products.sshield` | `wasl.sqr.workers.dev`, `search.nourengine.workers.dev`, `sadimbrowser.sqr.workers.dev`, `secure.sshield.workers.dev` | `wasl.DOMAIN`, `nour.DOMAIN`, `sadim.DOMAIN`, `sshield.DOMAIN` (Nour and SShield through forwarding Workers on "kimo")                                                                                                                                                                              |
+| `redirectHosts`                                                        | `[]`                                                                                                                  | `["icons.sqr.workers.dev"]`                                                                                                                                                                                                                                                                         |
 
 The catalogue (`website/src/constants.ts`), the Worker (`worker/index.js`) and the `saqr-icons` package header
 (`packages/saqr-icons/scripts/generate.mjs`) read it. The footer shows `© <year> <operator>`.
 
 Literals that cannot read it. `tests/site-config.test.mjs` fails until each one matches `site.config.json`:
 
-| Value | Files |
-| --- | --- |
-| Catalogue host | `README.md`, `NOTICE`, `package.json`, `packages/{core,react,svelte,saqr-icons}/package.json` (`homepage`), `packages/core/README.md`, `packages/saqr-icons/README.md`, `docs/DEPENDENCIES.md`, `docs/LICENSING.md`, `docs/RELEASES.md`, `docs/TRADEMARKS.md`, `docs/USAGE.md`. The HTML pages, `robots.txt`, `sitemap.xml` and `.well-known/security.txt` get it at build time from `website/vite.config.ts` |
-| Saqr Tech website host | `README.md` (top links) |
-| Contact and security email | `.github/CODE_OF_CONDUCT.md` (`contactEmail`), `.github/SECURITY.md` (`securityEmail`) |
+| Value                      | Files                                                                                                                                                                                                                                                                                                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalogue host             | `README.md`, `NOTICE`, `package.json`, `packages/{core,react,svelte,saqr-icons}/package.json` (`homepage`), `packages/core/README.md`, `packages/saqr-icons/README.md`, `docs/DEPENDENCIES.md`, `docs/LICENSING.md`, `docs/RELEASES.md`, `docs/TRADEMARKS.md`, `docs/USAGE.md`. The HTML pages, `robots.txt`, `sitemap.xml` and `.well-known/security.txt` get it at build time from `website/vite.config.ts` |
+| Saqr Tech website host     | `README.md` (top links)                                                                                                                                                                                                                                                                                                                                                                                       |
+| Contact and security email | `.github/CODE_OF_CONDUCT.md` (`contactEmail`), `.github/SECURITY.md` (`securityEmail`)                                                                                                                                                                                                                                                                                                                        |
 
 To rewrite the catalogue host in those files (this runbook keeps the old host on purpose):
 
@@ -106,12 +106,12 @@ host on its own; check that it is served, and renew its `Expires` (2027-12-01) b
 
 ## 4. What keeps the old addresses
 
-| Address | After the switch | For how long |
-| --- | --- | --- |
-| `icons.sqr.workers.dev/generated/*` and every other file | Served as before, no redirect | Indefinitely: pages and apps outside Saqr Tech link the CDN stylesheet and fonts |
-| `icons.sqr.workers.dev/` and `/ar/` (and `/legal/`) | 301 to `icons.DOMAIN`, GET and HEAD only, `Cache-Control: public, max-age=3600` (`worker/move.mjs`) | Indefinitely |
-| GitHub Pages `saqrcorp.github.io/icons.saqrtech.github.io/` | Unchanged; keep Pages on | While any project fetches from it |
-| Raw GitHub at a commit | Unchanged | Keep the repository's name: renaming it changes the Pages address |
+| Address                                                     | After the switch                                                                                    | For how long                                                                     |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `icons.sqr.workers.dev/generated/*` and every other file    | Served as before, no redirect                                                                       | Indefinitely: pages and apps outside Saqr Tech link the CDN stylesheet and fonts |
+| `icons.sqr.workers.dev/` and `/ar/` (and `/legal/`)         | 301 to `icons.DOMAIN`, GET and HEAD only, `Cache-Control: public, max-age=3600` (`worker/move.mjs`) | Indefinitely                                                                     |
+| GitHub Pages `saqrcorp.github.io/icons.saqrtech.github.io/` | Unchanged; keep Pages on                                                                            | While any project fetches from it                                                |
+| Raw GitHub at a commit                                      | Unchanged                                                                                           | Keep the repository's name: renaming it changes the Pages address                |
 
 ## 5. Verify
 
@@ -139,14 +139,14 @@ Open the catalogue in English and Arabic and check the footer's links reach `DOM
 
 ## 7. Free limits and costs
 
-| Service | Free | Paid, the owner's later choice | Source |
-| --- | --- | --- | --- |
-| Cloudflare Workers Free | 100,000 requests a day per account, 10 ms CPU per request; custom domains free. Static asset requests are free and do not count; the script runs only for `/` and `/ar/`, which do count, shared with the account's other Workers | Workers Paid, $5 a month | developers.cloudflare.com/workers/platform/limits/, developers.cloudflare.com/workers/static-assets/billing-and-limitations/ |
-| Cloudflare zone, Free plan | DNS, Universal SSL for the apex and first level subdomains, Email Routing | | cloudflare.com/plans/ |
-| Domain | | About $11.17 a year for `.com` at Cloudflare Registrar | pricing.registrar.cloudflare.com |
-| GitHub Pages | Free for public repositories; 1 GB site, about 100 GB a month of bandwidth (soft) | | docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits |
-| npm | Public packages and organizations with public packages are free | | docs.npmjs.com/organizations/ |
-| Search Console, Bing Webmaster Tools | Free | | search.google.com/search-console/about, bing.com/webmasters |
+| Service                              | Free                                                                                                                                                                                                                              | Paid, the owner's later choice                         | Source                                                                                                                       |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Cloudflare Workers Free              | 100,000 requests a day per account, 10 ms CPU per request; custom domains free. Static asset requests are free and do not count; the script runs only for `/` and `/ar/`, which do count, shared with the account's other Workers | Workers Paid, $5 a month                               | developers.cloudflare.com/workers/platform/limits/, developers.cloudflare.com/workers/static-assets/billing-and-limitations/ |
+| Cloudflare zone, Free plan           | DNS, Universal SSL for the apex and first level subdomains, Email Routing                                                                                                                                                         |                                                        | cloudflare.com/plans/                                                                                                        |
+| Domain                               |                                                                                                                                                                                                                                   | About $11.17 a year for `.com` at Cloudflare Registrar | pricing.registrar.cloudflare.com                                                                                             |
+| GitHub Pages                         | Free for public repositories; 1 GB site, about 100 GB a month of bandwidth (soft)                                                                                                                                                 |                                                        | docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits                                               |
+| npm                                  | Public packages and organizations with public packages are free                                                                                                                                                                   |                                                        | docs.npmjs.com/organizations/                                                                                                |
+| Search Console, Bing Webmaster Tools | Free                                                                                                                                                                                                                              |                                                        | search.google.com/search-console/about, bing.com/webmasters                                                                  |
 
 ## 8. Rollback
 

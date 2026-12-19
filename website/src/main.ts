@@ -27,11 +27,11 @@ import {
   searchText,
 } from "./search.js";
 import {
-  type ShellContext,
   dictionary,
   formatNumber,
   homePath,
   renderShellMarkup,
+  type ShellContext,
 } from "./shell.js";
 import { buildSvgMarkup, escapeHtml, icon, syncUrl } from "./utils.js";
 

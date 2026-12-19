@@ -6,21 +6,21 @@ third-party write-ups are marked secondary. Nothing here copies another company'
 
 ## Sources
 
-| Page | What it does |
-| --- | --- |
-| https://www.apple.com/macbook-air/ | The product name is the only headline; short section names follow, each with a line on what the person gets. The description is one sentence of facts. |
-| https://www.apple.com/safari/ | Name, one line, then named features with a measured claim and a footnote. |
-| https://www.apple.com/newsroom/ | Dated stories with a category and downloadable images; the footer groups links in columns. |
-| https://stripe.com | One sentence on what it is, then sections by job; `twitter:card` is `summary_large_image`. Secondary: https://iter0.com/blog/stripe-homepage-decoded |
-| https://linear.app, https://linear.app/changelog | The product itself is the main picture; the changelog is dated entries with a picture each. Secondary: https://styles.refero.design, https://designmd.cc |
-| https://vercel.com | A short headline, one primary and one secondary button. Secondary: https://designmunk.com, https://hero.gallery |
-| https://www.cloudflare.com, https://blog.cloudflare.com | Proof is a number with its scope; the blog is dated posts; the footer groups links. |
-| https://brave.com, https://brave.com/download/ | One download button for the visitor's platform, the others below it. |
-| https://www.mozilla.org/en-US/firefox/new/ | A headline on what the person gets, one download button, many `hreflang` alternates. |
-| https://proton.me, https://proton.me/mail | A dated count with its scope; footer columns where each product links its siblings. |
-| https://www.anthropic.com, https://openai.com, https://about.google | `twitter:image:alt` set; `about.google` describes the picture in it. |
-| https://about.meta.com | A one-line mission, then products, then news. |
-| https://www.microsoft.com/en-us | Refused automated requests; not read. |
+| Page                                                                | What it does                                                                                                                                             |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| https://www.apple.com/macbook-air/                                  | The product name is the only headline; short section names follow, each with a line on what the person gets. The description is one sentence of facts.   |
+| https://www.apple.com/safari/                                       | Name, one line, then named features with a measured claim and a footnote.                                                                                |
+| https://www.apple.com/newsroom/                                     | Dated stories with a category and downloadable images; the footer groups links in columns.                                                               |
+| https://stripe.com                                                  | One sentence on what it is, then sections by job; `twitter:card` is `summary_large_image`. Secondary: https://iter0.com/blog/stripe-homepage-decoded     |
+| https://linear.app, https://linear.app/changelog                    | The product itself is the main picture; the changelog is dated entries with a picture each. Secondary: https://styles.refero.design, https://designmd.cc |
+| https://vercel.com                                                  | A short headline, one primary and one secondary button. Secondary: https://designmunk.com, https://hero.gallery                                          |
+| https://www.cloudflare.com, https://blog.cloudflare.com             | Proof is a number with its scope; the blog is dated posts; the footer groups links.                                                                      |
+| https://brave.com, https://brave.com/download/                      | One download button for the visitor's platform, the others below it.                                                                                     |
+| https://www.mozilla.org/en-US/firefox/new/                          | A headline on what the person gets, one download button, many `hreflang` alternates.                                                                     |
+| https://proton.me, https://proton.me/mail                           | A dated count with its scope; footer columns where each product links its siblings.                                                                      |
+| https://www.anthropic.com, https://openai.com, https://about.google | `twitter:image:alt` set; `about.google` describes the picture in it.                                                                                     |
+| https://about.meta.com                                              | A one-line mission, then products, then news.                                                                                                            |
+| https://www.microsoft.com/en-us                                     | Refused automated requests; not read.                                                                                                                    |
 
 ## What fits Saqr Icons
 
@@ -42,14 +42,14 @@ third-party write-ups are marked secondary. Nothing here copies another company'
    security@ under the description. Every address comes from `site.config.json`. The 404 page carries a short
    version. Updated 2026-12-15 against the Saqr Tech footer in SaqrCorp/saqrcorp.github.io
    (`src/components/Footer.astro`).
-8. **A legal page of its own.** `/legal/` and `/ar/legal/` sum up the licences with a credit line to copy,
+6. **A legal page of its own.** `/legal/` and `/ar/legal/` sum up the licences with a credit line to copy,
    what the website keeps in the browser, trademarks and security, the way lucide.dev/license states its
    licence on its own site (read 2026-12-15). The Saqr Tech privacy policy covers only the Saqr Tech site,
    so the catalogue cannot link to it as its own.
-6. **Link cards per language.** Each page has its own title, a description of about 150 to 160 characters,
+7. **Link cards per language.** Each page has its own title, a description of about 150 to 160 characters,
    `og:image` at 1200 x 630, `og:image:alt` and `twitter:image:alt`. No `twitter:site`: Saqr Tech has no X
    account.
-7. **Calm copy.** No lines about languages, process or values; the set and its facts speak. The phrases the
+8. **Calm copy.** No lines about languages, process or values; the set and its facts speak. The phrases the
    owner banned on 2026-12-14 are listed in `.github/CONTRIBUTING.md`.
 
 ## What does not fit

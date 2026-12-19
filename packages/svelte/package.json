@@ -11,7 +11,12 @@
     "url": "https://github.com/SaqrCorp/icons.saqrtech.github.io.git",
     "directory": "packages/svelte"
   },
-  "keywords": ["icons", "svg", "svelte", "saqr-icons"],
+  "keywords": [
+    "icons",
+    "svg",
+    "svelte",
+    "saqr-icons"
+  ],
   "publishConfig": {
     "access": "public"
   },

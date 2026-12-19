@@ -1,4 +1,4 @@
-import { type SVGProps, createElement, forwardRef } from "react";
+import { createElement, forwardRef, type SVGProps } from "react";
 
 export interface SaqrIconProps extends Omit<SVGProps<SVGSVGElement>, "children"> {
   size?: number | string;
@@ -9,6 +9,7 @@ export interface SaqrIconProps extends Omit<SVGProps<SVGSVGElement>, "children">
 
 /** Create a typed, accessible React component for a canonical Saqr icon. */
 export function createSaqrIcon(displayName: string, body: string) {
+  // biome-ignore lint/correctness/noComponentHookFactories: each icon needs its own component.
   const Component = forwardRef<SVGSVGElement, SaqrIconProps>(
     ({ size = 24, color = "currentColor", strokeWidth = 1.75, title, ...rest }, ref) => {
       const hasLabel = Boolean(rest["aria-label"] || rest["aria-labelledby"] || title);

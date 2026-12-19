@@ -1,6 +1,6 @@
 name: Bug report
 description: An icon, a package or the catalogue does not work or look as expected.
-title: 'bug: '
+title: "bug: "
 labels: [bug, triage]
 body:
   - type: markdown
