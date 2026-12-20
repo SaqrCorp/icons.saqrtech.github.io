@@ -45,7 +45,7 @@ export function renderLegalMarkup(lang: Lang): string {
     shortcutOn: false,
     page: "legal" as const,
   };
-  const file = (name: string) => link(`${REPO_URL}/blob/main/${name}`, name);
+  const file = (name: string) => link(`/generated/${name}`, name);
   const mail = (address: string) => `<a href="mailto:${address}" dir="ltr">${address}</a>`;
   const host = `<strong dir="ltr">${escapeHtml(new URL(ICONS_ORIGIN).host)}</strong>`;
   const sections: [string, string][] = [
