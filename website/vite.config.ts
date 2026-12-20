@@ -205,7 +205,7 @@ function securityTxt(): string {
 }
 
 /**
- * The Arabic page preloads the Cairo files its first screen draws with. Late,
+ * The Arabic page preloads the IBM Plex Sans Arabic files its first screen draws with. Late,
  * they rewrapped the hero title and pushed the icon showcase down (Lighthouse
  * mobile, 15 December 2026: CLS 0.19). The names are hashed, so they are read
  * from the bundle.
@@ -218,7 +218,7 @@ function arabicFontPreload(): Plugin {
       handler(html, ctx) {
         if (!ctx.bundle || !/<html[^>]*\blang="ar"/.test(html)) return html;
         return Object.keys(ctx.bundle)
-          .filter((file) => /\/cairo-(arabic|latin)-(400|700)-normal-[\w-]+\.woff2$/.test(file))
+          .filter((file) => /\/ibm-plex-sans-arabic-(arabic|latin)-(400|700)-normal-[\w-]+\.woff2$/.test(file))
           .map((file) => ({
             tag: "link",
             attrs: {

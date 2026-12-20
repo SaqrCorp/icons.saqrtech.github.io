@@ -63,7 +63,7 @@
   /* ── Typography ── */
   --font-en: "Inter Variable", system-ui, -apple-system, sans-serif;
   --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
-  --font-ar: "Cairo", system-ui, sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-body: var(--font-en);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
