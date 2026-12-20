@@ -10,7 +10,6 @@ export const ar: TranslationKeys = {
   navLabel: "التنقل الرئيسي",
   navCatalogue: "الفهرس",
   navGetStarted: "ابدأ",
-  navGithub: "GitHub",
   navSaqrTech: "صقر تك",
   navMenu: "القائمة",
   toggleTheme: "تبديل المظهر",
@@ -82,13 +81,12 @@ export const ar: TranslationKeys = {
   cdnUsage: "ورقة الأنماط وفئة الأيقونة عبر CDN",
   licenseNotice:
     "الأيقونات مشتقّة من Lucide وتبقى بترخيص ISC، وما أخذه Lucide من Feather يبقى أيضًا بترخيص MIT. تعديلات صقر تك مرخّصة بموجب CC BY 4.0. احتفظ بملفَّي LICENSE-LUCIDE و\u00A0NOTICE مع كل نسخة.",
-  footerDesc: "مجموعة أيقونات مفتوحة المصدر من صقر تك، مشتقّة من Lucide.",
+  footerDesc:
+    "أيقونات صقر مشتقّة من Lucide. ملفات الأيقونات تحت رخصة ISC، والأيقونات التي أخذها Lucide من Feather تحت MIT أيضًا، وتغييرات صقر تك تحت CC BY 4.0.",
   footerIcons: "أيقونات صقر",
   footerProducts: "المنتجات",
   footerCompany: "الشركة",
   linkZip: "جميع ملفات SVG (ZIP)",
-  linkRepo: "المستودع على GitHub",
-  linkIssues: "الإبلاغ عن مشكلة",
   linkResearch: "الأبحاث",
   linkContact: "التواصل",
   linkHelpCentre: "مركز المساعدة",

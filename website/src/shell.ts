@@ -12,7 +12,6 @@ import {
   ICONS_ORIGIN,
   OPERATOR,
   PRODUCTS,
-  REPO_URL,
   SAQR_TECH_ORIGIN,
   SECURITY_EMAIL,
 } from "./constants.js";
@@ -119,7 +118,6 @@ export function renderHeader(ctx: ShellContext, dict: TranslationKeys): string {
           <ul class="nav-list">
             <li><a class="nav-link" href="${section}#catalogue">${escapeHtml(dict.navCatalogue)}</a></li>
             <li><a class="nav-link" href="${section}#get-started">${escapeHtml(dict.navGetStarted)}</a></li>
-            <li><a class="nav-link" href="${REPO_URL}">${escapeHtml(dict.navGithub)}</a></li>
             <li><a class="nav-link" href="${SAQR_TECH_ORIGIN}/${ctx.lang}/">${escapeHtml(dict.navSaqrTech)}</a></li>
           </ul>
         </nav>
@@ -420,8 +418,6 @@ export function renderFooter(ctx: ShellContext, dict: TranslationKeys): string {
           ${footerColumn("footer-icons", dict.footerIcons, [
             { href: catalogue, label: dict.navCatalogue },
             { href: ZIP_PATH, label: dict.linkZip, download: true },
-            { href: REPO_URL, label: dict.linkRepo },
-            { href: `${REPO_URL}/issues`, label: dict.linkIssues },
             { href: `${community}/forum/icons?kind=idea`, label: dict.askForIcon },
           ])}
           ${footerColumn("footer-products", dict.footerProducts, [

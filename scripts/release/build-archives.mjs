@@ -29,6 +29,7 @@ function createZip(outPath, entries) {
 const commonEntries = [
   { src: path.resolve("LICENSE-CC-BY-4.0"), dest: "LICENSE-CC-BY-4.0" },
   { src: path.resolve("LICENSE-LUCIDE"), dest: "LICENSE-LUCIDE" },
+  { src: path.resolve("LICENSE-MIT"), dest: "LICENSE-MIT" },
   { src: path.resolve("NOTICE"), dest: "NOTICE" },
 ];
 

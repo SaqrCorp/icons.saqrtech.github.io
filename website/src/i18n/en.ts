@@ -6,7 +6,6 @@ export interface TranslationKeys {
   navLabel: string;
   navCatalogue: string;
   navGetStarted: string;
-  navGithub: string;
   navSaqrTech: string;
   navMenu: string;
   toggleTheme: string;
@@ -77,8 +76,6 @@ export interface TranslationKeys {
   footerProducts: string;
   footerCompany: string;
   linkZip: string;
-  linkRepo: string;
-  linkIssues: string;
   linkResearch: string;
   linkContact: string;
   linkHelpCentre: string;
@@ -165,7 +162,6 @@ export const en: TranslationKeys = {
   navLabel: "Primary",
   navCatalogue: "Catalogue",
   navGetStarted: "Get started",
-  navGithub: "GitHub",
   navSaqrTech: "Saqr Tech",
   navMenu: "Menu",
   toggleTheme: "Toggle color theme",
@@ -236,13 +232,12 @@ export const en: TranslationKeys = {
   cdnUsage: "CDN stylesheet + icon class",
   licenseNotice:
     "Derived from Lucide: ISC license, and MIT for the icons Lucide took from Feather. Saqr Tech's changes are CC BY 4.0. Keep LICENSE-LUCIDE and NOTICE with every copy.",
-  footerDesc: "An open source icon set by Saqr Tech, derived from Lucide.",
+  footerDesc:
+    "Saqr Icons is derived from Lucide. The icon files are under the ISC license, the icons Lucide took from Feather are also under MIT, and Saqr Tech's changes are under CC BY 4.0.",
   footerIcons: "Saqr Icons",
   footerProducts: "Products",
   footerCompany: "Company",
   linkZip: "All SVGs (ZIP)",
-  linkRepo: "GitHub repository",
-  linkIssues: "Report an issue",
   linkResearch: "Research",
   linkContact: "Contact",
   linkHelpCentre: "Help centre",

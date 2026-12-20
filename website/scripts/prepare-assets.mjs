@@ -77,7 +77,7 @@ if (fs.existsSync(srcFontCss)) {
 }
 
 // License notices travel with the CDN copies of the font and stylesheet.
-for (const file of ["LICENSE-LUCIDE", "LICENSE-CC-BY-4.0", "NOTICE"]) {
+for (const file of ["LICENSE-LUCIDE", "LICENSE-MIT", "LICENSE-CC-BY-4.0", "NOTICE"]) {
   fs.copyFileSync(path.join(ROOT_DIR, file), path.join(OUT_DIR, file));
 }
 
