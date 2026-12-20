@@ -18,7 +18,7 @@ export const ar: TranslationKeys = {
     "أيقونات Lucide بخطٍّ سُمكه ١٫٧٥، أطرافه مربّعة وزواياه حادّة. انسخ أيقونة واحدة بصيغة SVG، أو نزّلها كلها.",
   showcaseLabel: "أربع وعشرون أيقونة من المجموعة",
   // بطاقة معاينة الرابط (scripts/social-images.mjs)، لا الصفحة.
-  cardHeadline: "٢٬٠٥٥ أيقونة للواجهات، مفتوحة المصدر.",
+  cardHeadline: "٢٬٠٥٥ أيقونة للواجهات.",
   cardLine: "ملفات SVG، وملف SVG مجمّع، وخط أيقونات CSS.",
   downloadAll: "تنزيل جميع ملفات SVG",
   factsLabel: "مجموعة الأيقونات",

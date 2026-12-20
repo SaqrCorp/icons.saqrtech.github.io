@@ -87,16 +87,16 @@ const FONT_CSS = `
   src: url(${fontUrl("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2")}) format("woff2"); }
 @font-face { font-family: "Inter Variable"; font-weight: 100 900;
   src: url(${fontUrl("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")}) format("woff2"); }
-@font-face { font-family: "Cairo"; font-weight: 400;
-  src: url(${fontUrl("@fontsource/cairo/files/cairo-arabic-400-normal.woff2")}) format("woff2");
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400;
+  src: url(${fontUrl("@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2")}) format("woff2");
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+2010-2011, U+204F, U+2E41; }
-@font-face { font-family: "Cairo"; font-weight: 700;
-  src: url(${fontUrl("@fontsource/cairo/files/cairo-arabic-700-normal.woff2")}) format("woff2");
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700;
+  src: url(${fontUrl("@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2")}) format("woff2");
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+2010-2011, U+204F, U+2E41; }
-@font-face { font-family: "Cairo"; font-weight: 400;
-  src: url(${fontUrl("@fontsource/cairo/files/cairo-latin-400-normal.woff2")}) format("woff2"); }
-@font-face { font-family: "Cairo"; font-weight: 700;
-  src: url(${fontUrl("@fontsource/cairo/files/cairo-latin-700-normal.woff2")}) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400;
+  src: url(${fontUrl("@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2")}) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700;
+  src: url(${fontUrl("@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-700-normal.woff2")}) format("woff2"); }
 `;
 
 function iconBody(id) {
@@ -174,18 +174,18 @@ ${FONT_CSS}
 html, body { width: ${width}px; height: ${height}px; overflow: hidden; }
 body {
   background: ${INK}; color: ${WHITE};
-  font-family: ${isAr ? '"Cairo"' : '"Inter Variable"'}, sans-serif;
+  font-family: ${isAr ? '"IBM Plex Sans Arabic"' : '"Inter Variable"'}, sans-serif;
   display: flex; align-items: center; justify-content: space-between;
   padding: ${px(80)} ${px(80)};
   gap: ${px(60)};
 }
 .text { flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; }
 .brand { display: flex; align-items: center; gap: ${px(18)}; }
-.brand-name { font-family: ${isAr ? '"Cairo"' : '"Space Grotesk Variable"'}; font-weight: 700;
+.brand-name { font-family: ${isAr ? '"IBM Plex Sans Arabic"' : '"Space Grotesk Variable"'}; font-weight: 700;
   font-size: ${px(32)}; line-height: 1; letter-spacing: ${isAr ? "0" : "-0.01em"}; }
 .brand-company { color: ${MUTED}; font-size: ${px(22)}; line-height: 1;
   padding-inline-start: ${px(18)}; border-inline-start: 1px solid ${RULE}; }
-h1 { font-family: ${isAr ? '"Cairo"' : '"Space Grotesk Variable"'}; font-weight: 700;
+h1 { font-family: ${isAr ? '"IBM Plex Sans Arabic"' : '"Space Grotesk Variable"'}; font-weight: 700;
   font-size: ${px(isAr ? 56 : 64)}; line-height: ${isAr ? 1.25 : 1.04};
   text-wrap: balance;
   letter-spacing: ${isAr ? "0" : "-0.035em"}; }
@@ -193,7 +193,7 @@ h1 { font-family: ${isAr ? '"Cairo"' : '"Space Grotesk Variable"'}; font-weight:
 .facts { display: flex; gap: ${px(44)}; padding-block-start: ${px(22)}; border-block-start: 1px solid ${RULE}; }
 .fact { display: flex; flex-direction: column-reverse; gap: ${px(2)}; }
 .fact-label { color: ${MUTED}; font-size: ${px(18)}; line-height: 1.3; }
-.fact-value { font-family: ${isAr ? '"Cairo"' : '"Space Grotesk Variable"'}; font-weight: 700;
+.fact-value { font-family: ${isAr ? '"IBM Plex Sans Arabic"' : '"Space Grotesk Variable"'}; font-weight: 700;
   font-size: ${px(28)}; line-height: 1.2; letter-spacing: ${isAr ? "0" : "-0.02em"}; }
 .grid { display: grid; grid-template-columns: repeat(5, ${cell}px); grid-auto-rows: ${cell}px;
   border-block-start: 1px solid ${RULE}; border-inline-start: 1px solid ${RULE}; flex: none; }

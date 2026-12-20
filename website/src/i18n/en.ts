@@ -170,7 +170,7 @@ export const en: TranslationKeys = {
     "Lucide's icons with a 1.75 stroke, square ends and sharp corners. Copy one as SVG or download them all.",
   showcaseLabel: "Twenty-four icons from the set",
   // The link preview card (scripts/social-images.mjs), not the page.
-  cardHeadline: "2,055 open source interface icons.",
+  cardHeadline: "2,055 interface icons.",
   cardLine: "SVG files, an SVG sprite and a CSS icon font.",
   downloadAll: "Download all SVGs",
   factsLabel: "The icon set",
