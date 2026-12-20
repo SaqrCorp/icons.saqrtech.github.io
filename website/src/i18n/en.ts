@@ -156,8 +156,7 @@ export const en: TranslationKeys = {
   pageTitle: "Saqr Icons | Saqr Tech",
   metaDescription:
     "2,055 outline icons in 38 categories, based on Lucide, with a 1.75 stroke and square ends. Copy one SVG, link the CSS font or download the whole set.",
-  ogImageAlt:
-    "A card reading 2,055 interface icons, beside a grid of 25 icons from the set.",
+  ogImageAlt: "A card reading 2,055 interface icons, beside a grid of 25 icons from the set.",
   skipLink: "Skip to content",
   navLabel: "Primary",
   navCatalogue: "Catalogue",

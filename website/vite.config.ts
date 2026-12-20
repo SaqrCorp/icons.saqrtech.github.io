@@ -218,7 +218,9 @@ function arabicFontPreload(): Plugin {
       handler(html, ctx) {
         if (!ctx.bundle || !/<html[^>]*\blang="ar"/.test(html)) return html;
         return Object.keys(ctx.bundle)
-          .filter((file) => /\/ibm-plex-sans-arabic-(arabic|latin)-(400|700)-normal-[\w-]+\.woff2$/.test(file))
+          .filter((file) =>
+            /\/ibm-plex-sans-arabic-(arabic|latin)-(400|700)-normal-[\w-]+\.woff2$/.test(file),
+          )
           .map((file) => ({
             tag: "link",
             attrs: {
