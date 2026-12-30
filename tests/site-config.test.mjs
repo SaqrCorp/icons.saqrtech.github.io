@@ -25,9 +25,7 @@ const HOST_LITERALS = [
   "packages/svelte/package.json",
   "packages/saqr-icons/package.json",
   "packages/saqr-icons/README.md",
-  "docs/DEPENDENCIES.md",
   "docs/LICENSING.md",
-  "docs/RELEASES.md",
   "docs/TRADEMARKS.md",
   "docs/USAGE.md",
 ];
