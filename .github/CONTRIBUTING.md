@@ -28,8 +28,7 @@ All icons live in `icons/outline/<id>.svg` and are indexed in `metadata/icons.js
 
 Karim, in his words: "users usually don't care about content more than getting their stuff done; they don't care
 what you say about your product, they want their stuff done." He made it an important rule for this site and for
-every Saqr Tech product, and asked that what users say about services like this one be applied too
-(`docs/research/2026-12-16-task-first.md`).
+every Saqr Tech product, and asked that what users say about services like this one be applied too.
 
 - People come to get an icon, not to read about the set. The first screen does the main task: the search sits
   right under a short hero on a phone (390 x 844) and a laptop (1280 x 800), and takes the typing at once when a

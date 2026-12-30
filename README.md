@@ -155,7 +155,7 @@ pnpm test
 | `pnpm test`                            | Node test suite                                                  |
 | `pnpm deploy:worker`                   | Deploys `website/dist` to the Cloudflare Worker                  |
 
-Deployment and versioning are covered in [docs/RELEASES.md](docs/RELEASES.md), and moving to a custom domain in [docs/LAUNCH-RUNBOOK.md](docs/LAUNCH-RUNBOOK.md).
+Deployment and versioning are covered in [docs/RELEASES.md](docs/RELEASES.md).
 
 ## Contributing
 
