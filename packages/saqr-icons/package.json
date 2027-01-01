@@ -2,7 +2,7 @@
   "name": "saqr-icons",
   "version": "1.0.0",
   "description": "The 2,055 SVG files of Saqr Icons, published by Saqr Tech and based on Lucide, with an ESM map from icon ID to SVG markup.",
-  "license": "CC-BY-4.0 AND ISC AND MIT",
+  "license": "MIT AND ISC",
   "type": "module",
   "sideEffects": false,
   "homepage": "https://icons.saqrcorp.tech/",
@@ -37,7 +37,6 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE-CC-BY-4.0",
     "LICENSE-LUCIDE",
     "LICENSE-MIT",
     "NOTICE"

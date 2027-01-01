@@ -100,7 +100,7 @@ export function renderLegalMarkup(lang: Lang): string {
             <blockquote class="legal-credit"><p>${credit}</p></blockquote>
             <p>${fill(dict.legalFiles, {
               lucide: file("LICENSE-LUCIDE"),
-              ccby: file("LICENSE-CC-BY-4.0"),
+              mitNotice: file("LICENSE-MIT"),
               mit: file("LICENSE-MIT"),
               notice: file("NOTICE"),
             })}</p>

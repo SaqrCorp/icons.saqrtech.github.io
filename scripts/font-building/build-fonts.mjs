@@ -63,7 +63,7 @@ const cssLines = [
   " * Saqr Icons by Saqr Tech, a restyled derivative of Lucide (https://lucide.dev/).",
   " * Lucide: ISC License, Copyright (c) 2026 Lucide Icons and Contributors.",
   " * Feather: MIT License, Copyright (c) 2013-present Cole Bemis.",
-  " * Saqr Tech modifications: CC BY 4.0. Full notices: LICENSE-LUCIDE and NOTICE",
+  " * Saqr Tech modifications: MIT. Full notices: LICENSE-LUCIDE, LICENSE-MIT and NOTICE",
   " * next to this file, or https://github.com/SaqrCorp/icons.saqrtech.github.io",
   " */",
   "@font-face {",

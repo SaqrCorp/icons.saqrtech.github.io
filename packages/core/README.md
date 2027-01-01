@@ -65,7 +65,7 @@ getCodepoints().search; // the icon font's codepoint for search
 This package is not under one license:
 
 - The icon files are derived from [Lucide](https://lucide.dev/) and remain under Lucide's ISC license. The icons Lucide took from [Feather](https://feathericons.com/) also remain under Feather's MIT license. Both notices are in `LICENSE-LUCIDE`.
-- Saqr Tech's changes to the icons are licensed under CC BY 4.0 (`LICENSE-CC-BY-4.0`). CC BY 4.0 does not replace the ISC and MIT terms.
+- Saqr Tech's changes to the icons are licensed under MIT (`LICENSE-MIT`). The MIT grant does not replace the ISC and MIT terms of the artwork.
 - The JavaScript is MIT (`LICENSE-MIT`).
 
 Keep `LICENSE-LUCIDE` and `NOTICE` with any copy of the icons. Saqr Tech names and logos are not licensed; see [TRADEMARKS.md](https://github.com/SaqrCorp/icons.saqrtech.github.io/blob/main/docs/TRADEMARKS.md).

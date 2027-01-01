@@ -96,7 +96,7 @@ export function structuredData(lang: Lang): Record<string, unknown> {
         codeRepository: REPO_URL,
         license: [
           `${REPO_URL}/blob/main/LICENSE-LUCIDE`,
-          `${REPO_URL}/blob/main/LICENSE-CC-BY-4.0`,
+          `${REPO_URL}/blob/main/LICENSE-MIT`,
           `${REPO_URL}/blob/main/LICENSE-MIT`,
         ],
         isBasedOn: "https://lucide.dev/",

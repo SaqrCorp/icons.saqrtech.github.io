@@ -30,14 +30,14 @@
 
 ## The icon set
 
-|         |                                                                                                   |
-| ------- | ------------------------------------------------------------------------------------------------- |
-| Icons   | 2,055 in 38 categories                                                                            |
-| Grid    | `viewBox="0 0 24 24"`                                                                             |
-| Stroke  | 1.75, square caps, mitered joins, `currentColor`                                                  |
-| Formats | SVG files, ZIP archive, SVG sprite, CSS icon font (WOFF2, WOFF, TTF)                              |
-| Origin  | A restyled derivative of [Lucide](https://lucide.dev/)                                            |
-| License | Icons ISC (Lucide) and MIT (Feather), Saqr Tech changes CC BY 4.0, code MIT ([details](#license)) |
+|         |                                                                                             |
+| ------- | ------------------------------------------------------------------------------------------- |
+| Icons   | 2,055 in 38 categories                                                                      |
+| Grid    | `viewBox="0 0 24 24"`                                                                       |
+| Stroke  | 1.75, square caps, mitered joins, `currentColor`                                            |
+| Formats | SVG files, ZIP archive, SVG sprite, CSS icon font (WOFF2, WOFF, TTF)                        |
+| Origin  | A restyled derivative of [Lucide](https://lucide.dev/)                                      |
+| License | Icons ISC (Lucide) and MIT (Feather), Saqr Tech changes MIT, code MIT ([details](#license)) |
 
 Icon IDs are kebab-case and match the file names, for example `search`, `map-pin` or `file-text`. Find any icon in the [catalogue](https://icons.saqrcorp.tech/), where you can preview its size, stroke and color and copy the SVG or a usage snippet.
 
@@ -166,12 +166,12 @@ Report a security problem privately as described in [SECURITY.md](.github/SECURI
 ## License
 
 - **Icon files** are derived from [Lucide](https://lucide.dev/) and remain under Lucide's ISC license. The icons Lucide took from [Feather](https://feathericons.com/) also remain under Feather's MIT license. Both notices are in [LICENSE-LUCIDE](LICENSE-LUCIDE).
-- **Saqr Tech's own work**, its changes to those files and any icon it draws itself, is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). CC BY 4.0 does not replace the ISC and MIT terms, so the set as a whole is not CC BY 4.0.
+- **Saqr Tech's own work**, its changes to those files and any icon it draws itself, is licensed under [MIT](LICENSE-MIT). The ISC and MIT terms of the artwork still apply to it.
 - **Code** (packages, website and scripts) is licensed under the [MIT License](LICENSE-MIT).
 - **Saqr Tech names and logos** are not covered by these licenses; see [docs/TRADEMARKS.md](docs/TRADEMARKS.md).
 
 When you redistribute the icons, keep `LICENSE-LUCIDE` and `NOTICE` with them and credit both projects, for example:
 
-> Icons by [Saqr Icons](https://icons.saqrcorp.tech/), based on [Lucide](https://lucide.dev/) and [Feather](https://feathericons.com/). Licensed under ISC, MIT and CC BY 4.0.
+> Icons by [Saqr Icons](https://icons.saqrcorp.tech/), based on [Lucide](https://lucide.dev/) and [Feather](https://feathericons.com/). Licensed under MIT, with Lucide's ISC notice kept.
 
 More in [NOTICE](NOTICE), [docs/LICENSING.md](docs/LICENSING.md) and on the catalogue's [legal page](https://icons.saqrcorp.tech/legal/).

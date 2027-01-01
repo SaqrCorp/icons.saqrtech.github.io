@@ -317,14 +317,14 @@ test("the search shortcut reads the physical key and can be turned off", () => {
 /**
  * Western digits left in Arabic text once code-like parts are taken out:
  * placeholders, Latin words that hold a digit (WOFF2) and licence versions
- * (CC BY 4.0). Owner decision, 15 December 2026: Arabic text uses Arabic-Indic
+ * (MIT, ISC). Owner decision, 1 January 2027: Arabic text uses Arabic-Indic
  * digits; code, addresses and version numbers keep Western ones.
  */
 function westernDigits(text) {
   return (
     text
       .replace(/\{\w+\}/g, "")
-      .replace(/\bCC BY \d+(?:\.\d+)?/g, "")
+      .replace(/\b(MIT|ISC) \d+(?:\.\d+)?/g, "")
       .replace(/[A-Za-z][\w.-]*/g, "")
       .match(/[0-9]+/g) ?? []
   );
