@@ -2,10 +2,10 @@
 
 The names **Saqr**, **Saqr Tech** (`صقر تك`), **Saqr Icons**, and all associated logos, wordmarks, brand marks, and visual identity elements are trademarks or brand assets of **Saqr Tech**.
 
-None of `LICENSE-CC-BY-4.0` (covering Saqr Tech's modifications to the icon artwork), `LICENSE-LUCIDE` (covering the underlying Lucide artwork), or `LICENSE-MIT` (covering software code) grants any right, license, or permission to:
+None of `LICENSE-MIT` (covering Saqr Tech's modifications to the icon artwork and the software code), or `LICENSE-LUCIDE` (covering the underlying Lucide artwork) grants any right, license, or permission to:
 
 1. Use any Saqr Tech name, logo, wordmark, or brand mark to imply endorsement, sponsorship, affiliation, or official status.
 2. Redistribute modified or unmodified icons under a name or brand presentation that suggests the derivative work is an official Saqr Tech release.
 3. Register domain names, package scopes, or social handles confusingly similar to Saqr Tech marks.
 
-Permitted attribution of the icon collection (for example, _"Icons provided by Saqr Icons (https://icons.saqrcorp.tech/), based on Lucide and Feather, licensed under ISC, MIT and CC BY 4.0"_) does not constitute trademark endorsement.
+Permitted attribution of the icon collection (for example, _"Icons provided by Saqr Icons (https://icons.saqrcorp.tech/), based on Lucide and Feather, licensed under MIT, with Lucide's ISC notice kept"_) does not constitute trademark endorsement.

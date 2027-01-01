@@ -2,7 +2,7 @@
   "name": "@saqr-tech/icons-react",
   "version": "1.0.0",
   "description": "Tree-shakeable React components for Saqr Icons, a set of 2,055 interface icons published by Saqr Tech, based on Lucide.",
-  "license": "MIT AND CC-BY-4.0 AND ISC",
+  "license": "MIT AND ISC",
   "type": "module",
   "sideEffects": false,
   "homepage": "https://icons.saqrcorp.tech/",
@@ -36,7 +36,6 @@
     "dist",
     "README.md",
     "LICENSE-MIT",
-    "LICENSE-CC-BY-4.0",
     "LICENSE-LUCIDE",
     "NOTICE"
   ],

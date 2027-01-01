@@ -183,7 +183,7 @@ export const en: TranslationKeys = {
   factOrigin: "Based on",
   factOriginValue: "Lucide",
   factLicense: "License",
-  factLicenseValue: "ISC · MIT · CC BY 4.0",
+  factLicenseValue: "MIT · ISC",
   startEyebrow: "Get started",
   startTitle: "Three formats",
   cdnTitle: "CDN stylesheet",
@@ -230,9 +230,9 @@ export const en: TranslationKeys = {
   cssFontUsage: "CSS icon font (WOFF2)",
   cdnUsage: "CDN stylesheet + icon class",
   licenseNotice:
-    "Derived from Lucide: ISC license, and MIT for the icons Lucide took from Feather. Saqr Tech's changes are CC BY 4.0. Keep LICENSE-LUCIDE and NOTICE with every copy.",
+    "Derived from Lucide: ISC license, and MIT for the icons Lucide took from Feather. Saqr Tech's changes are MIT. Keep LICENSE-LUCIDE and NOTICE with every copy.",
   footerDesc:
-    "Saqr Icons is derived from Lucide. The icon files are under the ISC license, the icons Lucide took from Feather are also under MIT, and Saqr Tech's changes are under CC BY 4.0.",
+    "Saqr Icons is derived from Lucide. The icon files are under the ISC license, the icons Lucide took from Feather are also under MIT, and Saqr Tech's changes are under MIT.",
   footerIcons: "Saqr Icons",
   footerProducts: "Products",
   footerCompany: "Company",
@@ -274,7 +274,7 @@ export const en: TranslationKeys = {
   legalTocLabel: "On this page",
   legalLicenseTitle: "License",
   legalLicenseIntro:
-    "Saqr Icons is not under one license. Each icon file keeps the license of the work it comes from, and Saqr Tech's changes to it are under CC BY 4.0. The {notice} file is the authoritative statement; this section summarises it.",
+    "Saqr Icons is not under one license. Each icon file keeps the license of the work it comes from, and Saqr Tech's changes to it are under MIT. The {notice} file is the authoritative statement; this section summarises it.",
   legalPartLabel: "Part",
   legalTermsLabel: "License",
   legalRowIcons: "Icon files",
@@ -282,7 +282,7 @@ export const en: TranslationKeys = {
     "ISC, from Lucide. The icons Lucide took from Feather are also under the MIT License.",
   legalRowChanges:
     "Saqr Tech's changes to the icons (the 1.75 stroke, square caps and mitered joins)",
-  legalRowChangesValue: "CC BY 4.0",
+  legalRowChangesValue: "MIT",
   legalRowCode: "Code in the packages, the website and the build scripts",
   legalRowCodeValue: "MIT",
   legalRowMarks: "The Saqr Tech names and logo",
@@ -291,7 +291,7 @@ export const en: TranslationKeys = {
   legalCreditText:
     "Keep LICENSE-LUCIDE and NOTICE with every copy of the icons; the ZIP includes both. Credit Saqr Icons, Lucide and Feather where you credit other assets, for example:",
   legalAttribution:
-    "Icons by Saqr Icons ({icons}), based on Lucide (https://lucide.dev/) and Feather (https://feathericons.com/). Licensed under ISC, MIT and CC BY 4.0.",
+    "Icons by Saqr Icons ({icons}), based on Lucide (https://lucide.dev/) and Feather (https://feathericons.com/). Licensed under MIT, with Lucide's ISC notice kept.",
   legalFiles: "The license texts are {lucide}, {ccby}, {mit} and {notice}.",
   legalPrivacyTitle: "Privacy",
   legalPrivacy1:

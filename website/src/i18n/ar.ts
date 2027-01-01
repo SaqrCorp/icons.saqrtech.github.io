@@ -31,7 +31,7 @@ export const ar: TranslationKeys = {
   factOrigin: "الأصل",
   factOriginValue: "Lucide",
   factLicense: "الترخيص",
-  factLicenseValue: "ISC · MIT · CC BY 4.0",
+  factLicenseValue: "MIT · ISC",
   startEyebrow: "ابدأ",
   startTitle: "ثلاث صيغ",
   cdnTitle: "ورقة أنماط عبر CDN",
@@ -79,9 +79,9 @@ export const ar: TranslationKeys = {
   cssFontUsage: "خط الأيقونات CSS (WOFF2)",
   cdnUsage: "ورقة الأنماط وفئة الأيقونة عبر CDN",
   licenseNotice:
-    "الأيقونات مشتقّة من Lucide وتبقى بترخيص ISC، وما أخذه Lucide من Feather يبقى أيضًا بترخيص MIT. تعديلات صقر تك مرخّصة بموجب CC BY 4.0. احتفظ بملفَّي LICENSE-LUCIDE و\u00A0NOTICE مع كل نسخة.",
+    "الأيقونات مشتقّة من Lucide وتبقى بترخيص ISC، وما أخذه Lucide من Feather يبقى أيضًا بترخيص MIT. تعديلات صقر تك مرخّصة بموجب MIT. احتفظ بملفَّي LICENSE-LUCIDE و\u00A0NOTICE مع كل نسخة.",
   footerDesc:
-    "أيقونات صقر مشتقّة من Lucide. ملفات الأيقونات تحت رخصة ISC، والأيقونات التي أخذها Lucide من Feather تحت MIT أيضًا، وتغييرات صقر تك تحت CC BY 4.0.",
+    "أيقونات صقر مشتقّة من Lucide. ملفات الأيقونات تحت رخصة ISC، والأيقونات التي أخذها Lucide من Feather تحت MIT أيضًا، وتغييرات صقر تك تحت MIT.",
   footerIcons: "أيقونات صقر",
   footerProducts: "المنتجات",
   footerCompany: "الشركة",
@@ -123,7 +123,7 @@ export const ar: TranslationKeys = {
   legalTocLabel: "في هذه الصفحة",
   legalLicenseTitle: "الترخيص",
   legalLicenseIntro:
-    "لا تخضع أيقونات صقر لترخيص واحد. يبقى كل ملف أيقونة بترخيص العمل الذي اشتُقّ منه، وتُرخَّص تعديلات صقر تك عليه بموجب CC BY 4.0. ملف {notice} هو النص المعتمد، وهذا القسم يلخّصه.",
+    "لا تخضع أيقونات صقر لترخيص واحد. يبقى كل ملف أيقونة بترخيص العمل الذي اشتُقّ منه، وتُرخَّص تعديلات صقر تك عليه بموجب MIT. ملف {notice} هو النص المعتمد، وهذا القسم يلخّصه.",
   legalPartLabel: "الجزء",
   legalTermsLabel: "الترخيص",
   legalRowIcons: "ملفات الأيقونات",
@@ -131,7 +131,7 @@ export const ar: TranslationKeys = {
     "ترخيص ISC، من Lucide. والأيقونات التي أخذها Lucide من Feather تخضع أيضًا لترخيص MIT.",
   legalRowChanges:
     "تعديلات صقر تك على الأيقونات (الخط الذي سُمكه ١٫٧٥، والأطراف المربّعة، والزوايا الحادّة)",
-  legalRowChangesValue: "CC BY 4.0",
+  legalRowChangesValue: "MIT",
   legalRowCode: "الشيفرة البرمجية في الحزم والموقع وسكربتات البناء",
   legalRowCodeValue: "MIT",
   legalRowMarks: "اسم صقر تك وشعارها",
@@ -140,7 +140,7 @@ export const ar: TranslationKeys = {
   legalCreditText:
     "احتفظ بملفَّي LICENSE-LUCIDE و\u00A0NOTICE مع كل نسخة من الأيقونات، وملف ZIP يضمّهما. واذكر أيقونات صقر و\u00A0Lucide و\u00A0Feather حيث تذكر مصادر ما تستخدمه، مثلًا:",
   legalAttribution:
-    "الأيقونات من أيقونات صقر ({icons})، المبنيّة على Lucide (https://lucide.dev/) و\u00A0Feather (https://feathericons.com/). مرخّصة بموجب ISC و\u00A0MIT و\u00A0CC BY 4.0.",
+    "الأيقونات من أيقونات صقر ({icons})، المبنيّة على Lucide (https://lucide.dev/) و\u00A0Feather (https://feathericons.com/). مرخّصة بموجب ISC و\u00A0MIT و\u00A0MIT.",
   legalFiles: "نصوص التراخيص في {lucide} و\u00A0{ccby} و\u00A0{mit} و\u00A0{notice}.",
   legalPrivacyTitle: "الخصوصية",
   legalPrivacy1:

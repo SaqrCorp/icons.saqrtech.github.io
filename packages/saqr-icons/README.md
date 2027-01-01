@@ -65,11 +65,11 @@ The SVGs carry no title. Hide a decorative icon with `aria-hidden="true"` and la
 This package is not under one license:
 
 - The icon files are derived from [Lucide](https://lucide.dev/) and remain under Lucide's ISC license. The icons Lucide took from [Feather](https://feathericons.com/) also remain under Feather's MIT license. Both notices are in `LICENSE-LUCIDE`.
-- Saqr Tech's changes to the icons are licensed under CC BY 4.0 (`LICENSE-CC-BY-4.0`). CC BY 4.0 does not replace the ISC and MIT terms.
+- Saqr Tech's changes to the icons are licensed under MIT (`LICENSE-MIT`). The MIT grant does not replace the ISC and MIT terms of the artwork.
 - The JavaScript in `dist/index.js` is MIT (`LICENSE-MIT`).
 
 Keep `LICENSE-LUCIDE` and `NOTICE` with any copy of the icons, and credit the sources, for example:
 
-> Icons by Saqr Icons (https://icons.saqrcorp.tech/), based on Lucide (https://lucide.dev/) and Feather (https://feathericons.com/). Licensed under ISC, MIT and CC BY 4.0.
+> Icons by Saqr Icons (https://icons.saqrcorp.tech/), based on Lucide (https://lucide.dev/) and Feather (https://feathericons.com/). Licensed under MIT, with Lucide's ISC notice kept.
 
 Saqr Tech names and logos are not licensed; see [TRADEMARKS.md](https://github.com/SaqrCorp/icons.saqrtech.github.io/blob/main/docs/TRADEMARKS.md).

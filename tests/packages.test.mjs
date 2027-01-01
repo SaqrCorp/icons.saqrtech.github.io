@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const PACKAGES = ["core", "react", "saqr-icons", "svelte"];
-const LICENCES = ["LICENSE-MIT", "LICENSE-CC-BY-4.0", "LICENSE-LUCIDE", "NOTICE"];
+const LICENCES = ["LICENSE-MIT", "LICENSE-LUCIDE", "NOTICE"];
 
 // npm silently skips a `files` entry that does not exist, so a published
 // tarball can carry no licence text while the manifest promises three.
@@ -14,7 +14,7 @@ test("every package ships the licence texts its manifest lists", () => {
   for (const name of PACKAGES) {
     const dir = join(root, "packages", name);
     const manifest = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
-    assert.ok(manifest.license, `${name}: no license field`);
+    assert.match(manifest.license ?? "", /MIT/, `${name}: the licence is not MIT`);
     for (const file of LICENCES) {
       assert.ok(
         existsSync(join(dir, file)),

@@ -213,7 +213,7 @@ test("website build outputs exist", () => {
   const arText = (arPage.match(/<div id="app">([\s\S]*)<\/body>/)?.[1] ?? "")
     .replace(/<(pre|code|svg|script|style)\b[\s\S]*?<\/\1>/g, " ")
     .replace(/<[^>]*>/g, " ")
-    .replace(/\bCC BY \d+(?:\.\d+)?/g, "")
+    .replace(/\b(MIT|ISC) \d+(?:\.\d+)?/g, "")
     .replace(/[A-Za-z][\w.-]*/g, "");
   assert.ok(arText.includes("٢٬٠٥٥"), "the Arabic page counts the icons in Arabic-Indic digits");
   assert.deepEqual(arText.match(/[0-9]+/g) ?? [], [], "Western digits in the Arabic page's text");
